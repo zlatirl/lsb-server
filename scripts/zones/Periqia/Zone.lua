@@ -37,6 +37,8 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
         for _, entity in pairs(chars) do
             entity:setPos(0, 0, 0, 0, xi.zone.CAEDARVA_MIRE)
         end
+    elseif csid == 103 then
+        xi.assault.contents[xi.assault.mission.BUILDING_BRIDGES].onSentBackFinish(player)
     end
 end
 

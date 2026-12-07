@@ -21,7 +21,23 @@
 
 #include "fellow_entity.h"
 
+#include "action/action.h"
+#include "action/interrupts.h"
+#include "ai/ai_container.h"
+#include "ai/controllers/fellow_controller.h"
+#include "ai/helpers/pathfind.h"
+#include "ai/helpers/targetfind.h"
+#include "ai/states/weaponskill_state.h"
 #include "char_entity.h"
+#include "enmity_container.h"
+#include "enums/msg_basic.h"
+#include "lua/luautils.h"
+#include "utils/battleutils.h"
+#include "weapon_skill.h"
+#include "zone.h"
+
+#include <map>
+#include <vector>
 
 namespace
 {
@@ -42,9 +58,172 @@ const std::map<CharRace, std::vector<std::string>> fellowNames = {
 CFellowEntity::CFellowEntity(CCharEntity* PChar)
 : CMobEntity()
 {
-    objtype = TYPE_FELLOW;
+    objtype                     = TYPE_FELLOW;
+    m_EcoSystem                 = xi::Ecosystem::Unclassified;
+    allegiance                  = xi::Allegiance::Player;
+    m_MobSkillList              = 0;
+    PMaster                     = PChar;
+    m_bReleaseTargIDOnDisappear = true;
 
-    // TODO
+    PAI = std::make_unique<CAIContainer>(this,
+                                         std::make_unique<CPathFind>(this),
+                                         std::make_unique<CFellowController>(PChar, this),
+                                         std::make_unique<CTargetFind>(this));
 }
 
 CFellowEntity::~CFellowEntity() = default;
+
+auto CFellowEntity::GetFellowName(const uint8 race, const uint8 nameId) -> std::string
+{
+    const auto names = fellowNames.find(static_cast<CharRace>(race + 1));
+    if (names == fellowNames.end() || nameId >= names->second.size())
+    {
+        return "Fellow";
+    }
+
+    return names->second[nameId];
+}
+
+void CFellowEntity::FadeOut()
+{
+    CBaseEntity::FadeOut();
+    loc.zone->UpdateEntityPacket(this, ENTITY_DESPAWN, UPDATE_NONE);
+}
+
+void CFellowEntity::Die()
+{
+    luautils::OnMobDeath(this, nullptr);
+    PEnmityContainer->Clear();
+    PAI->ClearStateStack();
+    PAI->Internal_Die(0s);
+    releaseFromMaster();
+    m_OwnerID.clean();
+
+    // NOTE: This is purposefully calling CBattleEntity's impl, like CTrustEntity, to skip mob death handling.
+    CBattleEntity::Die();
+}
+
+void CFellowEntity::Spawn()
+{
+    // NOTE: Skips CMobEntity::Spawn, which recalculates stats. Fellow stats are set before spawning.
+    CBattleEntity::Spawn();
+    luautils::OnMobSpawn(this);
+
+    UpdateHealth();
+    health.hp = GetMaxHP();
+    health.mp = GetMaxMP();
+    updatemask |= UPDATE_HP;
+}
+
+void CFellowEntity::OnDespawn(CDespawnState& /*unused*/)
+{
+    if (GetHPP() > 0)
+    {
+        luautils::OnMobDespawn(this);
+    }
+
+    releaseFromMaster();
+    FadeOut();
+    PAI->EventHandler.triggerListener("DESPAWN", this);
+}
+
+void CFellowEntity::releaseFromMaster()
+{
+    if (auto* PChar = dynamic_cast<CCharEntity*>(PMaster); PChar && PChar->PFellow == this)
+    {
+        PChar->PFellow = nullptr;
+    }
+}
+
+void CFellowEntity::OnWeaponSkillFinished(CWeaponSkillState& state, action_t& action)
+{
+    CBattleEntity::OnWeaponSkillFinished(state, action);
+
+    auto* PWeaponSkill  = state.GetSkill();
+    auto* PBattleTarget = state.target().resolve<CBattleEntity>();
+    if (!PBattleTarget)
+    {
+        return;
+    }
+
+    int16 tp = state.GetSpentTP();
+    tp       = battleutils::CalculateWeaponSkillTP(this, PWeaponSkill, tp);
+
+    if (distance(loc.p, PBattleTarget->loc.p) <= PWeaponSkill->getRange() + PBattleTarget->modelHitboxSize + modelHitboxSize)
+    {
+        PAI->TargetFind->reset();
+        if (PWeaponSkill->isAoE())
+        {
+            PAI->TargetFind->findWithinArea(PBattleTarget, AOE_RADIUS::TARGET, PWeaponSkill->getRadius(), FINDFLAGS_NONE, xi::TargetType::None);
+        }
+        else
+        {
+            PAI->TargetFind->findSingleTarget(PBattleTarget, FINDFLAGS_NONE, xi::TargetType::None);
+        }
+
+        if (PAI->TargetFind->m_targets.empty())
+        {
+            // There used to be an assumed interrupt handler
+            // Add a test and capture before reintroducing.
+            return;
+        }
+
+        for (auto&& PTarget : PAI->TargetFind->m_targets)
+        {
+            bool             primary      = PTarget == PBattleTarget;
+            action_target_t& actionTarget = action.addTarget(PTarget->id);
+            action_result_t& actionResult = actionTarget.addResult();
+
+            uint16         tpHitsLanded    = 0;
+            uint16         extraHitsLanded = 0;
+            int32          damage          = 0;
+            CBattleEntity* taChar          = battleutils::getAvailableTrickAttackChar(this, PTarget);
+
+            actionResult.resolution                         = ActionResolution::Hit;
+            actionResult.animation                          = PWeaponSkill->getAnimationId();
+            std::tie(damage, tpHitsLanded, extraHitsLanded) = luautils::OnUseWeaponSkill(this, PTarget, PWeaponSkill, tp, primary, action, taChar);
+
+            if (!battleutils::isValidSelfTargetWeaponskill(PWeaponSkill->getID()))
+            {
+                if (primary && PBattleTarget->objtype == TYPE_MOB)
+                {
+                    luautils::OnWeaponskillHit(PBattleTarget, this, PWeaponSkill->getID());
+                }
+            }
+            else // Self-targetting WS restoring MP
+            {
+                actionResult.messageID  = primary ? xi::MsgBasic::SkillRecoversMp : xi::MsgBasic::TargetRecoversMp;
+                actionResult.resolution = ActionResolution::Hit;
+                damage                  = std::max(damage, 0);
+                actionResult.param      = addMP(damage);
+            }
+
+            if (primary)
+            {
+                if (actionResult.resolution == ActionResolution::Hit)
+                {
+                    if (PBattleTarget->health.hp > 0 && PWeaponSkill->getPrimarySkillchain() != 0)
+                    {
+                        // NOTE: GetSkillChainEffect is INSIDE this if statement because it
+                        //  ALTERS the state of the resonance, which misses and non-elemental skills should NOT do.
+                        const auto effect = battleutils::GetSkillChainEffect(
+                            PBattleTarget,
+                            PWeaponSkill->getPrimarySkillchain(),
+                            PWeaponSkill->getSecondarySkillchain(),
+                            PWeaponSkill->getTertiarySkillchain());
+                        if (effect != ActionProcSkillChain::None)
+                        {
+                            actionResult.recordSkillchain(effect, battleutils::TakeSkillchainDamage(this, PBattleTarget, damage, taChar));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        ActionInterrupts::WeaponSkillOutOfRange(this, PBattleTarget);
+    }
+
+    this->processActionEffectFlags(action);
+}

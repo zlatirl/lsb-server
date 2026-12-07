@@ -1979,7 +1979,7 @@ spawns:
     level:    [73, 74]
   17080489:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_1
+    script:   Archaic_Rampart
     at:       [-240.000, -0.500, -525.000, 64]
     level:    [73, 74]
   17080490:
@@ -1992,7 +1992,7 @@ spawns:
     level:    [75, 76]
   17080492:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-240.000, -0.500, -555.000, 192]
     level:    [73, 74]
   17080493:
@@ -2061,7 +2061,7 @@ spawns:
     level:    [73, 74]
   17080509:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-440.000, -0.500, -525.000, 64]
     level:    [73, 74]
   17080510:
@@ -2074,7 +2074,7 @@ spawns:
     level:    [68, 69]
   17080512:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_1
+    script:   Archaic_Rampart
     at:       [-440.000, -0.500, -555.000, 192]
     level:    [73, 74]
   17080513:
@@ -2119,7 +2119,7 @@ spawns:
     level:    [73, 74]
   17080523:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-290.000, -0.500, -180.000, 128]
     level:    [73, 74]
   17080524:
@@ -2148,7 +2148,7 @@ spawns:
     level:    [74, 75]
   17080530:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-233.000, -0.449, -100.000, 128]
     level:    [73, 74]
   17080531:
@@ -2161,7 +2161,7 @@ spawns:
     level:    [70, 73]
   17080533:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_3
+    script:   Archaic_Rampart
     at:       [-293.000, -0.500, -100.000]
     level:    [73, 74]
   17080534:
@@ -2211,7 +2211,7 @@ spawns:
     level:    [73, 74]
   17080545:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_3
+    script:   Archaic_Rampart
     at:       [-393.000, -0.500, -20.000, 128]
     level:    [73, 74]
   17080546:
@@ -2244,7 +2244,7 @@ spawns:
     level:    [74, 75]
   17080553:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_1
+    script:   Archaic_Rampart
     at:       [-445.000, -0.449, -100.000]
     level:    [73, 74]
   17080554:
@@ -2253,7 +2253,7 @@ spawns:
     level:    [70, 73]
   17080555:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-387.000, -0.500, -100.000, 128]
     level:    [73, 74]
   17080556:
@@ -2270,7 +2270,7 @@ spawns:
     level:    [77, 78]
   17080559:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-340.000, -0.500, 253.000, 64]
     level:    [73, 74]
   17080560:
@@ -2315,7 +2315,7 @@ spawns:
     level:    [74, 75]
   17080570:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_2
+    script:   Archaic_Rampart
     at:       [-340.000, -0.449, 180.000, 192]
     level:    [73, 74]
   17080571:
@@ -2344,7 +2344,7 @@ spawns:
     level:    [75, 75]
   17080577:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_3
+    script:   Archaic_Rampart
     at:       [-429.000, -0.500, 220.000, 4]
     level:    [73, 74]
   17080578:
@@ -2361,7 +2361,7 @@ spawns:
     level:    [68, 69]
   17080581:
     template: Archaic_Rampart
-    script:   Archaic_Rampart_3
+    script:   Archaic_Rampart
     at:       [-251.000, -0.500, 180.000, 128]
     level:    [73, 74]
   17080582:

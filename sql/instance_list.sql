@@ -55,8 +55,8 @@ INSERT INTO `instance_list` VALUES (0,'TEST',0,0,NULL,0,0.000,0.000,0.000,0,NULL
 INSERT INTO `instance_list` VALUES (5500,'golden_salvage',55,54,NULL, 30,386.000,-12.000,17.000,46,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5501,'lamia_no_13',55,54, NULL,30,155.000,-7.000,-175.000,47,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5502,'extermination',55,54,NULL,30,298.099,-3.943,135.234,149,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5503,'demolition_duty',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5504,'searat_salvation',55,54,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (5503,'demolition_duty',55,54,NULL,30,368.200,-7.192,-464.499,16,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (5504,'searat_salvation',55,54,NULL,15,-488.706,-8.290,18.675,136,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5505,'apkallu_seizure',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5506,'lost_and_found',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5507,'deserter',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -67,9 +67,9 @@ INSERT INTO `instance_list` VALUES (5502,'extermination',55,54,NULL,30,298.099,-
 INSERT INTO `instance_list` VALUES (5600,'shades_of_vengeance',56,79,NULL,30,127.000,-15.000,-303.000,0,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5601,'seagull_grounded',56,79,NULL,30,-350.000,-15.245,380.000,0,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5602,'requiem',56,79,NULL,30,-470.000,-9.964,-325.000,190,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5603,'saving_private_ryaaf',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5604,'shooting_down_the_baron',56,79,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5605,'building_bridges',56,79,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (5603,'saving_private_ryaaf',56,79,NULL,30,20.000,-15.643,548.000,64,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (5604,'shooting_down_the_baron',56,79,NULL,15,-143.905,-15.257,-65.603,64,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (5605,'building_bridges',56,79,NULL,15,-347.000,-15.000,380.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5606,'stop_the_bloodshed',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5607,'defuse_the_threat',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5608,'operation:snake_eyes',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -87,10 +87,10 @@ INSERT INTO `instance_list` VALUES (6001,'against_all_odds',60,54,NULL,30,-9.000
 INSERT INTO `instance_list` VALUES (6300,'excavation_duty',63,61,NULL,30,124.999,-39.309,19.999,0,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6301,'lebros_supplies',63,61,NULL,30,-333.000,-9.921,-259.999,255,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6302,'troll_fugitives',63,61,NULL,30,-459.912,-9.860,342.319,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6303,'evade_and_escape',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6304,'siegemaster_assassination',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6303,'evade_and_escape',63,61,NULL,30,302.000,-29.400,192.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6304,'siegemaster_assassination',63,61,NULL,30,0.000,-50.000,-319.999,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6305,'apkallu_breeding',63,61,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,NULL,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6307,'egg_conservation',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6308,'operation:black_pearl',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6309,'better_than_one',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -98,9 +98,9 @@ INSERT INTO `instance_list` VALUES (6302,'troll_fugitives',63,61,NULL,30,-459.91
 -- MAMOOL_JA_TRAINING_GROUNDS (zoneID: 66, starting id: 6600)
 INSERT INTO `instance_list` VALUES (6600,'imperial_agent_rescue',66,52,NULL,30,-20.000,2.276,-405.000,63,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6601,'preemptive_strike',66,52,NULL,30,-60.350,-5.000,27.670,46,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6602,'sagelord_elimination',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6604,'the_double_agent',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6602,'sagelord_elimination',66,52,NULL,30,-300.000,-3.298,115.000,64,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,NULL,15,19.000,2.024,-136.000,64,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6604,'the_double_agent',66,52,NULL,30,-327.199,-4.747,-406.599,96,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6605,'imperial_treasure_retrieval',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6606,'blitzkrieg',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6607,'marids_in_the_mist',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -110,9 +110,9 @@ INSERT INTO `instance_list` VALUES (6601,'preemptive_strike',66,52,NULL,30,-60.3
 -- LEUJAOAM_SANCTUM (zoneID: 69, starting id: 6900)
 INSERT INTO `instance_list` VALUES (6900,'leujaoam_cleansing',69,79,NULL,30,280.000,-7.500,35.000,195,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6901,'orichalcum_survey',69,79,NULL,30,-432.000,-27.627,169.000,131,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6902,'escort_professor_chanoix',69,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6903,'shanarha_grass_conservation',69,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6904,'counting_sheep',69,79,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6902,'escort_professor_chanoix',69,79,NULL,30,-218.000,-3.411,-95.000,64,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6903,'shanarha_grass_conservation',69,79,NULL,30,258.776,-3.499,-239.379,4,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (6904,'counting_sheep',69,79,NULL,15,-59.543,-3.500,197.311,193,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6905,'supplies_recovery',69,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6906,'azure_experiments',69,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6907,'imperial_code',69,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -139,22 +139,22 @@ INSERT INTO `instance_list` VALUES (7600,'silver_sea_remnants',76,72,NULL,100,34
 INSERT INTO `instance_list` VALUES (7700,'path_of_darkness',77,72,NULL,30,500.000,0.000,-572.000,192,143,143,143,143);
 INSERT INTO `instance_list` VALUES (7701,'nashmeiras_plea',77,72,NULL,45,-444.000,-4.000,420.000,127,143,143,143,143);
 INSERT INTO `instance_list` VALUES (7702,'waking_the_colossus',77,72,NULL,15,-444.000,-4.000,420.000,127,187,187,187,187);
--- INSERT INTO `instance_list` VALUES (7703,'forging_a_new_myth',77,72,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (7703,'forging_a_new_myth',77,72,NULL,30,-451.000,-4.500,420.000,128,143,143,143,143);
 INSERT INTO `instance_list` VALUES (7704,'nyzul_isle_investigation',77,72,NULL,30,-20.000,-4.000,-20.000,196,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (7705,'nyzul_isle_uncharted_survey',77,72,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 
 -- EVERBLOOM_HOLLOW (zoneID: 86, starting id: 8600)
 -- INSERT INTO `instance_list` VALUES (8600,'honor_under_fire',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (8601,'what_price_loyalty',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (8602,'doomvoid',86,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (8602,'doomvoid',86,81,NULL,60,382.653,0.012,-191.599,74,NULL,NULL,249,249);
 
 -- RUHOTZ_SILVERMINES (zoneID: 93, starting id: 9300)
 INSERT INTO `instance_list` VALUES (9300,'light_in_the_darkness',93,90,NULL,0,-22.500,1.600,40.000,192,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (9301,'fire_in_the_hole',93,88,NULL,0,156.000,0.000,-60.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (9301,'doomvoid',93,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (9302,'doomvoid',93,88,NULL,60,219.627,-15.308,-179.140,190,NULL,NULL,249,249);
 
 -- GHOYUS_REVERIE (zoneID: 129, starting id: 12900)
-INSERT INTO `instance_list` VALUES (12900,'doomvoid',129,84,NULL,0,382.000,0.000,-191.000,74,NULL,NULL,NULL,NULL);
+INSERT INTO `instance_list` VALUES (12900,'doomvoid',129,95,NULL,60,-457.998,0.000,-57.379,40,NULL,NULL,249,249);
 
 -- MAQUETTE_ABDHALJS_LEGION_A (zoneID: 183, starting id: 18300)
 

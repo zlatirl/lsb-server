@@ -4537,7 +4537,6 @@ INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,58,1,255);  -- paralyze (1~25
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,152,1,255); -- blizzard_iv (1~255)
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,181,1,255); -- blizzaga_iii (1~255)
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,206,1,255); -- freeze (1~255)
-INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,236,1,255); -- frost (1~255)
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,250,1,255); -- ice_spikes (1~255)
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,258,1,255); -- bind (1~255)
 INSERT INTO `mob_spell_lists` VALUES ('Pruina',444,313,1,255); -- enblizzard_ii (1~255)
@@ -5818,7 +5817,24 @@ INSERT INTO `mob_spell_lists` VALUES ('Chest_OPlenty',568,219,1,255); -- Comet (
 INSERT INTO `mob_spell_lists` VALUES ('Chest_OPlenty',568,275,1,255); -- Absorb-TP (1~255) Capture needed
 INSERT INTO `mob_spell_lists` VALUES ('Chest_OPlenty',568,367,1,255); -- Death (1~255)
 
--- Next Available: 569
+-- Frozen_Bones (603)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,172,70,255); -- Water IV (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,226,70,255); -- Poisonga II (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,236,70,255); -- Frost (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,250,70,255); -- Ice Spikes (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,253,70,255); -- Sleep (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,258,70,255); -- Bind (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Frozen_Bones',603,259,70,255); -- Sleep II (70~255)
+
+-- Gelid_Bhoot (604)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,152,70,255); -- Blizzard IV (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,181,70,255); -- Blizzaga III (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,206,70,255); -- Freeze (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,236,70,255); -- Frost (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,250,70,255); -- Ice Spikes (70~255)
+INSERT INTO `mob_spell_lists` VALUES ('Gelid_Bhoot',604,258,70,255); -- Bind (70~255)
+
+-- Next Available: 605
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

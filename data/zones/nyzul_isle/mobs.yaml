@@ -520,25 +520,30 @@ templates:
           item:   luminicloth
 
   Balrahn:
-    id:            334
-    species:       ephramadian
-    type:          [notorious, battlefield]
-    spell_list_id: 538
-    skill_list_id: 234
+    id:            20018
+    species:       fomor
+    type:          [battlefield]
+    skill_list_id: 233
     attributes:
       combat:
         skill: axe
-        delay: 180
-      jobs: [blm, blm]
+        delay: 240
+      jobs: [pld, pld]
       render:
         look:
-          type:  standard
-          model: 1776
-        entity_flags:  3
-        model_size:    2
-        hitbox:       20
+          type:  equipped
+          race:  1
+          face:  29
+          head:  4295
+          body:  8387
+          hands: 12483
+          legs:  16579
+          feet:  20675
+          main:  24576
+          sub:   28672
+        entity_flags: 153
+        name_prefix:   32
       behaviors:
-        aggressive:     true
         true_detection: true
       spawn:
         type: [scripted]
@@ -6753,6 +6758,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 50000
 
   Ziz:
     id:            4508
@@ -8716,8 +8723,12 @@ spawns:
     level:    [80, 80]
   17093146:
     template: Zahak
+    at:       [-486.500, -3.950, 420.000]
+    level:    [75, 75]
   17093147:
     template: Balrahn
+    at:       [-496.500, -5.000, 420.000]
+    level:    [80, 80]
   17093148:
     template: Alexander_WTC
     at:       [-483.716, -3.950, 419.987]

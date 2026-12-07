@@ -36,6 +36,7 @@
 #include "moghouse_container.h"
 #include "monstrosity.h"
 #include <common/macros.h>
+#include "utils/fellowutils.h"
 
 #include <common/cbasetypes.h>
 #include <common/mmo.h>
@@ -73,6 +74,7 @@
 
 class CItemWeapon;
 class CTrustEntity;
+class CFellowEntity;
 class PlayerTradeTransaction;
 struct fishresponse_t;
 class CTreasurePool;
@@ -471,6 +473,7 @@ public:
     UnlockedAttachments_t m_unlockedAttachments{}; // Unlocked Automaton Attachments (1 bit per attachment)
 
     std::vector<CTrustEntity*> PTrusts; // Active trusts
+    CFellowEntity*             PFellow{ nullptr };
 
     template <typename F, typename... Args>
     void ForPartyWithTrusts(const F& func, Args&&... args)
@@ -655,6 +658,7 @@ public:
     SpawnIDList_t SpawnMOBList;   // list of visible monsters
     SpawnIDList_t SpawnPETList;   // list of visible pets
     SpawnIDList_t SpawnTRUSTList; // list of visible trust
+    SpawnIDList_t SpawnFellowList;
     SpawnIDList_t SpawnNPCList;   // list of visible npcs
 
     void SetName(const std::string& name); // set the name of character, limited to 15 characters
@@ -665,6 +669,7 @@ public:
     BazaarList_t  BazaarCustomers{}; // Array holding the IDs of the current customers
 
     std::unique_ptr<monstrosity::MonstrosityData_t> m_PMonstrosity;
+    std::unique_ptr<fellowutils::FellowData_t>      m_PFellowData;
 
     uint8             m_LevelRestriction; // Character level limit
     uint16            m_Costume;
@@ -759,6 +764,7 @@ public:
     auto ReloadParty() const -> bool;
     void ClearTrusts();
     void RemoveTrust(CTrustEntity*);
+    void RemoveFellow();
 
     auto persist() const -> CharPersist;
     void setPersist(CharPersist toPersist);

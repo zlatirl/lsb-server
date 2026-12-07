@@ -53,6 +53,7 @@ zones[xi.zone.CASTLE_OZTROJA] =
         YAGUDO_KING_DEATH                  = 7473, -- You have...bested me... However, I...am...a god... I will never die...never rot...never fade...never...
         HERETICS                           = 8018, -- Kyah! Kyah! Heretics being in our midst! Kill them!
         LETTING_YOU_GO                     = 8025, -- This time I be letting you go. Be flying home, smoothskin! Ka-kyah!
+        FELLOW_SEARCH_FOR_STONE            = 8256, -- Let's search for the <keyitem>.
         LEARNS_SPELL                       = 8314, -- <name> learns <spell>!
         UNCANNY_SENSATION                  = 8316, -- You are assaulted by an uncanny sensation.
         COMMON_SENSE_SURVIVAL              = 8323, -- It appears that you have arrived at a new survival guide provided by the Adventurers' Mutual Aid Network. Common sense dictates that you should now be able to teleport here from similar tomes throughout the world.
@@ -66,6 +67,7 @@ zones[xi.zone.CASTLE_OZTROJA] =
         YAGUDO_AVATAR           = GetFirstID('Yagudo_Avatar'),
         HUU_XALMO_THE_SAVAGE    = GetFirstID('Huu_Xalmo_the_Savage'),
         MIMIC                   = GetFirstID('Mimic'),
+        YAGUDO_MURALIST         = GetFirstID('Yagudo_Muralist'),
     },
     npc =
     {
@@ -74,6 +76,7 @@ zones[xi.zone.CASTLE_OZTROJA] =
         SECOND_PASSWORD_STATUE = GetTableOfIDs('Brass_Statue')[3], -- This is intentional.
         THIRD_PASSWORD_STATUE  = GetTableOfIDs('Brass_Statue')[2], -- This is intentional.
         FINAL_PASSWORD_STATUE  = GetTableOfIDs('Brass_Statue')[4],
+        LOCKED_DOOR            = GetFirstID('_475'),
         BRASS_DOOR_FLOOR_4_H7  = GetFirstID('_477'),
         TRAP_DOOR_FLOOR_4      = GetFirstID('_478'),
         HINT_HANDLE_OFFSET     = GetFirstID('_47q'),

@@ -30,49 +30,90 @@ zones[xi.zone.LEBROS_CAVERN] =
         TIME_REMAINING_MINUTES        = 7432, -- Time remaining: <number> [minute/minutes] (Earth time).
         TIME_REMAINING_SECONDS        = 7433, -- Time remaining: <number> [second/seconds] (Earth time).
         PARTY_FALLEN                  = 7435, -- All party members have fallen in battle. Mission failure in <number> [minute/minutes].
+        STILL_HUNGRY_FED              = 7444, -- Thank Zahak you're here. I was about to start eating my boots!
+        FULL_FED                      = 7445, -- You brought more supplies? Well, you can never have too much...
+        STILL_HUNGRY_TRIGGER          = 7446, -- The provisions... Have you brought the provisions?
+        FULL_HUNGRY                   = 7447, -- There's nothing like a full belly to put the power back in your sword swing. I pity the next monster that crosses my path!
+        HAVE_RATIONS                  = 7448, -- Why don't you deliver the rations I already gave you?
+        DEPENDING_ON                  = 7449, -- The advance unit is depending on these provisions. Don't let them down!
+        STEWPOT_TALK                  = 7450, -- This should keep a whole unit filled up for a while.
+        RATIONS                       = 7451, -- There are still brave soldiers starving out there! Quickly, those rations must be delivered!
+        SWITCH_LIGHTS_UP              = 7456, -- A switch lights up on the device... It is flickering faintly...
+        SWITCH_WARNING                = 7457, -- The switch looks like it may cut out at any moment...
+        SWITCH_NOTHING                = 7458, -- Nothing happens... The other switches appear to have shut down as well...
+        SWITCHES_GLOWING              = 7459, -- The switch on the device is glowing brightly. You don't think it will fade any time soon.
+        BORGERLUR_LOST                = 7460, -- Uggghhh... H-how did you know...? Borgerlur, lost in own clever plan...
     },
 
     mob =
     {
-        BRITTLE_ROCK   = GetFirstID('Brittle_Rock'),
-        VOLCANIC_BOMB  = GetFirstID('Volcanic_Bomb'),
-        WAMOURA_OFFSET = GetTableOfIDs('Ranch_Wamoura'),
-        [xi.assault.mission.LEBROS_SUPPLIES] =
-        {
-            MOBS_START =
-            {
-                17035292, 17035293, 17035294, 17035295, 17035296, 17035297, 17035298, 17035299, 17035300, 17035301,
-                17035302, 17035303, 17035304, 17035305, 17035306, 17035307, 17035308, 17035309,
-            }
-        },
-        [xi.assault.mission.TROLL_FUGITIVES] =
-        {
-            MOBS_START =
-            {
-                17035310, 17035311, 17035312, 17035313, 17035314, 17035315, 17035316, 17035317,
-                17035318, 17035319, 17035320, 17035321, 17035322, 17035323, 17035324,
-            },
-        },
+        -- Excavation Duty.
+        BRITTLE_ROCK         = GetFirstID('Brittle_Rock'),
+        VOLCANIC_BOMB        = GetFirstID('Volcanic_Bomb'),
+
+        -- Lebros Supplies.
+        CRIMSON_ERUCA        = GetFirstID('Crimson_Eruca'),
+
+        -- Troll Fugitives.
+        BROKEN_TROLL_SOLDIER = GetFirstID('Broken_Troll_Soldier'),
+
+        -- Evade and Escape.
+        DAHAK                = GetFirstID('Dahak'),
+
+        -- Siegemaster Assassination.
+        OLD_TROLL            = GetFirstID('Old_Troll'),
+
+        -- Wamoura Farm Raid.
+        WAMOURA_OFFSET       = GetTableOfIDs('Ranch_Wamoura'),
         [xi.assault.mission.WAMOURA_FARM_RAID] =
         {
             MOBS_START =
             {
                 17035359, 17035360, 17035361, 17035362, 17035363, 17035364, 17035365, 17035366, 17035367, 17035368,
-                17035369, 17035370, 17035371, 17035372, 17035373, 17035374, 17035375, 17035376, 17035377, 17035378,
+                17035369, 17035370, 17035371, 17035372, 17035373, 17035374, 17035375, 17035376, 17035377, 17035378
             },
-        }
+        },
     },
-
     npc =
     {
-        ANCIENT_LOCKBOX = GetFirstID('Ancient_Lockbox'),
-        RUNE_OF_RELEASE = GetFirstID('Rune_of_Release'),
-        _1rx            = GetFirstID('_1rx'),
-        _1ry            = GetFirstID('_1ry'),
-        _1rz            = GetFirstID('_1rz'),
-        _jr0            = GetFirstID('_jr0'),
-        _jr1            = GetFirstID('_jr1'),
-    }
+        ANCIENT_LOCKBOX       = GetFirstID('Ancient_Lockbox'),
+        RUNE_OF_RELEASE       = GetFirstID('Rune_of_Release'),
+
+        -- Excavation Duty.
+        _1rx                  = GetFirstID('_1rx'),
+        _1ry                  = GetFirstID('_1ry'),
+        _1rz                  = GetFirstID('_1rz'),
+        _jr0                  = GetFirstID('_jr0'),
+        _jr1                  = GetFirstID('_jr1'),
+        EXCAVATION_OPEN_DOORS =
+        {
+            GetFirstID('_jrc'),
+            GetFirstID('_jre'),
+        },
+
+        -- Lebros Supplies.
+        IMPERIAL_STORMER      = GetTableOfIDs('Imperial_Stormer'),
+        SUPPLIES_OPEN_DOORS   =
+        {
+            GetFirstID('_1rp'),
+        },
+
+        -- Evade and Escape.
+        SWITCHES              = GetTableOfIDs('Switch'),
+        ESCAPE_OPEN_DOORS     =
+        {
+            GetFirstID('_jrb'),
+            GetFirstID('_jrc'),
+            GetFirstID('_jrd'),
+            GetFirstID('_jre'),
+            GetFirstID('_jrf'),
+            GetFirstID('_jrg'),
+            GetFirstID('_jri'),
+            GetFirstID('_jrh'),
+            GetFirstID('_jrj'),
+            GetFirstID('_jrk'),
+        },
+    },
 }
 
 return zones[xi.zone.LEBROS_CAVERN]

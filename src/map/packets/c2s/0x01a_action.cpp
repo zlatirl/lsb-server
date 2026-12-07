@@ -29,6 +29,7 @@
 #include "data/enums/msg_basic.h"
 #include "enmity_container.h"
 #include "entities/char_entity.h"
+#include "entities/fellow_entity.h"
 #include "entities/npc_entity.h"
 #include "entities/trust_entity.h"
 #include "enums/msg_std.h"
@@ -199,9 +200,24 @@ void GP_CLI_COMMAND_ACTION::process(MapSession* PSession, CCharEntity* PChar) co
                 return;
             }
 
-            CBaseEntity* PNpc = PChar->GetEntity(this->ActIndex, TYPE_NPC | TYPE_MOB | TYPE_TRUST);
+            CBaseEntity* PNpc = PChar->GetEntity(this->ActIndex, TYPE_NPC | TYPE_MOB | TYPE_TRUST | TYPE_FELLOW);
             if (!PNpc)
             {
+                return;
+            }
+
+            if (auto* PFellow = dynamic_cast<CFellowEntity*>(PNpc))
+            {
+                if (PFellow->PMaster == PChar && this->ActionBuf[0] == 1)
+                {
+                    luautils::OnFellowDisband(PChar, PFellow);
+                }
+                else if (PFellow->PMaster == PChar && distance(PFellow->loc.p, PChar->loc.p) <= 6.0f)
+                {
+                    luautils::OnFellowTrigger(PChar, PFellow);
+                }
+
+                PChar->pushPacket<GP_SERV_COMMAND_EVENTUCOFF>(PChar, GP_SERV_COMMAND_EVENTUCOFF_MODE::Standard);
                 return;
             }
 
@@ -528,6 +544,7 @@ void GP_CLI_COMMAND_ACTION::process(MapSession* PSession, CCharEntity* PChar) co
                 PChar->loc.zone->SpawnNPCs(PChar);
                 PChar->loc.zone->SpawnMOBs(PChar);
                 PChar->loc.zone->SpawnTRUSTs(PChar);
+                PChar->loc.zone->SpawnFELLOWs(PChar);
             }
         }
         break;

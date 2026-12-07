@@ -923,9 +923,13 @@ INSERT INTO `mob_skill_lists` VALUES ('Sahagin',213,771);
 INSERT INTO `mob_skill_lists` VALUES ('Sahagin',213,774);
 INSERT INTO `mob_skill_lists` VALUES ('Sahagin',213,777);
 INSERT INTO `mob_skill_lists` VALUES ('Sahagin',213,780);
-INSERT INTO `mob_skill_lists` VALUES ('Sandworm',214,2190);
-INSERT INTO `mob_skill_lists` VALUES ('Sandworm',214,2191);
-INSERT INTO `mob_skill_lists` VALUES ('Sandworm',214,2192);
+INSERT INTO `mob_skill_lists` VALUES ('Lambton', 214, 2187);
+INSERT INTO `mob_skill_lists` VALUES ('Lambton', 214, 2188);
+INSERT INTO `mob_skill_lists` VALUES ('Lambton', 214, 2189);
+INSERT INTO `mob_skill_lists` VALUES ('Lambton', 214, 2190);
+INSERT INTO `mob_skill_lists` VALUES ('Lambton', 214, 2191);
+INSERT INTO `mob_skill_lists` VALUES ('Sandworm',215,2190);
+INSERT INTO `mob_skill_lists` VALUES ('Sandworm',215,2191);
 INSERT INTO `mob_skill_lists` VALUES ('Sandworm',215,2187);
 INSERT INTO `mob_skill_lists` VALUES ('Sandworm',215,2188);
 INSERT INTO `mob_skill_lists` VALUES ('Sandworm',215,2189);
@@ -3709,7 +3713,7 @@ INSERT INTO `mob_skill_lists` VALUES ('TRUST_Mastui-P',1148,138); -- Blade: Kamu
 
 -- Voidwalker
 INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,451); -- Splash Breath
-INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,641); -- Recoil Dive
+INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,452); -- Screwdriver
 INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,449); -- Intimidate
 INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,450); -- Aqua Ball
 INSERT INTO `mob_skill_lists` VALUES ('Capricornus',1149,454); -- Water Shield
@@ -3875,6 +3879,11 @@ INSERT INTO `mob_skill_lists` VALUES ('TRUST_August_Melee',1197,3651); -- august
 INSERT INTO `mob_skill_lists` VALUES ('Fahrafahr_the_Bloodied',1198,2083); -- drop_hammer
 
 INSERT INTO `mob_skill_lists` VALUES ('Emela-ntouka',1199,368); -- blockhead
+
+INSERT INTO `mob_skill_lists` VALUES ('Shadow_Lord_Fiat_Lux',1530,2536); -- boon_void
+INSERT INTO `mob_skill_lists` VALUES ('Shadow_Lord_Fiat_Lux',1530,2537); -- cruel_slash
+INSERT INTO `mob_skill_lists` VALUES ('Shadow_Lord_Fiat_Lux',1530,2538); -- spell_wall
+INSERT INTO `mob_skill_lists` VALUES ('Shadow_Lord_Fiat_Lux',1530,2540); -- umbral_orb
 
 INSERT INTO `mob_skill_lists` VALUES ('Flockbock',2000,269); -- petribreath
 
@@ -4441,7 +4450,24 @@ INSERT INTO `mob_skill_lists` VALUES ('Chest_OPlenty',2114,588); -- death_trap (
 INSERT INTO `mob_skill_lists` VALUES ('Chest_OPlenty',2114,654); -- double_whammy
 INSERT INTO `mob_skill_lists` VALUES ('Chest_OPlenty',2114,656); -- gilded_torpor
 
--- Next ID : 2115
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1957); -- Frog Song
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1958); -- Magic Hammer
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1959); -- Water Bomb
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1960); -- Frog Cheer
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1961); -- Providence
+INSERT INTO `mob_skill_lists` VALUES ('Don_Poroggo',2200,1962); -- Frog Chorus
+
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1378); -- Wing Thrust
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1379); -- Auroral Wind
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1380); -- Impact Stream
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1381); -- Depuration
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1382); -- Crystaline Cocoon
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1383); -- Glacier Splitter
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1384); -- Disseverment
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1386); -- Medusa Javelin
+INSERT INTO `mob_skill_lists` VALUES ('AbsoluteVirtue',2115,1403); -- Explosive Impulse
+
+-- Next ID : 2116
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date

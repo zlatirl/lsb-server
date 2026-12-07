@@ -72,6 +72,7 @@
 #include "utils/battleutils.h"
 
 #include "utils/charutils.h"
+#include "utils/fellowutils.h"
 #include "utils/instanceutils.h"
 #include "utils/itemutils.h"
 #include "utils/mobutils.h"
@@ -725,6 +726,9 @@ auto getEntityCachedFunction(CBaseEntity* PEntity, const std::string& funcName) 
             key += "t:";
             key += PEntity->getName();
             break;
+        case TYPE_FELLOW:
+            key += "f:";
+            break;
         default:
             return sol::lua_nil;
     }
@@ -757,6 +761,12 @@ auto getEntityCachedFunction(CBaseEntity* PEntity, const std::string& funcName) 
                     break;
                 case TYPE_TRUST:
                     if (auto f = lua["xi"]["actions"]["spells"]["trust"][PEntity->getName()][funcName]; f.valid())
+                    {
+                        return f.get<sol::function>();
+                    }
+                    break;
+                case TYPE_FELLOW:
+                    if (auto f = lua["xi"]["fellow"][funcName]; f.valid())
                     {
                         return f.get<sol::function>();
                     }
@@ -1212,6 +1222,8 @@ void OnEntityLoad(CBaseEntity* PEntity)
             LoadLuaObjectFromFile(fmt::format("./scripts/actions/spells/trust/{}.lua", name));
         }
         break;
+        case TYPE_FELLOW:
+            break;
         default:
         {
             ShowError("luautils::OnEntityLoad: Unknown entity type for %s", PEntity->getName());
@@ -4869,6 +4881,153 @@ void SetMonstrosityLuaTable(monstrosity::MonstrosityData_t& data, sol::table tab
         {
             data.variants.at(keyObj.as<uint8>()) |= valObj.as<uint8>();
         }
+    }
+}
+
+auto GetFellowLuaTable(const fellowutils::FellowData_t& data) -> sol::table
+{
+    TracyZoneScoped;
+
+    auto table = lua.create_table();
+
+    table["race"]            = data.Race;
+    table["nameId"]          = data.NameId;
+    table["face"]            = data.Face;
+    table["size"]            = data.Size;
+    table["personality"]     = data.Personality;
+    table["level"]           = data.Level;
+    table["levelCap"]        = data.LevelCap;
+    table["exp"]             = data.Exp;
+    table["bond"]            = data.Bond;
+    table["bondCap"]         = data.BondCap;
+    table["head"]            = data.Head;
+    table["body"]            = data.Body;
+    table["hands"]           = data.Hands;
+    table["legs"]            = data.Legs;
+    table["feet"]            = data.Feet;
+    table["main"]            = data.Main;
+    table["sub"]             = data.Sub;
+    table["kills"]           = data.Kills;
+    table["killLimit"]       = fellowutils::GetKillLimit(data);
+    table["expNextLevel"]    = fellowutils::GetExpNextLevel(data.Level);
+    table["summonTimeLimit"] = data.SummonTimeLimit;
+    table["summonedAt"]      = data.SummonedAt;
+    table["nextPearl"]       = data.NextPearl;
+    table["nextTactics"]     = data.NextTactics;
+    table["nextRendezvous"]  = data.NextRendezvous;
+    table["style"]           = std::to_underlying(data.Style);
+    table["options"]         = std::to_underlying(data.Options);
+    table["armorLocks"]      = std::to_underlying(data.ArmorLocks);
+
+    return table;
+}
+
+void SetFellowLuaTable(fellowutils::FellowData_t& data, sol::table table)
+{
+    TracyZoneScoped;
+
+    data.Race            = table.get_or<uint8>("race", data.Race);
+    data.NameId          = table.get_or<uint8>("nameId", data.NameId);
+    data.Face            = table.get_or<uint8>("face", data.Face);
+    data.Size            = table.get_or<uint8>("size", data.Size);
+    data.Personality     = table.get_or<uint8>("personality", data.Personality);
+    data.Level           = table.get_or<uint8>("level", data.Level);
+    data.LevelCap        = table.get_or<uint8>("levelCap", data.LevelCap);
+    data.Exp             = table.get_or<uint16>("exp", data.Exp);
+    data.Bond            = table.get_or<uint8>("bond", data.Bond);
+    data.BondCap         = table.get_or<uint8>("bondCap", data.BondCap);
+    data.Head            = table.get_or<uint8>("head", data.Head);
+    data.Body            = table.get_or<uint16>("body", data.Body);
+    data.Hands           = table.get_or<uint16>("hands", data.Hands);
+    data.Legs            = table.get_or<uint16>("legs", data.Legs);
+    data.Feet            = table.get_or<uint16>("feet", data.Feet);
+    data.Main            = table.get_or<uint16>("main", data.Main);
+    data.Sub             = table.get_or<uint16>("sub", data.Sub);
+    data.Kills           = table.get_or<uint16>("kills", data.Kills);
+    data.SummonTimeLimit = table.get_or<uint16>("summonTimeLimit", data.SummonTimeLimit);
+    data.SummonedAt      = table.get_or<uint32>("summonedAt", data.SummonedAt);
+    data.NextPearl       = table.get_or<uint32>("nextPearl", data.NextPearl);
+    data.NextTactics     = table.get_or<uint32>("nextTactics", data.NextTactics);
+    data.NextRendezvous  = table.get_or<uint32>("nextRendezvous", data.NextRendezvous);
+
+    const uint8  style      = std::to_underlying(data.Style);
+    const uint32 options    = std::to_underlying(data.Options);
+    const uint8  armorLocks = std::to_underlying(data.ArmorLocks);
+
+    data.Style      = static_cast<xi::FellowStyle>(table.get_or<uint8>("style", style));
+    data.Options    = static_cast<xi::FellowOption>(table.get_or<uint32>("options", options));
+    data.ArmorLocks = static_cast<xi::FellowArmorLock>(table.get_or<uint8>("armorLocks", armorLocks));
+}
+
+void OnFellowKill(CBaseEntity* PFellow, CCharEntity* PChar, const uint16 kills, const uint16 killLimit)
+{
+    TracyZoneScoped;
+
+    sol::function onKill = lua["xi"]["fellow"]["onKill"];
+    if (!onKill.valid())
+    {
+        return;
+    }
+
+    auto result = onKill(PFellow, PChar, kills, killLimit);
+    if (!result.valid())
+    {
+        sol::error err = result;
+        ShowError("luautils::OnFellowKill: %s", err.what());
+    }
+}
+
+void OnFellowTrigger(CCharEntity* PChar, CBaseEntity* PFellow)
+{
+    TracyZoneScoped;
+
+    sol::function onTrigger = lua["xi"]["fellow"]["onTrigger"];
+    if (!onTrigger.valid())
+    {
+        return;
+    }
+
+    auto result = onTrigger(PChar, PFellow);
+    if (!result.valid())
+    {
+        sol::error err = result;
+        ShowError("luautils::OnFellowTrigger: %s", err.what());
+    }
+}
+
+void OnFellowDisband(CCharEntity* PChar, CBaseEntity* PFellow)
+{
+    TracyZoneScoped;
+
+    sol::function onDisband = lua["xi"]["fellow"]["onDisband"];
+    if (!onDisband.valid())
+    {
+        return;
+    }
+
+    auto result = onDisband(PChar, PFellow);
+    if (!result.valid())
+    {
+        sol::error err = result;
+        ShowError("luautils::OnFellowDisband: %s", err.what());
+    }
+}
+
+void OnFellowLeave(CBaseEntity* PFellow, CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    sol::function onLeave = lua["xi"]["fellow"]["onLeave"];
+    if (!onLeave.valid())
+    {
+        return;
+    }
+
+    auto result = onLeave(PFellow, PChar);
+    if (!result.valid())
+    {
+        sol::error err = result;
+        ShowError("luautils::OnFellowLeave: %s", err.what());
     }
 }
 

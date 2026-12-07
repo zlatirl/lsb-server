@@ -36,6 +36,10 @@ zones[xi.zone.ORDELLES_CAVES] =
         GERWITZS_SWORD_DIALOG         = 7440,  -- Mine sword shall pierce thy tongue!
         GERWITZS_SOUL_DIALOG          = 7441,  -- Long have I waited. I will tell all...
         OINTMENT_DRAWS_CREATURE       = 7457,  -- The ointment's odor draws out a creature!
+        FELLOW_SLIME_SPOTTED          = 7480,  -- This slime may have the <keyitem>...
+        FELLOW_SLIME_CHARGE           = 7492,  -- Come on, <name>, let's take it by force!
+        FELLOW_SLIME_DEFEATED         = 7504,  -- Tough little slime, wasn't it?
+        FELLOW_SLIME_CHECK            = 7516,  -- I wonder if it has the <keyitem>...
         PLAYER_OBTAINS_ITEM           = 8402,  -- <name> obtains <item>!
         UNABLE_TO_OBTAIN_ITEM         = 8403,  -- You were unable to obtain the item.
         PLAYER_OBTAINS_TEMP_ITEM      = 8404,  -- <name> obtains the temporary item: <item>!
@@ -54,6 +58,7 @@ zones[xi.zone.ORDELLES_CAVES] =
         NECROPLASM          = GetFirstID('Necroplasm'),
         APPARATUS_ELEMENTAL = GetTableOfIDs('Air_Elemental')[2], -- Second elemental in the list
         AROMA_LEECH         = GetFirstID('Aroma_Leech'),
+        METALLIC_SLIME      = GetFirstID('Metallic_Slime'),
     },
     npc =
     {

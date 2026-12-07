@@ -12,6 +12,7 @@ zones[xi.zone.SAUROMUGUE_CHAMPAIGN_S] =
         ITEM_OBTAINED                 = 6395,  -- Obtained: <item>.
         GIL_OBTAINED                  = 6396,  -- Obtained <number> gil.
         KEYITEM_OBTAINED              = 6398,  -- Obtained key item: <keyitem>.
+        FELLOW_MESSAGE_OFFSET         = 6424,  -- I'm ready. I suppose.
         CARRIED_OVER_POINTS           = 7006,  -- You have carried over <number> login point[/s].
         LOGIN_CAMPAIGN_UNDERWAY       = 7007,  -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008,  -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
@@ -20,6 +21,7 @@ zones[xi.zone.SAUROMUGUE_CHAMPAIGN_S] =
         CAMPAIGN_RESULTS_TALLIED      = 7530,  -- Campaign results tallied.
         FOUND_ITEM_WITH_EASE          = 7721,  -- It appears your chocobo found this item with ease.
         DOOR_FIRMLY_SEALED            = 7740,  -- The door is firmly sealed.
+        SANDWORM_SWALLOWS             = 8252,  -- The sandworm swallows you whole!
         SURRENDER_CEREMONY_HASTE      = 8488,  -- The surrender ceremony is about to commence underground. Make haste before all is lost!
         VOIDWALKER_DESPAWN            = 8500,  -- The monster fades before your eyes, a look of disappointment on its face.
         VOIDWALKER_NO_MOB             = 8687,  -- The <keyitem> quivers ever so slightly, but emits no light. There seem to be no monsters in the area.
@@ -36,6 +38,7 @@ zones[xi.zone.SAUROMUGUE_CHAMPAIGN_S] =
     {
         BALAM_QUITZ = GetFirstID('Balam-Quitz'),
         COQUECIGRUE = GetFirstID('Coquecigrue'),
+        HYAKINTHOS  = GetFirstID('Hyakinthos'),
 
         VOIDWALKER =
         {

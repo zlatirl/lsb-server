@@ -10,7 +10,19 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 end
 
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
-    skill:setMsg(xi.mobskills.mobGazeMove(mob, target, xi.effect.SLOW, 1250, 0, 120))
+    local power    = 1250
+    local duration = 120
+
+    if mob:getPool() == xi.mobPool.QUAGMIRE_PUGIL then
+        power = 2000
+    elseif mob:getPool() == xi.mobPool.CAPRICORNUS then
+        power    = 2500
+        duration = 15
+
+        mob:resetEnmity(target)
+    end
+
+    skill:setMsg(xi.mobskills.mobGazeMove(mob, target, xi.effect.SLOW, power, 0, duration))
 
     return xi.effect.SLOW
 end

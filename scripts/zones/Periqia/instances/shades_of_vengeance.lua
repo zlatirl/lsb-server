@@ -32,6 +32,10 @@ instanceObject.onInstanceCreated = function(instance)
     for i = 0, 9 do
         SpawnMob(ID.mob.K23H1_LAMIA + i, instance)
     end
+
+    for _, doorID in ipairs(ID.npc.SHADES_OPEN_DOORS) do
+        GetNPCByID(doorID, instance):setAnimation(xi.animation.OPEN_DOOR)
+    end
 end
 
 instanceObject.onInstanceCreatedCallback = function(player, instance)

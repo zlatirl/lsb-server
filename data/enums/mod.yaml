@@ -1282,6 +1282,10 @@ values:
   wsdmg_glory_slash:       809
   wsdmg_tartarus_torpor:   810
 
+  # Local additions (2000+ kept clear of upstream's IDs)
+  adds_spell:         2000 # ERA Custom: grants the spell with this ID while the item is equipped
+  enhances_sic_ready: 2001 # Sic/Ready give the pet this much TP plus the same amount of TP Bonus for that move (Aymur)
+
   # The spares take care of finding the next ID to use so long as we don't forget to list IDs that have been freed up by refactoring.
   # 570 through 825 used by WS DMG mods these are not spares.
   # SPARE IDs: 1222 and onward

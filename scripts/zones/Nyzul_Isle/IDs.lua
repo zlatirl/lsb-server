@@ -127,6 +127,9 @@ zones[xi.zone.NYZUL_ISLE] =
         ACCEPT_THY_DESTRUCTION        = 7561, -- Accept thy destruction... Wish for eternity...yearn for immortality... Sense thy transience...know thy insignificance...
         OMEGA_SPAM                    = 7562, -- ΩΩΩΩΩΩΩ
         SHALL_KNOW_OBLIVION           = 7563, -- I am...Alexander... The fearful...shall be embraced... The bold...shall know oblivion...
+        QUITE_THE_ACCOMPLISHMENT      = 7564, -- Quite the accomplishment. Never would I have expected you to surpass Zahak.
+        POWER_OF_MYTH                 = 7567, -- Hahaha! Come, then, and bear witness to the power of myth!
+        YOU_FEEL_IT                   = 7568, -- You feel it, do you not <name>? The quickening of the blood, the life bubbling up within you... That is the Aftermath! Surrender to it, and know the true power of mine arm!
         LIGHTNING_CELL_SPARKS         = 7571, -- The % begins to crackle and emit sparks!
     },
 
@@ -157,6 +160,10 @@ zones[xi.zone.NYZUL_ISLE] =
         -- Instance ID: 60 - Waking the Colossus/Divine Interference
         ALEXANDER_WTC   = GetFirstID('Alexander_WTC'),
         ALEXANDER_IMAGE = GetTableOfIDs('Alexander_Image'),
+
+        -- Instance ID: 7703 - Forging a New Myth
+        BALRAHN = GetFirstID('Balrahn'),
+        ZAHAK   = GetFirstID('Zahak'),
     },
 
     npc =

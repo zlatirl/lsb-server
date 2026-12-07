@@ -2275,6 +2275,22 @@ auto UnhookMob(CCharEntity* PChar, Lost lost) -> uint8
     return 0;
 }
 
+// ERA Custom: era fishing. Which fish bites stays LSB's; the fight itself uses era's values.
+void ApplyEraFight(fishresponse_t* response, uint8 fishingSkill)
+{
+    const int32 catchLevel = response->catchlevel;
+    const int32 skill      = fishingSkill;
+    const int32 baseDiff   = catchLevel - skill;
+
+    response->stamina   = static_cast<uint16>(std::clamp(15 * baseDiff * baseDiff + catchLevel * 100, 0, 0xFFFF));
+    response->regen     = static_cast<uint16>(catchLevel > skill ? 128 + (catchLevel - skill) / 4 : (128 - (skill - catchLevel)) / 4);
+    response->attackdmg = static_cast<uint16>(skill + 100);
+    response->heal      = 140;
+    response->response  = 20;
+    response->delay     = 13;
+    response->timelimit = 60;
+}
+
 auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* bait, fishingarea_t* area) -> fishresponse_t*
 {
     fishresponse_t* response    = new fishresponse_t();
@@ -2850,6 +2866,11 @@ auto FishingCheck(CCharEntity* PChar, uint8 fishingSkill, rod_t* rod, bait_t* ba
 
     response->areaid       = area->areaId;
     response->fishingToken = PChar->fishingToken;
+
+    if (response->hooked)
+    {
+        ApplyEraFight(response, fishingSkill); // ERA Custom
+    }
 
     return response;
 }

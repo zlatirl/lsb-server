@@ -27,7 +27,7 @@ npcs:
   17035293:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-482.444, -10.525, -351.085, 138]
     render:
       look:
         type:  equipped
@@ -49,7 +49,7 @@ npcs:
   17035294:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-394.407, -10.426, -399.420, 13]
     render:
       look:
         type:  equipped
@@ -71,7 +71,7 @@ npcs:
   17035295:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-396.368, -10.376, -399.132, 92]
     render:
       look:
         type:  equipped
@@ -93,7 +93,7 @@ npcs:
   17035296:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-159.295, -9.678, -345.216, 216]
     render:
       look:
         type:  equipped
@@ -115,7 +115,7 @@ npcs:
   17035297:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-156.309, -9.681, -343.795, 140]
     render:
       look:
         type:  equipped
@@ -137,7 +137,7 @@ npcs:
   17035298:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-144.974, -10.895, -345.040, 10]
     render:
       look:
         type:  equipped
@@ -159,7 +159,7 @@ npcs:
   17035299:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-561.643, -10.327, -83.420, 38]
     render:
       look:
         type:  equipped
@@ -181,7 +181,7 @@ npcs:
   17035300:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-525.474, -10.631, -89.094, 76]
     render:
       look:
         type:  equipped
@@ -203,7 +203,7 @@ npcs:
   17035301:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-567.581, -10.324, -81.104, 243]
     render:
       look:
         type:  equipped
@@ -225,7 +225,7 @@ npcs:
   17035302:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-306.640, -10.738, -63.086, 153]
     render:
       look:
         type:  equipped
@@ -247,7 +247,7 @@ npcs:
   17035303:
     script:       Imperial_Stormer
     display_name: Imperial Stormer
-    at:           [-476.615, -10.461, -355.162, 117]
+    at:           [-291.288, -10.091, -55.349, 26]
     render:
       look:
         type:  equipped
@@ -673,7 +673,7 @@ npcs:
         sub:   28672
       entity_flags: 27
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -687,7 +687,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17035482:
@@ -700,7 +700,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17035483:
@@ -713,7 +713,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17035484:

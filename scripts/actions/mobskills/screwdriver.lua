@@ -22,6 +22,10 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     params.canCrit        = true
     params.criticalChance = { 1.00, 1.00, 1.00 }
 
+    if mob:getPool() == xi.mobPool.QUAGMIRE_PUGIL then
+        params.shadowBehavior = xi.mobskills.shadowBehavior.NUMSHADOWS_2
+    end
+
     local info = xi.mobskills.mobPhysicalMove(mob, target, skill, action, params)
 
     if xi.mobskills.processDamage(mob, target, skill, action, info) then

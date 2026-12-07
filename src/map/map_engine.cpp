@@ -58,6 +58,7 @@
 
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
+#include "utils/fellowutils.h"
 #include "utils/fishingutils.h"
 #include "utils/gardenutils.h"
 #include "utils/guildutils.h"
@@ -223,6 +224,7 @@ auto MapEngine::init() -> Task<void>
     fishingutils::InitializeFishingSystem();
 
     monstrosity::LoadStaticData();
+    fellowutils::LoadStaticData();
 
     if (!config_.controlledWeather)
     {

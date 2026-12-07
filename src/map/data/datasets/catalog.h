@@ -27,6 +27,8 @@
 #include "data/datasets/ecosystems/yaml.h"
 #include "data/datasets/experience/dataset.h"
 #include "data/datasets/experience/yaml.h"
+#include "data/datasets/fellows/dataset.h"
+#include "data/datasets/fellows/yaml.h"
 #include "data/datasets/grades/dataset.h"
 #include "data/datasets/grades/yaml.h"
 #include "data/datasets/job_points/dataset.h"
@@ -85,7 +87,7 @@ struct DatasetCatalog
     }
 };
 
-using Catalog     = DatasetCatalog<animation_locks::Dataset, status_effects::Dataset, ecosystems::Dataset, merits::Dataset, grades::Dataset, stats::Dataset, skills::Dataset, experience::Dataset, monstrosity::Dataset, weapon_skills::Dataset, traits::Dataset, job_points::Dataset, spells::Dataset, mob_skills::Dataset>;
+using Catalog     = DatasetCatalog<animation_locks::Dataset, status_effects::Dataset, ecosystems::Dataset, merits::Dataset, grades::Dataset, stats::Dataset, skills::Dataset, experience::Dataset, monstrosity::Dataset, weapon_skills::Dataset, traits::Dataset, job_points::Dataset, spells::Dataset, mob_skills::Dataset, fellows::Dataset>;
 using ZoneCatalog = DatasetCatalog<zones::settings::Dataset, zones::npcs::Dataset, zones::mobs::Dataset, zones::regions::Dataset>;
 
 } // namespace xi::data::datasets

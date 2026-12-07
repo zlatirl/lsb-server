@@ -22,6 +22,8 @@ zones[xi.zone.LOWER_DELKFUTTS_TOWER] =
         MEMBERS_LEVELS_ARE_RESTRICTED    = 7217,  -- Your party is unable to participate because certain members' levels are restricted.
         FISHING_MESSAGE_OFFSET           = 7262,  -- You can't fish here.
         SOMETHING_HUGE_BEARING_DOWN      = 7511,  -- Something huge is bearing down upon you!
+        FELLOW_CHECK_ON_LUTO             = 7650,  -- Luto has been gone for a while... I wonder if she's okay.
+        FELLOW_FAKE_LUTO                 = 7668,  -- Why would that creature take on Luto's form...?
         PLAYER_OBTAINS_ITEM              = 8646,  -- <name> obtains <item>!
         UNABLE_TO_OBTAIN_ITEM            = 8647,  -- You were unable to obtain the item.
         PLAYER_OBTAINS_TEMP_ITEM         = 8648,  -- <name> obtains the temporary item: <item>!
@@ -38,6 +40,7 @@ zones[xi.zone.LOWER_DELKFUTTS_TOWER] =
         EPIALTES      = GetFirstID('Epialtes'),
         EURYMEDON     = GetFirstID('Eurymedon'),
         DISASTER_IDOL = GetFirstID('Disaster_Idol'),
+        ILLUSORY_POT  = GetFirstID('Illusory_Pot'),
     },
     npc =
     {

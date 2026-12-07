@@ -37,6 +37,8 @@ content.mobs =
     { baseID = ID.mob.DEBAUCHER, offset = 1 },
 }
 
+content.wallNPCs = ID.npc.SEAGULL_OPEN_DOORS
+
 content.loot =
 {
     appraisalReward =
@@ -416,6 +418,12 @@ local fleeTiers =
     { maxLevelDifference =  4, text = ID.text.EXCALIACE_MESSAGE_OFFSET + 13, speed = 120 }, -- H-help!!!
 }
 
+local function hasReached(excaliace, point)
+    local pos = excaliace:getPos()
+
+    return math.abs(pos.x - point.x) <= 1 and math.abs(pos.z - point.z) <= 1
+end
+
 local function startFleeing(excaliace, currentTime, flee)
     excaliace:clearPath()
 
@@ -459,7 +467,7 @@ local escortHandlers =
         local point = section.startPoints[step]
 
         if point then
-            if not excaliace:atPoint(point.x, point.y, point.z) then
+            if not hasReached(excaliace, point) then
                 excaliace:pathThrough({ point.x, point.y, point.z })
 
                 return
@@ -621,7 +629,7 @@ local function updateEscort(excaliace, instance)
         return
     end
 
-    if not excaliace:atPoint(point.x, point.y, point.z) then
+    if not hasReached(excaliace, point) then
         excaliace:pathThrough({ point.x, point.y, point.z })
 
         return

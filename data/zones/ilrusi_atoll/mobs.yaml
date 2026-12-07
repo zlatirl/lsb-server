@@ -224,6 +224,8 @@ templates:
           model: 1977
       spawn:
         type: [scripted]
+      stats:
+        hp: 1500
     allegiance: player
 
   Draugar:
@@ -779,6 +781,24 @@ templates:
       spawn:
         type: [scripted]
 
+  Wreckage:
+    id:           20019
+    display_name: Wreckage
+    species:      fortifications
+    attributes:
+      combat:
+        delay: 32767
+      render:
+        look:
+          type:  standard
+          model: 1580
+        entity_flags: 131
+        hitbox:       12
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 1200
+
 spawns:
   17002497:
     template: Percipient_Fish
@@ -974,44 +994,79 @@ spawns:
     level:    [79, 80]
   17002545:
     template: Demolition_Automaton
+    at:       [368.200, -7.500, -464.497, 0]
+    level:    [75, 75]
+  17002546:
+    template: Wreckage
+    at:       [212.838, -6.500, -281.078, 0]
+    level:    [75, 75]
+  17002547:
+    template: Wreckage
+    at:       [294.870, -6.500, -359.301, 0]
+    level:    [75, 75]
+  17002548:
+    template: Wreckage
+    at:       [343.707, -6.500, -363.700, 0]
+    level:    [75, 75]
+  17002549:
+    template: Wreckage
+    at:       [414.269, -6.500, -439.766, 0]
+    level:    [75, 75]
+  17002550:
+    template: Wreckage
+    at:       [464.223, -6.500, -437.038, 0]
+    level:    [75, 75]
   17002551:
     template: Carrion_Crab
+    at:       [210.838, -6.500, -279.078, 0]
     level:    [76, 78]
   17002552:
     template: Carrion_Crab
+    at:       [292.870, -6.500, -357.301, 0]
     level:    [76, 78]
   17002553:
     template: Carrion_Crab
+    at:       [342.640, -5.445, -367.195, 79]
     level:    [76, 78]
   17002554:
     template: Carrion_Crab
+    at:       [413.772, -5.415, -442.912, 74]
     level:    [76, 78]
   17002555:
     template: Carrion_Crab
+    at:       [462.994, -5.185, -440.014, 208]
     level:    [76, 78]
   17002556:
     template: Imp
+    at:       [339.274, -4.237, -422.637, 28]
     level:    [76, 78]
   17002557:
     template: Imp
+    at:       [301.948, -5.782, -398.137, 29]
     level:    [76, 78]
   17002558:
     template: Imp
+    at:       [283.806, -6.767, -338.079, 234]
     level:    [76, 78]
   17002559:
     template: Imp
+    at:       [267.680, -7.676, -324.942, 69]
     level:    [76, 78]
   17002560:
     template: Imp
+    at:       [233.484, -1.061, -334.700, 202]
     level:    [76, 78]
   17002561:
     template: Imp
+    at:       [376.913, -4.119, -350.951, 121]
     level:    [76, 78]
   17002562:
     template: Imp
+    at:       [462.011, -4.058, -459.175, 215]
     level:    [76, 78]
   17002563:
     template: Imp
+    at:       [427.937, -4.358, -470.083, 33]
     level:    [76, 78]
   17002577:
     template: Kelp_Pugil

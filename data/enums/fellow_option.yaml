@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  flags: true
+  cpp:
+    underlying: uint32_t
+  lua:
+    table: xi.fellowOption
+
+values:
+  none:                0x00000000
+  aoe_weapon_skills:   0x00000001
+  signal_low_hp:       0x00000002
+  signal_low_mp:       0x00000004
+  signal_weapon_skill: 0x00000008
+  signal_other:        0x00000010
+  tm_fortitude:        0x00000020
+  tm_might:            0x00000040
+  tm_endurance:        0x00000080

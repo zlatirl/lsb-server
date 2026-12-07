@@ -2259,9 +2259,11 @@ spawns:
     level:    [34, 36]
   17350941:
     template: Carrion_Dragon
+    at:       [-190.727, -9.916, 47.349, 112]
     level:    [40, 40]
   17350942:
     template: Carrion_Dragon
+    at:       [-189.426, -10.500, 42.516, 112]
     level:    [40, 40]
 
 slots:

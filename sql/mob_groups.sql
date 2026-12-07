@@ -101,7 +101,8 @@ INSERT INTO `mob_groups` VALUES (34,3262,55,'Qiqirn_Pecheur',0,128,0,0,0,0,NULL)
 INSERT INTO `mob_groups` VALUES (35,2222,55,'Khimaira_14X',0,128,0,25000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (36,2582,55,'Martial_Maestro_Megomak',0,128,0,8000,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (37,8167,55,'Clavauert_B_Chanoix',0,128,0,0,0,1,NULL);
-INSERT INTO `mob_groups` VALUES (38,973,55,'Demolition_Automaton',0,128,0,0,0,1,NULL);
+INSERT INTO `mob_groups` VALUES (38,973,55,'Demolition_Automaton',0,128,0,1500,0,1,NULL);
+INSERT INTO `mob_groups` VALUES (39,20019,55,'Wreckage',0,128,0,1200,0,0,NULL);
 
 -- ------------------------------------------------------------
 -- Periqia (Zone 56)
@@ -119,7 +120,7 @@ INSERT INTO `mob_groups` VALUES (9,1112,56,'Draugars_Wyvern',0,128,0,0,0,0,NULL)
 INSERT INTO `mob_groups` VALUES (10,865,56,'Cursed_Chigoe',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (11,1274,56,'Experimental_Undead_thf',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (12,5468,56,'Experimental_Undead_brd',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (13,5469,56,'Experimental_Undead_blm',0,128,0,0,9999,0,NULL);
+INSERT INTO `mob_groups` VALUES (13,20021,56,'Experimental_Undead_fake',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (14,431,56,'Black_Baron',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (15,715,56,'Chigoe_Breeder',0,128,0,9000,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (16,285,56,'Augmented_Chigoe',0,128,0,500,0,0,NULL);
@@ -146,6 +147,10 @@ INSERT INTO `mob_groups` VALUES (1958,2593,56,'Maymun_27',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (1959,2594,56,'Maymun_33',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (1960,2595,56,'Maymun_53',0,128,0,0,0,1,NULL);
 INSERT INTO `mob_groups` VALUES (1961,2596,56,'Maymun_74',0,128,0,0,0,1,NULL);
+INSERT INTO `mob_groups` VALUES (1962,2338,56,'Lamia_Necromancer',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (1963,2361,56,'Lamia_Toxophilite',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (1964,2326,56,'Lamia_Chaukidar',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (1965,2332,56,'Lamia_Fatedealer',0,128,0,0,0,0,NULL);
 
 -- ------------------------------------------------------------
 -- The_Ashu_Talif (Zone 60)
@@ -258,9 +263,9 @@ INSERT INTO `mob_groups` VALUES (39,3060,66,'Orochi',0,128,0,25000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (1,2401,69,'Leujaoam_Worm',0,128,0,0,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (2,3259,69,'Qiqirn_Miner',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3,2671,69,'Mineral_Eater',0,128,0,0,9999,0,NULL);
-INSERT INTO `mob_groups` VALUES (4,739,69,'Clavauert_B_Chanoix',0,128,0,0,0,0,NULL); -- TODO: capture level from retail
-INSERT INTO `mob_groups` VALUES (5,1433,69,'Frozen_Bones',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (6,1489,69,'Gelid_Bhoot',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (4,739,69,'Clavauert_B_Chanoix',0,128,0,3000,0,1,NULL); -- TODO: capture level from retail
+INSERT INTO `mob_groups` VALUES (5,1433,69,'Frozen_Bones',0,128,0,0,9999,0,NULL);
+INSERT INTO `mob_groups` VALUES (6,1489,69,'Gelid_Bhoot',0,128,0,0,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (7,774,69,'Coney',0,128,0,0,0,0,NULL); -- TODO: capture level from retail
 INSERT INTO `mob_groups` VALUES (8,2065,69,'Imp',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (9,1474,69,'Gasharyad',0,128,0,0,0,0,NULL);
@@ -302,6 +307,9 @@ INSERT INTO `mob_groups` VALUES (44,4075,69,'Udhaaman',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (45,4469,69,'Yhalbin',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (46,813,69,'Count_Dracula',0,128,0,25000,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (47,866,69,'Cursed_Doppelganger',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (48,20020,69,'Ice_Cage',0,128,0,300,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (49,5872,69,'Qiqirn_Mine',0,128,0,0,0,1,NULL);
+INSERT INTO `mob_groups` VALUES (50,20022,69,'Frozen_Bones_War',0,128,0,0,0,0,NULL);
 
 -- ------------------------------------------------------------
 -- Zhayolm_Remnants (Zone 73)
@@ -466,14 +474,14 @@ INSERT INTO `mob_groups` VALUES (16,2619,74,'Merrow_Chantress',0,128,1659,0,0,0,
 INSERT INTO `mob_groups` VALUES (17,5192,74,'Reserve_Draugar_thf',0,128,2089,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (18,1505,74,'Gespenst',0,128,949,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (19,3246,74,'Qiqirn_Astrologer',0,128,2052,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (20,3215,74,'Psycheflayer',0,128,2029,14000,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (20,3215,74,'Psycheflayer',0,128,2029,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (21,3267,74,'Qiqirn_Treasure_Hunter',0,128,2053,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (22,3258,74,'Qiqirn_Mine',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (23,1015,74,'Deviate_Bhoot',0,128,641,14000,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (23,1015,74,'Deviate_Bhoot',0,128,641,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (24,218,74,'Archaic_Gear',0,128,155,0,0,0,NULL);
--- zone 74 group 25: free
+INSERT INTO `mob_groups` VALUES (25,9201,74,'Psycheflayer_NM',0,128,3423,12000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (26,2890,74,'Nipper',0,128,1817,0,0,0,NULL);
--- zone 74 group 27: free
+INSERT INTO `mob_groups` VALUES (27,9200,74,'Deviate_Bhoot_NM',0,128,3422,14000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (28,2653,74,'Migrant_Russula',0,128,1671,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (29,978,74,'Demonic_Rose',0,128,608,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (30,1018,74,'Devil_Manta',0,128,643,0,0,0,NULL);
@@ -619,8 +627,8 @@ INSERT INTO `mob_groups` VALUES (7,263,76,'Ashu_Talif_Crew_rng',0,128,0,0,0,0,NU
 INSERT INTO `mob_groups` VALUES (8,5431,76,'Ashu_Talif_Crew_rdm',0,128,0,0,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (9,5728,76,'Ashu_Talif_Crew_cor',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (10,1933,76,'Heraldic_Imp',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (11,933,76,'Deadpan_Devilet',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (12,963,76,'Dekka',0,128,602,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (11,933,76,'Deadpan_Devilet',0,128,0,39000,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (12,963,76,'Dekka',0,128,602,39200,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (13,1448,76,'Gakke',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (14,1017,76,'Devilet',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (15,3191,76,'Powderkeg_Yanadahn',0,128,2019,0,0,0,NULL);
@@ -631,7 +639,7 @@ INSERT INTO `mob_groups` VALUES (20,6555,76,'Guard_Skeleton_blm',0,128,0,0,0,0,N
 INSERT INTO `mob_groups` VALUES (21,6533,76,'Doom_Mage',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (22,218,76,'Archaic_Gear',0,128,154,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (23,219,76,'Archaic_Gears',0,128,154,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (24,1862,76,'Gyroscopic_Gear',0,128,1262,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (24,1862,76,'Gyroscopic_Gear',0,128,1262,17233,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (25,1079,76,'Don_Poroggo',0,128,673,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (26,6556,76,'Guard_Skeleton_war',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (27,1863,76,'Gyroscopic_Gears',0,128,1263,0,0,0,NULL);
@@ -640,7 +648,7 @@ INSERT INTO `mob_groups` VALUES (29,2878,76,'Night_Eft',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (30,3456,76,'Sand_Lizard',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (31,962,76,'Deinonychus',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (32,732,76,'Citadel_Chelonian',0,128,474,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (33,2431,76,'Long-Armed_Chariot',0,128,1531,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (33,2431,76,'Long-Armed_Chariot',0,128,1531,53418,0,0,NULL);
 
 -- Silver Sea Remnants II
 -- TODO: capture levels from retail
@@ -968,8 +976,8 @@ INSERT INTO `mob_groups` VALUES (289,2800,77,'Naja_Salaheem',0,128,0,1000,0,1,NU
 INSERT INTO `mob_groups` VALUES (290,3332,77,'Razfahd',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (291,82,77,'Alexander_NP',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (292,3327,77,'Raubahn',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (293,4489,77,'Zahak',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (294,334,77,'Balrahn',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (293,4489,77,'Zahak',0,128,0,50000,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (294,20018,77,'Balrahn',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (295,7087,77,'Alexander_WTC',0,128,0,30000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (296,7088,77,'Alexander_Image',0,128,0,2050,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (297,0,77,'Moon_Rabbit',0,128,0,0,0,0,NULL);
@@ -1027,9 +1035,9 @@ INSERT INTO `mob_groups` VALUES (3709,1349,86,'Five_Moons',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3710,1545,86,'Giddy_Bomb',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3711,1706,86,'Goblin_Reaver',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3712,2103,86,'Iron_Ram_Knight',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (3713,2254,86,'King_Arthro',0,128,1448,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (3713,2254,86,'King_Arthro',0,128,1448,37000,30000,0,NULL);
 INSERT INTO `mob_groups` VALUES (3714,2271,86,'Knight_Crab',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (3715,2322,86,'Lambton_Worm',0,128,1481,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (3715,2322,86,'Lambton_Worm',0,128,1481,80000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3716,2837,86,'Nickel_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3717,2839,86,'Nicolaus',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (3718,2909,86,'Norvallen_Knight',0,128,0,0,0,0,NULL);
@@ -1126,9 +1134,9 @@ INSERT INTO `mob_groups` VALUES (4637,602,93,'Cadet_Woundpatcher_III',0,128,0,0,
 INSERT INTO `mob_groups` VALUES (4638,609,93,'Cait_Sith_Ceithir',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4639,907,93,'Darksteel_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4640,1753,93,'Gold_Quadav',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4641,1841,93,'Guivre',0,128,1251,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (4641,1841,93,'Guivre',0,128,1251,57000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4642,2102,93,'Iron_Quadav',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4643,2322,93,'Lambton_Worm',0,128,1481,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (4643,2322,93,'Lambton_Worm',0,128,1481,80000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4644,2415,93,'Lilisette',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4645,2486,93,'Magnes_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4646,3273,93,'Quadav_Carrier',0,128,0,0,0,0,NULL);
@@ -1246,7 +1254,7 @@ INSERT INTO `mob_groups` VALUES (6878,1315,129,'Federation_Garrison',0,128,0,0,0
 INSERT INTO `mob_groups` VALUES (6879,1316,129,'Federation_Infantry',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6882,1702,129,'Goblin_Poisoner',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6884,2309,129,'Laa_Yaku_the_Austere',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (6885,2322,129,'Lambton_Worm',0,128,1481,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (6885,2322,129,'Lambton_Worm',0,128,1481,80000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6886,2406,129,'Libran_Caster',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6888,6242,129,'Old_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6889,2985,129,'Onyx_Mine',0,128,0,0,0,0,NULL);
@@ -1259,7 +1267,7 @@ INSERT INTO `mob_groups` VALUES (6895,3040,129,'Orcish_Turret',0,128,0,0,0,0,NUL
 INSERT INTO `mob_groups` VALUES (6896,3243,129,'Python_Mercenary',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6898,3464,129,'Sapphirine_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6899,3504,129,'Scorpion_Caster',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (6900,3549,129,'Serket',0,128,2202,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (6900,3549,129,'Serket',0,128,2202,65000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6902,3986,129,'Trained_Bat',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6903,3987,129,'Trained_Crab',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (6904,3988,129,'Trained_Scorpion',0,128,0,0,0,0,NULL);

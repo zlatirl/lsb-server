@@ -16,8 +16,19 @@ zones[xi.zone.THRONE_ROOM_S] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        CLEARED_BUT_MEMBERS_ENGAGED   = 7602, -- You are cleared to enter the battlefield, but you cannot while party members are engaged in combat.
+        PARTY_MEMBERS_ARE_ENGAGED     = 7615, -- The battlefield where your party members are engaged in combat is locked. Access is denied.
+        MEMBERS_OF_YOUR_PARTY         = 7906, -- Currently, <number> members of your party (including yourself) have clearance to enter the battlefield.
+        MEMBERS_OF_YOUR_ALLIANCE      = 7907, -- Currently, <number> members of your alliance (including yourself) have clearance to enter the battlefield.
+        TIME_LIMIT_FOR_THIS_BATTLE_IS = 7909, -- The time limit for this battle is <number> minutes.
         PARTY_MEMBERS_HAVE_FALLEN     = 7945, -- All party members have fallen in battle. Now leaving the battlefield.
         THE_PARTY_WILL_BE_REMOVED     = 7952, -- If all party members' HP are still zero after # minute[/s], the party will be removed from the battlefield.
+        ENTERING_THE_BATTLEFIELD_FOR  = 7971, -- Entering the battlefield for [Fiat Lux/Darkness Descends/Bonds of Mythril/Unafraid of the Dark]!
+        SHADOW_LORD_WRETCHED_MORTALS  = 8231, -- Wretched, foolish mortals... Ever laboring to forge a path that leads to naught but your own destruction.
+        SHADOW_LORD_FACE_ME           = 8232, -- Have you the courage to hold fast amidst the tortured shrieks of your dying companions!?
+        SHADOW_LORD_NO_END            = 8233, -- You think you have bested me...? Foolish mortals...
+        SHADOW_LORD_COWER_BEFORE_ME   = 8234, -- Cower before me! Behold as the spate of my rage quenches the candle of your trivial existence!
+        SHADOW_LORD_KNEEL_BEFORE_ME   = 8235, -- Kneel before me! Your demise shall portend the extinction of Altana's vile progeny!
         GATHERED_DAWNDROPS_LIGHT      = 8242, -- The gathered dawndrops unleash a brilliant light, melding together to form <keyitem>!
         RETRACED_ALL_JUNCTIONS        = 8243, -- You have retraced all junctions of eventualities. Hasten back to where Cait Sith and Lilisette await.
     },
@@ -26,6 +37,7 @@ zones[xi.zone.THRONE_ROOM_S] =
     },
     npc =
     {
+        ARMOURY_CRATE = GetFirstID('Armoury_Crate'),
     },
 }
 

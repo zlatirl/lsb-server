@@ -2,190 +2,194 @@
 
 npcs:
 
-  17002546:
-    script:       Wreckage
-    display_name: Wreckage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17002547:
-    script:       Wreckage
-    display_name: Wreckage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17002548:
-    script:       Wreckage
-    display_name: Wreckage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17002549:
-    script:       Wreckage
-    display_name: Wreckage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17002550:
-    script:       Wreckage
-    display_name: Wreckage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
   17002564:
-    script:       Qiqirn_Chief_Diver
-    display_name: Qiqirn Chief Diver
+    script:          Qiqirn_Chief_Diver
+    display_name:    Qiqirn Chief Diver
+    at:              [-165.373, -10.035, 318.011, 86]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  133
+    speed:           40
+    animation_speed: 40
+    status:          normal
+    widescan:        true
 
   17002565:
-    script:       Qiqirn_Diver
-    display_name: Qiqirn Diver
+    script:          Qiqirn_Diver
+    display_name:    Qiqirn Diver
+    at:              [-511.057, -4.327, 24.332, 208]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  131
+    speed:           50
+    animation_speed: 80
+    status:          normal
+    widescan:        true
 
   17002566:
-    script:       Qiqirn_Diver
-    display_name: Qiqirn Diver
+    script:          Qiqirn_Diver
+    display_name:    Qiqirn Diver
+    at:              [-516.049, -6.116, 17.952, 236]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  131
+    speed:           50
+    animation_speed: 80
+    status:          normal
+    widescan:        true
 
   17002567:
-    script:       Qiqirn_Diver
-    display_name: Qiqirn Diver
+    script:          Qiqirn_Diver
+    display_name:    Qiqirn Diver
+    at:              [-523.651, -8.006, 14.015, 131]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  131
+    speed:           50
+    animation_speed: 80
+    status:          normal
+    widescan:        true
 
   17002568:
-    script:       Qiqirn_Diver
-    display_name: Qiqirn Diver
+    script:          Qiqirn_Diver
+    display_name:    Qiqirn Diver
+    at:              [-531.114, -7.307, 17.524, 153]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  131
+    speed:           50
+    animation_speed: 80
+    status:          normal
+    widescan:        true
 
   17002569:
-    script:       Qiqirn_Diver
-    display_name: Qiqirn Diver
+    script:          Qiqirn_Diver
+    display_name:    Qiqirn Diver
+    at:              [-542.041, -4.187, 21.187, 139]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1735
+      entity_flags:  131
+    speed:           50
+    animation_speed: 80
+    status:          normal
+    widescan:        true
 
   17002570:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-307.000, -8.000, 264.000, 62]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002571:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-332.000, -3.000, 309.000, 103]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002572:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-275.000, -5.000, 262.000, 165]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002573:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-478.000, -4.000, 135.000, 121]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002574:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-359.000, -8.000, 267.000, 37]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002575:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-407.000, -11.000, 273.000, 165]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002576:
-    script:       Giant_Orobon
-    display_name: Giant Orobon
+    script:          Giant_Orobon
+    display_name:    Giant Orobon
+    at:              [-320.000, -5.000, 298.000, 147]
     render:
       look:
         type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
+        model: 1729
+      entity_flags:  131
+      animation_sub: 4
+    speed:           70
+    animation_speed: 32
+    status:          normal
+    widescan:        true
 
   17002653:
     script: NPC[9d]
@@ -242,7 +246,7 @@ npcs:
         sub:   28672
       entity_flags: 27
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 

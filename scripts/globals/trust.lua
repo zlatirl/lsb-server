@@ -363,7 +363,7 @@ xi.trust.canCast = function(caster, spell, notAllowedTrustIds)
     end
 
     -- Max party size
-    if numPt >= 6 then
+    if numPt + caster:getPartyFellowCount() >= 6 then
         caster:messageSystem(xi.msg.system.TRUST_MAXIMUM_NUMBER)
         return -1
     end

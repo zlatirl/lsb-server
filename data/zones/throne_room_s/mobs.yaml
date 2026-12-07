@@ -77,25 +77,106 @@ templates:
         type: [scripted]
     allegiance: player
 
+  Shadow_Lord_S:
+    id:            3579
+    display_name:  Shadow_Lord
+    species:       shadow_lord
+    type:          [notorious, battlefield]
+    skill_list_id: 1530
+    attributes:
+      combat:
+        skill: great_sword
+      jobs: [drk, blm]
+      render:
+        look:
+          type:  standard
+          model: 2171
+        entity_flags:  133
+        animation_sub: 20
+        model_size:    1
+        hitbox:        35
+      behaviors:
+        aggressive: true
+      mob_mods:
+        immunity: 6182
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 36000
+        mp: 9999
+
+  Shadow_Lord_S_Clone:
+    id:            3579
+    display_name:  Shadow_Lord
+    species:       shadow_lord
+    type:          [notorious, battlefield]
+    attributes:
+      combat:
+        skill: great_sword
+      jobs: [drk, blm]
+      render:
+        look:
+          type:  standard
+          model: 2171
+        entity_flags:  133
+        animation_sub: 20
+        model_size:    1
+        hitbox:        35
+      behaviors:
+        aggressive: true
+      mob_mods:
+        immunity: 6182
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 3600
+
 spawns:
   17416193:
-    script: Shadow_Lord
+    template: Shadow_Lord_S
+    script:   Shadow_Lord
+    at:       [-464.812, -167.699, -239.941, 0]
+    level:    [86, 86]
   17416194:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-466.500, -167.699, -240.000, 0]
+    level:    [86, 86]
   17416195:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-466.500, -167.699, -240.000, 0]
+    level:    [86, 86]
   17416197:
-    script: Shadow_Lord
+    template: Shadow_Lord_S
+    script:   Shadow_Lord
+    at:       [-784.761, -407.699, -479.932, 0]
+    level:    [86, 86]
   17416198:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-786.449, -407.699, -479.991, 0]
+    level:    [86, 86]
   17416199:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-786.449, -407.699, -479.991, 0]
+    level:    [86, 86]
   17416201:
-    script: Shadow_Lord
+    template: Shadow_Lord_S
+    script:   Shadow_Lord
+    at:       [-1104.599, -647.699, -719.917, 0]
+    level:    [86, 86]
   17416202:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-1106.287, -647.699, -719.976, 0]
+    level:    [86, 86]
   17416203:
-    script: Shadow_Lord
+    template: Shadow_Lord_S_Clone
+    script:   Shadow_Lord_Clone
+    at:       [-1106.287, -647.699, -719.976, 0]
+    level:    [86, 86]
   17416205:
     script: Aquila
   17416206:

@@ -56,7 +56,8 @@ xi.einherjar.getMatchingLamps = function(player, chamberId, startTime)
         local lampData = xi.einherjar.decypherLamp(item)
         if
             lampData.chamberId == chamberId and
-            lampData.startTime == startTime
+            lampData.startTime == startTime and
+            item:getLocationID() ~= xi.inv.RECYCLE_BIN -- A dropped lamp sits in the recycle bin, it no longer counts
         then
             table.insert(matchingLamps, item)
         end
@@ -114,7 +115,8 @@ end
 -- Player is dropping a Glowing Lamp
 -- If they're in a chamber and have no matching lamps, ensure they're kicked out
 xi.einherjar.onLampDrop = function(player, lampObj)
-    if player:getZone():getID() ~= xi.zone.HAZHALM_TESTING_GROUNDS then
+    local zone = player:getZone()
+    if not zone or zone:getID() ~= xi.zone.HAZHALM_TESTING_GROUNDS then
         return
     end
 

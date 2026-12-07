@@ -672,6 +672,7 @@ public:
     auto hasRecast(uint8 rType, uint16 recastID, const sol::object& arg2) -> bool;
     void resetRecast(uint8 rType, uint16 recastID); // Reset one recast ID
     void resetRecasts();                            // Reset recasts for the caller
+    void maxAbilityRecasts();                       // Put every Job Ability on its full recast
 
     void addListener(const std::string& eventName, const std::string& identifier, const sol::function& func);
     void removeListener(const std::string& identifier);
@@ -826,6 +827,14 @@ public:
     auto hasPet() -> bool;
     auto hasJugPet() -> bool;
     auto getPet() -> CBaseEntity*;
+    auto hasFellow() -> bool;
+    auto getFellow() -> CBaseEntity*;
+    auto spawnFellow(sol::optional<bool> ignoreZone) -> bool;
+    void despawnFellow();
+    auto getFellowData() -> sol::object;
+    void setFellowData(sol::table table);
+    void deleteFellow();
+    auto getPartyFellowCount() -> uint8;
     auto getPetID() -> uint32;
     auto isAutomaton() -> bool;
     auto isAvatar() -> bool;
@@ -964,6 +973,7 @@ public:
 
     void castSpell(const sol::object& spell, const sol::object& entity); // forces a mob to cast a spell (parameter = spell ID, otherwise picks a spell from its list)
     void useJobAbility(uint16 skillID, const sol::object& pet);          // forces a job ability use (players/pets only)
+    void useWeaponSkill(uint16 wsid, const sol::object& target);
     void useMobAbility(sol::variadic_args va);                           // forces a mob to use a mobability (parameter = skill ID)
     void usePetAbility(uint16 skillId, const sol::object& target) const; // forces a pet to use a pet ability
     auto getAbilityDistance(xi::MobSkill skillID) -> float;              // Returns the specified distance for mob skill

@@ -122,6 +122,56 @@ INSERT INTO `instance_entities` VALUES (5502,17002746);
 INSERT INTO `instance_entities` VALUES (5502,17002748);
 INSERT INTO `instance_entities` VALUES (5502,17002755);
 
+-- Demolition Duty
+-- mobs
+INSERT INTO `instance_entities` VALUES (5503,17002545);
+INSERT INTO `instance_entities` VALUES (5503,17002546);
+INSERT INTO `instance_entities` VALUES (5503,17002547);
+INSERT INTO `instance_entities` VALUES (5503,17002548);
+INSERT INTO `instance_entities` VALUES (5503,17002549);
+INSERT INTO `instance_entities` VALUES (5503,17002550);
+INSERT INTO `instance_entities` VALUES (5503,17002551);
+INSERT INTO `instance_entities` VALUES (5503,17002552);
+INSERT INTO `instance_entities` VALUES (5503,17002553);
+INSERT INTO `instance_entities` VALUES (5503,17002554);
+INSERT INTO `instance_entities` VALUES (5503,17002555);
+INSERT INTO `instance_entities` VALUES (5503,17002556);
+INSERT INTO `instance_entities` VALUES (5503,17002557);
+INSERT INTO `instance_entities` VALUES (5503,17002558);
+INSERT INTO `instance_entities` VALUES (5503,17002559);
+INSERT INTO `instance_entities` VALUES (5503,17002560);
+INSERT INTO `instance_entities` VALUES (5503,17002561);
+INSERT INTO `instance_entities` VALUES (5503,17002562);
+INSERT INTO `instance_entities` VALUES (5503,17002563);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5503,17002654);
+INSERT INTO `instance_entities` VALUES (5503,17002655);
+INSERT INTO `instance_entities` VALUES (5503,17002656);
+INSERT INTO `instance_entities` VALUES (5503,17002747);
+INSERT INTO `instance_entities` VALUES (5503,17002749);
+INSERT INTO `instance_entities` VALUES (5503,17002750);
+INSERT INTO `instance_entities` VALUES (5503,17002751);
+INSERT INTO `instance_entities` VALUES (5503,17002752);
+
+-- Searat Salvation
+-- npcs
+INSERT INTO `instance_entities` VALUES (5504,17002564);
+INSERT INTO `instance_entities` VALUES (5504,17002565);
+INSERT INTO `instance_entities` VALUES (5504,17002566);
+INSERT INTO `instance_entities` VALUES (5504,17002567);
+INSERT INTO `instance_entities` VALUES (5504,17002568);
+INSERT INTO `instance_entities` VALUES (5504,17002569);
+INSERT INTO `instance_entities` VALUES (5504,17002570);
+INSERT INTO `instance_entities` VALUES (5504,17002571);
+INSERT INTO `instance_entities` VALUES (5504,17002572);
+INSERT INTO `instance_entities` VALUES (5504,17002573);
+INSERT INTO `instance_entities` VALUES (5504,17002574);
+INSERT INTO `instance_entities` VALUES (5504,17002575);
+INSERT INTO `instance_entities` VALUES (5504,17002576);
+INSERT INTO `instance_entities` VALUES (5504,17002654);
+INSERT INTO `instance_entities` VALUES (5504,17002655);
+INSERT INTO `instance_entities` VALUES (5504,17002735);
+
 -- ------------------------------------------------------------
 -- Periqia (Zone 56)
 -- ------------------------------------------------------------
@@ -138,6 +188,8 @@ INSERT INTO `instance_entities` VALUES (5600,17006760);
 INSERT INTO `instance_entities` VALUES (5600,17006761);
 INSERT INTO `instance_entities` VALUES (5600,17006762);
 INSERT INTO `instance_entities` VALUES (5600,17006763);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5600,17006868);
 
 -- Seagull Grounded
 -- mobs
@@ -213,6 +265,78 @@ INSERT INTO `instance_entities` VALUES (5602,17006883);
 INSERT INTO `instance_entities` VALUES (5602,17006893);
 INSERT INTO `instance_entities` VALUES (5602,17006894);
 
+-- Saving Private Ryaaf
+-- mobs
+INSERT INTO `instance_entities` VALUES (5603,17006635);
+INSERT INTO `instance_entities` VALUES (5603,17006636);
+INSERT INTO `instance_entities` VALUES (5603,17006637);
+INSERT INTO `instance_entities` VALUES (5603,17006638);
+INSERT INTO `instance_entities` VALUES (5603,17006639);
+INSERT INTO `instance_entities` VALUES (5603,17006640);
+INSERT INTO `instance_entities` VALUES (5603,17006641);
+INSERT INTO `instance_entities` VALUES (5603,17006642);
+INSERT INTO `instance_entities` VALUES (5603,17006643);
+INSERT INTO `instance_entities` VALUES (5603,17006644);
+INSERT INTO `instance_entities` VALUES (5603,17006645);
+INSERT INTO `instance_entities` VALUES (5603,17006646);
+INSERT INTO `instance_entities` VALUES (5603,17006647);
+INSERT INTO `instance_entities` VALUES (5603,17006648);
+INSERT INTO `instance_entities` VALUES (5603,17006649);
+INSERT INTO `instance_entities` VALUES (5603,17006650);
+INSERT INTO `instance_entities` VALUES (5603,17006651);
+INSERT INTO `instance_entities` VALUES (5603,17006652);
+INSERT INTO `instance_entities` VALUES (5603,17006653);
+INSERT INTO `instance_entities` VALUES (5603,17006654);
+INSERT INTO `instance_entities` VALUES (5603,17006655);
+INSERT INTO `instance_entities` VALUES (5603,17006656);
+INSERT INTO `instance_entities` VALUES (5603,17006657);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5603,17006809);
+INSERT INTO `instance_entities` VALUES (5603,17006810);
+INSERT INTO `instance_entities` VALUES (5603,17006811);
+INSERT INTO `instance_entities` VALUES (5603,17006812);
+INSERT INTO `instance_entities` VALUES (5603,17006813);
+INSERT INTO `instance_entities` VALUES (5603,17006841);
+
+-- Shooting Down the Baron
+-- mobs
+INSERT INTO `instance_entities` VALUES (5604,17006658);
+INSERT INTO `instance_entities` VALUES (5604,17006659);
+INSERT INTO `instance_entities` VALUES (5604,17006660);
+INSERT INTO `instance_entities` VALUES (5604,17006661);
+INSERT INTO `instance_entities` VALUES (5604,17006662);
+INSERT INTO `instance_entities` VALUES (5604,17006663);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5604,17006809);
+INSERT INTO `instance_entities` VALUES (5604,17006810);
+INSERT INTO `instance_entities` VALUES (5604,17006892);
+
+-- Building Bridges
+-- mobs
+INSERT INTO `instance_entities` VALUES (5605,17006664);
+INSERT INTO `instance_entities` VALUES (5605,17006665);
+INSERT INTO `instance_entities` VALUES (5605,17006666);
+INSERT INTO `instance_entities` VALUES (5605,17006667);
+INSERT INTO `instance_entities` VALUES (5605,17006668);
+INSERT INTO `instance_entities` VALUES (5605,17006669);
+INSERT INTO `instance_entities` VALUES (5605,17006670);
+INSERT INTO `instance_entities` VALUES (5605,17006671);
+INSERT INTO `instance_entities` VALUES (5605,17006672);
+INSERT INTO `instance_entities` VALUES (5605,17006673);
+INSERT INTO `instance_entities` VALUES (5605,17006674);
+INSERT INTO `instance_entities` VALUES (5605,17006675);
+INSERT INTO `instance_entities` VALUES (5605,17006676);
+INSERT INTO `instance_entities` VALUES (5605,17006677);
+INSERT INTO `instance_entities` VALUES (5605,17006678);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5605,17006809);
+INSERT INTO `instance_entities` VALUES (5605,17006810);
+INSERT INTO `instance_entities` VALUES (5605,17006814);
+INSERT INTO `instance_entities` VALUES (5605,17006815);
+INSERT INTO `instance_entities` VALUES (5605,17006816);
+INSERT INTO `instance_entities` VALUES (5605,17006817);
+INSERT INTO `instance_entities` VALUES (5605,17006841);
+
 -- ------------------------------------------------------------
 -- The Ashu Talif (Zone 60)
 -- ------------------------------------------------------------
@@ -277,6 +401,8 @@ INSERT INTO `instance_entities` VALUES (6300,17035539);
 INSERT INTO `instance_entities` VALUES (6300,17035540);
 INSERT INTO `instance_entities` VALUES (6300,17035541);
 INSERT INTO `instance_entities` VALUES (6300,17035542);
+INSERT INTO `instance_entities` VALUES (6300,17035553);
+INSERT INTO `instance_entities` VALUES (6300,17035555);
 
 -- Lebros Supplies
 -- mobs
@@ -329,6 +455,42 @@ INSERT INTO `instance_entities` VALUES (6302,17035509);
 INSERT INTO `instance_entities` VALUES (6302,17035514);
 INSERT INTO `instance_entities` VALUES (6302,17035519);
 INSERT INTO `instance_entities` VALUES (6302,17035522);
+
+-- Evade and Escape
+-- mobs
+INSERT INTO `instance_entities` VALUES (6303, 17035325);
+INSERT INTO `instance_entities` VALUES (6303, 17035326);
+INSERT INTO `instance_entities` VALUES (6303, 17035327);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6303, 17035478);
+INSERT INTO `instance_entities` VALUES (6303, 17035479);
+INSERT INTO `instance_entities` VALUES (6303, 17035481);
+INSERT INTO `instance_entities` VALUES (6303, 17035482);
+INSERT INTO `instance_entities` VALUES (6303, 17035483);
+INSERT INTO `instance_entities` VALUES (6303, 17035552);
+INSERT INTO `instance_entities` VALUES (6303, 17035553);
+INSERT INTO `instance_entities` VALUES (6303, 17035554);
+INSERT INTO `instance_entities` VALUES (6303, 17035555);
+INSERT INTO `instance_entities` VALUES (6303, 17035556);
+INSERT INTO `instance_entities` VALUES (6303, 17035557);
+INSERT INTO `instance_entities` VALUES (6303, 17035558);
+INSERT INTO `instance_entities` VALUES (6303, 17035559);
+INSERT INTO `instance_entities` VALUES (6303, 17035560);
+INSERT INTO `instance_entities` VALUES (6303, 17035561);
+
+-- Siegemaster Assassination
+-- mobs
+INSERT INTO `instance_entities` VALUES (6304, 17035328);
+INSERT INTO `instance_entities` VALUES (6304, 17035329);
+INSERT INTO `instance_entities` VALUES (6304, 17035330);
+INSERT INTO `instance_entities` VALUES (6304, 17035331);
+INSERT INTO `instance_entities` VALUES (6304, 17035332);
+INSERT INTO `instance_entities` VALUES (6304, 17035333);
+INSERT INTO `instance_entities` VALUES (6304, 17035334);
+INSERT INTO `instance_entities` VALUES (6304, 17035335);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6304, 17035478);
+INSERT INTO `instance_entities` VALUES (6304, 17035479);
 
 -- Wamoura Farm Raid
 -- mobs
@@ -436,6 +598,117 @@ INSERT INTO `instance_entities` VALUES (6601,17047871);
 INSERT INTO `instance_entities` VALUES (6601,17047875);
 INSERT INTO `instance_entities` VALUES (6601,17047876);
 
+-- Sagelord Elimination
+-- mobs
+INSERT INTO `instance_entities` VALUES (6602,17047590);
+INSERT INTO `instance_entities` VALUES (6602,17047591);
+INSERT INTO `instance_entities` VALUES (6602,17047592);
+INSERT INTO `instance_entities` VALUES (6602,17047593);
+INSERT INTO `instance_entities` VALUES (6602,17047594);
+INSERT INTO `instance_entities` VALUES (6602,17047595);
+INSERT INTO `instance_entities` VALUES (6602,17047596);
+INSERT INTO `instance_entities` VALUES (6602,17047597);
+INSERT INTO `instance_entities` VALUES (6602,17047598);
+INSERT INTO `instance_entities` VALUES (6602,17047599);
+INSERT INTO `instance_entities` VALUES (6602,17047600);
+INSERT INTO `instance_entities` VALUES (6602,17047601);
+INSERT INTO `instance_entities` VALUES (6602,17047602);
+INSERT INTO `instance_entities` VALUES (6602,17047603);
+INSERT INTO `instance_entities` VALUES (6602,17047604);
+INSERT INTO `instance_entities` VALUES (6602,17047605);
+INSERT INTO `instance_entities` VALUES (6602,17047606);
+INSERT INTO `instance_entities` VALUES (6602,17047607);
+INSERT INTO `instance_entities` VALUES (6602,17047608);
+INSERT INTO `instance_entities` VALUES (6602,17047609);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6602,17047808);
+INSERT INTO `instance_entities` VALUES (6602,17047809);
+INSERT INTO `instance_entities` VALUES (6602,17047881);
+INSERT INTO `instance_entities` VALUES (6602,17047882);
+
+-- Breaking Morale
+-- mobs
+INSERT INTO `instance_entities` VALUES (6603,17047610);
+INSERT INTO `instance_entities` VALUES (6603,17047611);
+INSERT INTO `instance_entities` VALUES (6603,17047612);
+INSERT INTO `instance_entities` VALUES (6603,17047613);
+INSERT INTO `instance_entities` VALUES (6603,17047614);
+INSERT INTO `instance_entities` VALUES (6603,17047615);
+INSERT INTO `instance_entities` VALUES (6603,17047616);
+INSERT INTO `instance_entities` VALUES (6603,17047617);
+INSERT INTO `instance_entities` VALUES (6603,17047618);
+INSERT INTO `instance_entities` VALUES (6603,17047619);
+INSERT INTO `instance_entities` VALUES (6603,17047620);
+INSERT INTO `instance_entities` VALUES (6603,17047621);
+INSERT INTO `instance_entities` VALUES (6603,17047622);
+INSERT INTO `instance_entities` VALUES (6603,17047623);
+INSERT INTO `instance_entities` VALUES (6603,17047624);
+INSERT INTO `instance_entities` VALUES (6603,17047625);
+INSERT INTO `instance_entities` VALUES (6603,17047626);
+INSERT INTO `instance_entities` VALUES (6603,17047627);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6603,17047808);
+INSERT INTO `instance_entities` VALUES (6603,17047809);
+INSERT INTO `instance_entities` VALUES (6603,17047812);
+INSERT INTO `instance_entities` VALUES (6603,17047813);
+INSERT INTO `instance_entities` VALUES (6603,17047814);
+INSERT INTO `instance_entities` VALUES (6603,17047815);
+INSERT INTO `instance_entities` VALUES (6603,17047816);
+INSERT INTO `instance_entities` VALUES (6603,17047817);
+INSERT INTO `instance_entities` VALUES (6603,17047818);
+INSERT INTO `instance_entities` VALUES (6603,17047819);
+INSERT INTO `instance_entities` VALUES (6603,17047820);
+INSERT INTO `instance_entities` VALUES (6603,17047821);
+INSERT INTO `instance_entities` VALUES (6603,17047909);
+INSERT INTO `instance_entities` VALUES (6603,17047910);
+INSERT INTO `instance_entities` VALUES (6603,17047911);
+INSERT INTO `instance_entities` VALUES (6603,17047912);
+
+-- The Double Agent
+-- mobs
+INSERT INTO `instance_entities` VALUES (6604,17047654);
+INSERT INTO `instance_entities` VALUES (6604,17047655);
+INSERT INTO `instance_entities` VALUES (6604,17047656);
+INSERT INTO `instance_entities` VALUES (6604,17047657);
+INSERT INTO `instance_entities` VALUES (6604,17047658);
+INSERT INTO `instance_entities` VALUES (6604,17047659);
+INSERT INTO `instance_entities` VALUES (6604,17047660);
+INSERT INTO `instance_entities` VALUES (6604,17047661);
+INSERT INTO `instance_entities` VALUES (6604,17047662);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6604,17047628);
+INSERT INTO `instance_entities` VALUES (6604,17047629);
+INSERT INTO `instance_entities` VALUES (6604,17047630);
+INSERT INTO `instance_entities` VALUES (6604,17047631);
+INSERT INTO `instance_entities` VALUES (6604,17047632);
+INSERT INTO `instance_entities` VALUES (6604,17047633);
+INSERT INTO `instance_entities` VALUES (6604,17047634);
+INSERT INTO `instance_entities` VALUES (6604,17047635);
+INSERT INTO `instance_entities` VALUES (6604,17047636);
+INSERT INTO `instance_entities` VALUES (6604,17047637);
+INSERT INTO `instance_entities` VALUES (6604,17047638);
+INSERT INTO `instance_entities` VALUES (6604,17047639);
+INSERT INTO `instance_entities` VALUES (6604,17047640);
+INSERT INTO `instance_entities` VALUES (6604,17047641);
+INSERT INTO `instance_entities` VALUES (6604,17047642);
+INSERT INTO `instance_entities` VALUES (6604,17047643);
+INSERT INTO `instance_entities` VALUES (6604,17047644);
+INSERT INTO `instance_entities` VALUES (6604,17047645);
+INSERT INTO `instance_entities` VALUES (6604,17047646);
+INSERT INTO `instance_entities` VALUES (6604,17047647);
+INSERT INTO `instance_entities` VALUES (6604,17047648);
+INSERT INTO `instance_entities` VALUES (6604,17047649);
+INSERT INTO `instance_entities` VALUES (6604,17047650);
+INSERT INTO `instance_entities` VALUES (6604,17047651);
+INSERT INTO `instance_entities` VALUES (6604,17047652);
+INSERT INTO `instance_entities` VALUES (6604,17047653);
+INSERT INTO `instance_entities` VALUES (6604,17047808);
+INSERT INTO `instance_entities` VALUES (6604,17047809);
+INSERT INTO `instance_entities` VALUES (6604,17047861);
+INSERT INTO `instance_entities` VALUES (6604,17047893);
+INSERT INTO `instance_entities` VALUES (6604,17047894);
+INSERT INTO `instance_entities` VALUES (6604,17047895);
+
 -- ------------------------------------------------------------
 -- Leujaoam Sanctum (Zone 69)
 -- ------------------------------------------------------------
@@ -501,6 +774,179 @@ INSERT INTO `instance_entities` VALUES (6901,17060025);
 INSERT INTO `instance_entities` VALUES (6901,17060026);
 INSERT INTO `instance_entities` VALUES (6901,17060130);
 INSERT INTO `instance_entities` VALUES (6901,17060140);
+INSERT INTO `instance_entities` VALUES (6901,17060144);
+
+-- Escort Professor Chanoix
+-- mobs
+INSERT INTO `instance_entities` VALUES (6902,17059874);
+INSERT INTO `instance_entities` VALUES (6902,17059875);
+INSERT INTO `instance_entities` VALUES (6902,17059876);
+INSERT INTO `instance_entities` VALUES (6902,17059877);
+INSERT INTO `instance_entities` VALUES (6902,17059878);
+INSERT INTO `instance_entities` VALUES (6902,17059879);
+INSERT INTO `instance_entities` VALUES (6902,17059880);
+INSERT INTO `instance_entities` VALUES (6902,17059881);
+INSERT INTO `instance_entities` VALUES (6902,17059882);
+INSERT INTO `instance_entities` VALUES (6902,17059883);
+INSERT INTO `instance_entities` VALUES (6902,17059884);
+INSERT INTO `instance_entities` VALUES (6902,17059885);
+INSERT INTO `instance_entities` VALUES (6902,17059886);
+INSERT INTO `instance_entities` VALUES (6902,17059887);
+INSERT INTO `instance_entities` VALUES (6902,17059888);
+INSERT INTO `instance_entities` VALUES (6902,17059889);
+INSERT INTO `instance_entities` VALUES (6902,17059890);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6902,17060014);
+INSERT INTO `instance_entities` VALUES (6902,17060015);
+INSERT INTO `instance_entities` VALUES (6902,17060156);
+INSERT INTO `instance_entities` VALUES (6902,17060157);
+INSERT INTO `instance_entities` VALUES (6902,17060158);
+INSERT INTO `instance_entities` VALUES (6902,17060159);
+INSERT INTO `instance_entities` VALUES (6902,17060160);
+INSERT INTO `instance_entities` VALUES (6902,17060161);
+INSERT INTO `instance_entities` VALUES (6902,17060164);
+INSERT INTO `instance_entities` VALUES (6902,17060167);
+
+-- Shanarha Grass Conservation
+-- mobs
+INSERT INTO `instance_entities` VALUES (6903,17059891);
+INSERT INTO `instance_entities` VALUES (6903,17059892);
+INSERT INTO `instance_entities` VALUES (6903,17059893);
+INSERT INTO `instance_entities` VALUES (6903,17059894);
+INSERT INTO `instance_entities` VALUES (6903,17059895);
+INSERT INTO `instance_entities` VALUES (6903,17059896);
+INSERT INTO `instance_entities` VALUES (6903,17059897);
+INSERT INTO `instance_entities` VALUES (6903,17059898);
+INSERT INTO `instance_entities` VALUES (6903,17059899);
+INSERT INTO `instance_entities` VALUES (6903,17059900);
+INSERT INTO `instance_entities` VALUES (6903,17059901);
+INSERT INTO `instance_entities` VALUES (6903,17059902);
+INSERT INTO `instance_entities` VALUES (6903,17059903);
+INSERT INTO `instance_entities` VALUES (6903,17059904);
+INSERT INTO `instance_entities` VALUES (6903,17059905);
+INSERT INTO `instance_entities` VALUES (6903,17059906);
+INSERT INTO `instance_entities` VALUES (6903,17059907);
+INSERT INTO `instance_entities` VALUES (6903,17059908);
+INSERT INTO `instance_entities` VALUES (6903,17059909);
+INSERT INTO `instance_entities` VALUES (6903,17059910);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6903,17060014);
+INSERT INTO `instance_entities` VALUES (6903,17060015);
+INSERT INTO `instance_entities` VALUES (6903,17060027);
+INSERT INTO `instance_entities` VALUES (6903,17060028);
+INSERT INTO `instance_entities` VALUES (6903,17060029);
+INSERT INTO `instance_entities` VALUES (6903,17060030);
+INSERT INTO `instance_entities` VALUES (6903,17060031);
+INSERT INTO `instance_entities` VALUES (6903,17060032);
+INSERT INTO `instance_entities` VALUES (6903,17060033);
+INSERT INTO `instance_entities` VALUES (6903,17060034);
+INSERT INTO `instance_entities` VALUES (6903,17060035);
+INSERT INTO `instance_entities` VALUES (6903,17060036);
+INSERT INTO `instance_entities` VALUES (6903,17060037);
+INSERT INTO `instance_entities` VALUES (6903,17060038);
+INSERT INTO `instance_entities` VALUES (6903,17060039);
+INSERT INTO `instance_entities` VALUES (6903,17060040);
+INSERT INTO `instance_entities` VALUES (6903,17060041);
+INSERT INTO `instance_entities` VALUES (6903,17060042);
+INSERT INTO `instance_entities` VALUES (6903,17060043);
+INSERT INTO `instance_entities` VALUES (6903,17060044);
+INSERT INTO `instance_entities` VALUES (6903,17060045);
+INSERT INTO `instance_entities` VALUES (6903,17060046);
+INSERT INTO `instance_entities` VALUES (6903,17060047);
+INSERT INTO `instance_entities` VALUES (6903,17060048);
+INSERT INTO `instance_entities` VALUES (6903,17060049);
+INSERT INTO `instance_entities` VALUES (6903,17060050);
+INSERT INTO `instance_entities` VALUES (6903,17060051);
+INSERT INTO `instance_entities` VALUES (6903,17060052);
+INSERT INTO `instance_entities` VALUES (6903,17060053);
+INSERT INTO `instance_entities` VALUES (6903,17060054);
+INSERT INTO `instance_entities` VALUES (6903,17060055);
+INSERT INTO `instance_entities` VALUES (6903,17060056);
+INSERT INTO `instance_entities` VALUES (6903,17060057);
+INSERT INTO `instance_entities` VALUES (6903,17060132);
+INSERT INTO `instance_entities` VALUES (6903,17060155);
+INSERT INTO `instance_entities` VALUES (6903,17060162);
+INSERT INTO `instance_entities` VALUES (6903,17060163);
+
+-- Counting Sheep
+-- mobs
+INSERT INTO `instance_entities` VALUES (6904,17059911);
+INSERT INTO `instance_entities` VALUES (6904,17059912);
+INSERT INTO `instance_entities` VALUES (6904,17059913);
+INSERT INTO `instance_entities` VALUES (6904,17059914);
+INSERT INTO `instance_entities` VALUES (6904,17059915);
+INSERT INTO `instance_entities` VALUES (6904,17059917);
+INSERT INTO `instance_entities` VALUES (6904,17059919);
+INSERT INTO `instance_entities` VALUES (6904,17059921);
+INSERT INTO `instance_entities` VALUES (6904,17059923);
+INSERT INTO `instance_entities` VALUES (6904,17059925);
+INSERT INTO `instance_entities` VALUES (6904,17059927);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6904,17059916);
+INSERT INTO `instance_entities` VALUES (6904,17059918);
+INSERT INTO `instance_entities` VALUES (6904,17059920);
+INSERT INTO `instance_entities` VALUES (6904,17059922);
+INSERT INTO `instance_entities` VALUES (6904,17059924);
+INSERT INTO `instance_entities` VALUES (6904,17059926);
+INSERT INTO `instance_entities` VALUES (6904,17059928);
+INSERT INTO `instance_entities` VALUES (6904,17059929);
+INSERT INTO `instance_entities` VALUES (6904,17059930);
+INSERT INTO `instance_entities` VALUES (6904,17059931);
+INSERT INTO `instance_entities` VALUES (6904,17059932);
+INSERT INTO `instance_entities` VALUES (6904,17059933);
+INSERT INTO `instance_entities` VALUES (6904,17059934);
+INSERT INTO `instance_entities` VALUES (6904,17059935);
+INSERT INTO `instance_entities` VALUES (6904,17060014);
+INSERT INTO `instance_entities` VALUES (6904,17060015);
+INSERT INTO `instance_entities` VALUES (6904,17060058);
+INSERT INTO `instance_entities` VALUES (6904,17060059);
+INSERT INTO `instance_entities` VALUES (6904,17060060);
+INSERT INTO `instance_entities` VALUES (6904,17060061);
+INSERT INTO `instance_entities` VALUES (6904,17060062);
+INSERT INTO `instance_entities` VALUES (6904,17060063);
+INSERT INTO `instance_entities` VALUES (6904,17060064);
+INSERT INTO `instance_entities` VALUES (6904,17060065);
+INSERT INTO `instance_entities` VALUES (6904,17060066);
+INSERT INTO `instance_entities` VALUES (6904,17060067);
+INSERT INTO `instance_entities` VALUES (6904,17060068);
+INSERT INTO `instance_entities` VALUES (6904,17060069);
+INSERT INTO `instance_entities` VALUES (6904,17060070);
+INSERT INTO `instance_entities` VALUES (6904,17060071);
+INSERT INTO `instance_entities` VALUES (6904,17060072);
+INSERT INTO `instance_entities` VALUES (6904,17060073);
+INSERT INTO `instance_entities` VALUES (6904,17060074);
+INSERT INTO `instance_entities` VALUES (6904,17060075);
+INSERT INTO `instance_entities` VALUES (6904,17060076);
+INSERT INTO `instance_entities` VALUES (6904,17060077);
+INSERT INTO `instance_entities` VALUES (6904,17060078);
+INSERT INTO `instance_entities` VALUES (6904,17060079);
+INSERT INTO `instance_entities` VALUES (6904,17060080);
+INSERT INTO `instance_entities` VALUES (6904,17060081);
+INSERT INTO `instance_entities` VALUES (6904,17060082);
+INSERT INTO `instance_entities` VALUES (6904,17060083);
+INSERT INTO `instance_entities` VALUES (6904,17060084);
+INSERT INTO `instance_entities` VALUES (6904,17060085);
+INSERT INTO `instance_entities` VALUES (6904,17060086);
+INSERT INTO `instance_entities` VALUES (6904,17060087);
+INSERT INTO `instance_entities` VALUES (6904,17060088);
+INSERT INTO `instance_entities` VALUES (6904,17060089);
+INSERT INTO `instance_entities` VALUES (6904,17060090);
+INSERT INTO `instance_entities` VALUES (6904,17060091);
+INSERT INTO `instance_entities` VALUES (6904,17060092);
+INSERT INTO `instance_entities` VALUES (6904,17060093);
+INSERT INTO `instance_entities` VALUES (6904,17060094);
+INSERT INTO `instance_entities` VALUES (6904,17060095);
+INSERT INTO `instance_entities` VALUES (6904,17060096);
+INSERT INTO `instance_entities` VALUES (6904,17060097);
+INSERT INTO `instance_entities` VALUES (6904,17060098);
+INSERT INTO `instance_entities` VALUES (6904,17060099);
+INSERT INTO `instance_entities` VALUES (6904,17060169);
+INSERT INTO `instance_entities` VALUES (6904,17060170);
+INSERT INTO `instance_entities` VALUES (6904,17060171);
+INSERT INTO `instance_entities` VALUES (6904,17060172);
+INSERT INTO `instance_entities` VALUES (6904,17060173);
+INSERT INTO `instance_entities` VALUES (6904,17060174);
+INSERT INTO `instance_entities` VALUES (6904,17060175);
 
 -- ------------------------------------------------------------
 -- Zhayolm Remnants (Zone 73)
@@ -1207,6 +1653,7 @@ INSERT INTO `instance_entities` VALUES (7400,17080990);
 INSERT INTO `instance_entities` VALUES (7400,17080991);
 INSERT INTO `instance_entities` VALUES (7400,17080992);
 INSERT INTO `instance_entities` VALUES (7400,17080993);
+INSERT INTO `instance_entities` VALUES (7400,17080994);
 
 -- ------------------------------------------------------------
 -- Bhaflau Remnants (Zone 75)
@@ -1914,6 +2361,7 @@ INSERT INTO `instance_entities` VALUES (7600,17089416);
 INSERT INTO `instance_entities` VALUES (7600,17089417);
 INSERT INTO `instance_entities` VALUES (7600,17089418);
 INSERT INTO `instance_entities` VALUES (7600,17089419);
+INSERT INTO `instance_entities` VALUES (7600,17089420);
 INSERT INTO `instance_entities` VALUES (7600,17089421);
 
 -- ------------------------------------------------------------
@@ -1968,6 +2416,13 @@ INSERT INTO `instance_entities` VALUES (7702,17093423); -- Test_Actor
 INSERT INTO `instance_entities` VALUES (7702,17093424); -- Weather
 INSERT INTO `instance_entities` VALUES (7702,17093425); -- GOAL_SW
 INSERT INTO `instance_entities` VALUES (7702,17093440); -- Rune_of_Transfer
+
+-- Forging a New Myth
+-- mobs
+INSERT INTO `instance_entities` VALUES (7703,17093146); -- Zahak
+INSERT INTO `instance_entities` VALUES (7703,17093147); -- Balrahn
+-- npcs
+INSERT INTO `instance_entities` VALUES (7703,17093424); -- Weather
 
 -- Nyzul Isle Investigation
 -- npcs
@@ -2535,6 +2990,20 @@ INSERT INTO `instance_entities` VALUES (7704,17093417);
 
 INSERT INTO `instance_entities` VALUES (7704,17093430); -- Rune of Transfer
 INSERT INTO `instance_entities` VALUES (7704,17093431); -- Vending box
+INSERT INTO `instance_entities` VALUES (8602,17129519);
+INSERT INTO `instance_entities` VALUES (8602,17129520);
+INSERT INTO `instance_entities` VALUES (8602,17129521);
+INSERT INTO `instance_entities` VALUES (8602,17129522);
+INSERT INTO `instance_entities` VALUES (8602,17129523);
+INSERT INTO `instance_entities` VALUES (8602,17129524);
+INSERT INTO `instance_entities` VALUES (8602,17129525);
+INSERT INTO `instance_entities` VALUES (8602,17129526);
+INSERT INTO `instance_entities` VALUES (8602,17129527);
+INSERT INTO `instance_entities` VALUES (8602,17129528);
+INSERT INTO `instance_entities` VALUES (8602,17129529);
+INSERT INTO `instance_entities` VALUES (8602,17129530);
+INSERT INTO `instance_entities` VALUES (8602,17129531);
+INSERT INTO `instance_entities` VALUES (8602,17129532);
 
 -- ------------------------------------------------------------
 -- Ruhotz Silvermines (Zone 93)
@@ -2564,6 +3033,10 @@ INSERT INTO `instance_entities` VALUES (9300,17158395); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158396); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158397); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158398); -- csnpc
+INSERT INTO `instance_entities` VALUES (9302,17158202);
+INSERT INTO `instance_entities` VALUES (9302,17158203);
+INSERT INTO `instance_entities` VALUES (12900,17305666);
+INSERT INTO `instance_entities` VALUES (12900,17305667);
 
 -- ------------------------------------------------------------
 -- Rala Waterways (Zone 258)

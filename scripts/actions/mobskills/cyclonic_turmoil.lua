@@ -26,7 +26,11 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     if xi.mobskills.processDamage(mob, target, skill, action, info) then
         target:takeDamage(info.damage, mob, info.attackType, info.damageType)
 
-        target:dispelAllStatusEffect(xi.effectFlag.DISPELABLE)
+        if mob:getPool() == xi.mobPool.VERTHANDI then
+            target:dispelAllStatusEffect(bit.bor(xi.effectFlag.DISPELABLE, xi.effectFlag.FOOD))
+        else
+            target:dispelAllStatusEffect(xi.effectFlag.DISPELABLE)
+        end
     end
 
     return info.damage

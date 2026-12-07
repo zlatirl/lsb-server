@@ -80,6 +80,10 @@ zones[xi.zone.AHT_URHGAN_WHITEGATE] =
         GATHWEEDA_SHOP_DIALOG         = 9306,  -- Only members of the Alchemists' Guild have the vision to create such fine products... Would you like to purchase something?
         ITEM_DELIVERY_DIALOG          = 9377,  -- You have something you want delivered?
         FIRST_LIEUTENANT              = 9571,  -- <player> has been promoted to First Lieutenant!
+        HAS_BEEN_RETURNED             = 9573,  -- The <item> has been returned to you. A new weapon may be turned in for safekeeping at any time.
+        NOT_IN_POSSESSION_OF          = 9574,  -- As you are not in possession of <keyitem>, you are unable to trade the <item>.
+        ALREADY_TURNED_IN             = 9576,  -- You have already turned in the weapon <item>. You cannot trade further while the same item is turned in.
+        ALREADY_POSSESS_THUS_UNABLE   = 9577,  -- You already possess <item> and thus are unable to trade the <item>.
         AUTOMATON_VALOREDGE_UNLOCK    = 9618,  -- You obtain the Valoredge X-900 head and frame!
         AUTOMATON_SHARPSHOT_UNLOCK    = 9623,  -- You obtain the Sharpshot Z-500 head and frame!
         AUTOMATON_STORMWAKER_UNLOCK   = 9628,  -- You obtain the Stormwaker Y-700 head and frame!
@@ -106,7 +110,9 @@ zones[xi.zone.AHT_URHGAN_WHITEGATE] =
     },
     npc =
     {
-        SANRAKU = GetFirstID('Sanraku'),
+        SANRAKU              = GetFirstID('Sanraku'),
+        FERRY_GUARD_OFFSET   = GetFirstID('Burnished_Bones'),
+        FERRY_BLOCKER_OFFSET = GetFirstID('_1eb'),
     },
 }
 

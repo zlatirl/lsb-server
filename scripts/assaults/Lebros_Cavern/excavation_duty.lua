@@ -36,6 +36,8 @@ content.mobs =
     { baseID = ID.mob.VOLCANIC_BOMB, offset = 26 },
 }
 
+content.wallNPCs = ID.npc.EXCAVATION_OPEN_DOORS
+
 content.loot =
 {
     appraisalReward = -- TODO: More data on loot. Box is 9/20 on current data.

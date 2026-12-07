@@ -199,8 +199,11 @@ xi.spells.enfeebling.useEnfeeblingSong = function(caster, target, spell)
         return spellEffect
     end
 
+    local isMobCharmingPlayer = spellEffect == xi.effect.CHARM_I and caster:isMob() and target:isPC()
+
     if
         spellEffect == xi.effect.CHARM_I and
+        not isMobCharmingPlayer and
         (not target:isMob() or
         target:getMobMod(xi.mobMod.CHARMABLE) <= 0 or
         target:getMaster() ~= nil)
@@ -237,6 +240,19 @@ xi.spells.enfeebling.useEnfeeblingSong = function(caster, target, spell)
 
     -- Virelai applies a charm. Quit early.
     elseif spellEffect == xi.effect.CHARM_I then
+        if isMobCharmingPlayer then
+            if not target:addStatusEffect(xi.effect.CHARM_I, { power = 0, duration = duration, origin = caster }) then
+                spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)
+                return spellEffect
+            end
+
+            caster:charm(target)
+            caster:resetEnmity(target)
+            spell:setMsg(xi.msg.basic.MAGIC_ENFEEB_IS)
+
+            return spellEffect
+        end
+
         -- Should be tracking status effect here with : target:addStatusEffect(xi.effect.CHARM_I, { duration = duration, origin = caster })
         -- Currently when applied it disables the mobs AI.
         caster:charm(target, duration)

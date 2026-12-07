@@ -110,7 +110,7 @@ xi.einherjar.chambers =
     [xi.einherjar.chamber.ORTLINDE]     = chambersByTier[xi.einherjar.wing.WING_3][1],
     [xi.einherjar.chamber.GERHILDE]     = chambersByTier[xi.einherjar.wing.WING_3][2],
     [xi.einherjar.chamber.BRUNNHILDE]   = chambersByTier[xi.einherjar.wing.WING_3][3],
-    -- [xi.einherjar.chamber.ODIN]         = chambersByTier[xi.einherjar.wing.VALGRIND][1], -- Not implemented
+    [xi.einherjar.chamber.ODIN]         = chambersByTier[xi.einherjar.wing.VALGRIND][1],
 }
 
 -- Bitmask of chambers the player has access to
@@ -130,15 +130,14 @@ xi.einherjar.getChambersMenu = function(player)
     -- Mark of the Einherjar owners don't need to have all previous tiers KI
     -- Odin requires at least 1 feather of each tier to be owned.
     if player:hasKeyItem(xi.keyItem.MARK_OF_THE_EINHERJAR) then
-        -- TODO: Uncomment when Odin is implemented
-        --local ownedFeathers = xi.einherjar.getFeathers(player)
-        --if
-        --    #ownedFeathers[xi.einherjar.wing.WING_1] >= 1 and
-        --    #ownedFeathers[xi.einherjar.wing.WING_2] >= 1 and
-        --    #ownedFeathers[xi.einherjar.wing.WING_3] >= 1
-        --then
-        --    return 0x0800 -- All 3 wings + Odin
-        --end
+        local ownedFeathers = xi.einherjar.getFeathers(player)
+        if
+            #ownedFeathers[xi.einherjar.wing.WING_1] >= 1 and
+            #ownedFeathers[xi.einherjar.wing.WING_2] >= 1 and
+            #ownedFeathers[xi.einherjar.wing.WING_3] >= 1
+        then
+            return 0x0800 -- All 3 wings + Odin
+        end
 
         return 0x0C00 -- All 3 wings open
     end
@@ -191,7 +190,8 @@ end
 
 -- Give the player the chamber feather and the Mark of the Einherjar if all feathers are owned
 xi.einherjar.giveChamberFeather = function(player, chamberId)
-    if xi.einherjar.chambers[chamberId].ki then
+    -- Odin's Chamber has no feather (ki = 0)
+    if xi.einherjar.chambers[chamberId].ki ~= 0 then
         if not player:hasKeyItem(xi.einherjar.chambers[chamberId].ki) then
             player:addKeyItem(xi.einherjar.chambers[chamberId].ki)
             player:messageSpecial(ID.text.KEYITEM_OBTAINED, xi.einherjar.chambers[chamberId].ki)

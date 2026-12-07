@@ -12,6 +12,7 @@ zones[xi.zone.CRAWLERS_NEST_S] =
         ITEM_OBTAINED                 = 6917, -- Obtained: <item>.
         GIL_OBTAINED                  = 6918, -- Obtained <number> gil.
         KEYITEM_OBTAINED              = 6920, -- Obtained key item: <keyitem>.
+        FELLOW_MESSAGE_OFFSET         = 6946, -- I'm ready. I suppose.
         CARRIED_OVER_POINTS           = 7528, -- You have carried over <number> login point[/s].
         LOGIN_CAMPAIGN_UNDERWAY       = 7529, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7530, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.

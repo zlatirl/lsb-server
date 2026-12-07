@@ -37,7 +37,9 @@
 #include "entities/char_entity.h"
 #include "entities/pet_entity.h"
 #include "enums/four_cc.h"
+#include "items/item_equipment.h"
 #include "status_effect_container.h"
+#include "utils/battleutils.h"
 #include "utils/blueutils.h"
 #include "utils/dataset_loader.h"
 
@@ -716,6 +718,21 @@ auto CanUseSpell(CBattleEntity* PCaster, CSpell* spell) -> bool
             if (spell->getSpellGroup() == xi::SpellGroup::Trust || luautils::OnCanUseSpell(PCaster, spell))
             {
                 return true;
+            }
+
+            // ERA Custom: check if any equipped item grants this spell via ADDS_SPELL
+            {
+                CCharEntity* PChar = static_cast<CCharEntity*>(PCaster);
+                for (int i = 0; i < 16; ++i)
+                {
+                    if (auto* PItem = static_cast<CItemEquipment*>(PChar->getEquip(static_cast<SLOTTYPE>(i))))
+                    {
+                        if (battleutils::GetScaledItemModifier(PChar, PItem, xi::Mod::ADDS_SPELL) == static_cast<uint16>(spell->getID()))
+                        {
+                            return true;
+                        }
+                    }
+                }
             }
             [[fallthrough]];
         case TYPE_FELLOW:

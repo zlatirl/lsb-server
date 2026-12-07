@@ -110,6 +110,7 @@ CZoneEntities::CZoneEntities(Scheduler& scheduler, MapConfig config, CZone* zone
     m_npcsToDelete.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
     m_petsToDelete.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
     m_trustsToDelete.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
+    m_fellowsToDelete.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
     m_aggroableMobs.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
     m_charsToChangeZone.reserve(INTERMEDIATE_CONTAINER_RESERVE_SIZE);
     idsToRemoveScratch_.reserve(64);
@@ -136,6 +137,11 @@ CZoneEntities::~CZoneEntities()
     for (auto trust : m_trustList)
     {
         destroy(trust.second);
+    }
+
+    for (auto fellow : m_fellowList)
+    {
+        destroy(fellow.second);
     }
 
     for (auto npc : m_npcList)
@@ -221,12 +227,12 @@ void CZoneEntities::TryAddToNearbySpawnLists(CBaseEntity* PEntity)
                         PCurrentChar->updateEntityPacket(PEntity, ENTITY_SPAWN, UPDATE_ALL_MOB);
                         break;
                     }
-                    // case TYPE_FELLOW:
-                    // {
-                    //     PCurrentChar->SpawnFellowList[PEntity->id] = PEntity;
-                    //     PCurrentChar->updateEntityPacket(PEntity, ENTITY_SPAWN, UPDATE_ALL_MOB);
-                    //     break;
-                    // }
+                    case TYPE_FELLOW:
+                    {
+                        PCurrentChar->SpawnFellowList[PEntity->id] = PEntity;
+                        PCurrentChar->updateEntityPacket(PEntity, ENTITY_SPAWN, UPDATE_ALL_MOB);
+                        break;
+                    }
                     default:
                         return;
                 }
@@ -362,6 +368,30 @@ void CZoneEntities::InsertTRUST(CBaseEntity* PTrust)
     TryAddToNearbySpawnLists(PTrust);
 
     PTrust->spawnAnimation = xi::SpawnAnimation::Normal; // Turn off special spawn animation
+}
+
+void CZoneEntities::InsertFELLOW(CBaseEntity* PFellow)
+{
+    TracyZoneScoped;
+
+    if (PFellow == nullptr)
+    {
+        ShowError("CZone::InsertFELLOW: entity is null");
+        return;
+    }
+
+    if (PFellow->PInstance)
+    {
+        PFellow->PInstance->AssignDynamicTargIDandLongID(PFellow);
+    }
+    else
+    {
+        m_zone->GetZoneEntities()->AssignDynamicTargIDandLongID(PFellow);
+    }
+
+    m_fellowList[PFellow->targid] = PFellow;
+
+    TryAddToNearbySpawnLists(PFellow);
 }
 
 void CZoneEntities::FindPartyForMob(CBaseEntity* PEntity)
@@ -604,6 +634,16 @@ void CZoneEntities::DecreaseZoneCounter(CCharEntity* PChar)
     PChar->ClearTrusts();
     PChar->SpawnTRUSTList.clear();
 
+    if (PChar->PFellow != nullptr)
+    {
+        FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PCurrentChar, m_charList)
+        {
+            PCurrentChar->updateEntityPacket(PChar->PFellow, ENTITY_DESPAWN, UPDATE_NONE);
+        }
+    }
+    PChar->RemoveFellow();
+    PChar->SpawnFellowList.clear();
+
     if (m_zone->battlefieldHandler())
     {
         m_zone->battlefieldHandler()->RemoveFromBattlefield(PChar, PChar->PBattlefield, BATTLEFIELD_LEAVE_CODE_WARPDC);
@@ -783,6 +823,14 @@ void CZoneEntities::ForEachTrust(FnRef<void(CTrustEntity*)> func)
     }
 }
 
+void CZoneEntities::ForEachFellow(FnRef<void(CFellowEntity*)> func)
+{
+    FOR_EACH_PAIR_CAST_SECOND(CFellowEntity*, PFellow, m_fellowList)
+    {
+        func(PFellow);
+    }
+}
+
 void CZoneEntities::ForEachPet(FnRef<void(CPetEntity*)> func)
 {
     FOR_EACH_PAIR_CAST_SECOND(CPetEntity*, PPet, m_petList)
@@ -848,7 +896,7 @@ void CZoneEntities::rebuildSpatialGrid()
     spatialGrid_.clear();
     alwaysRelevantNpcs_.clear();
 
-    for (const EntityList_t* list : { &m_mobList, &m_petList, &m_trustList, &m_charList, &m_allyList, &m_TransportList })
+    for (const EntityList_t* list : { &m_mobList, &m_petList, &m_trustList, &m_fellowList, &m_charList, &m_allyList, &m_TransportList })
     {
         for (const auto& [_, entity] : *list)
         {
@@ -1055,6 +1103,23 @@ void CZoneEntities::SpawnTRUSTs(CCharEntity* PChar)
         PChar,
         PChar->SpawnTRUSTList,
         TYPE_TRUST,
+        UPDATE_ALL_MOB,
+        /*Fn: visible*/ [&](CBaseEntity* entity)
+        {
+            return (entity->status == xi::Status::Normal || entity->status == xi::Status::Update) &&
+                   isWithinVerticalDistance(PChar, entity) &&
+                   isWithinDistance(PChar->loc.p, entity->loc.p, ENTITY_RENDER_DISTANCE);
+        });
+}
+
+void CZoneEntities::SpawnFELLOWs(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    syncSpawnListWithGrid(
+        PChar,
+        PChar->SpawnFellowList,
+        TYPE_FELLOW,
         UPDATE_ALL_MOB,
         /*Fn: visible*/ [&](CBaseEntity* entity)
         {
@@ -1405,6 +1470,13 @@ auto CZoneEntities::GetEntity(uint16 targid, uint8 filter) -> CBaseEntity*
                 return PEntity;
             }
         }
+        if (filter & TYPE_FELLOW)
+        {
+            if (const auto& PEntity = findEntity(m_fellowList))
+            {
+                return PEntity;
+            }
+        }
         if (filter & TYPE_NPC)
         {
             if (const auto& PEntity = findEntity(m_npcList))
@@ -1631,6 +1703,9 @@ void CZoneEntities::PushPacket(CBaseEntity* PEntity, GLOBAL_MESSAGE_TYPE message
                                         break;
                                     case TYPE_TRUST:
                                         pushPacketIfInSpawnList(PCurrentChar, PCurrentChar->SpawnTRUSTList);
+                                        break;
+                                    case TYPE_FELLOW:
+                                        pushPacketIfInSpawnList(PCurrentChar, PCurrentChar->SpawnFellowList);
                                         break;
                                     case TYPE_PC:
                                         pushPacketIfInSpawnList(PCurrentChar, PCurrentChar->SpawnPCList);
@@ -1925,6 +2000,40 @@ auto CZoneEntities::trustTick(CTrustEntity* PTrust, timer::time_point tick) -> T
     co_return;
 }
 
+auto CZoneEntities::fellowTick(CFellowEntity* PFellow, timer::time_point tick) -> Task<void>
+{
+    TracyZoneScoped;
+    TracyZoneString(PFellow->getName());
+
+    PFellow->PRecastContainer->Check();
+    PFellow->StatusEffectContainer->CheckEffectsExpiry(tick);
+    if (tick > m_EffectCheckTime)
+    {
+        PFellow->StatusEffectContainer->TickRegen(tick);
+        PFellow->StatusEffectContainer->TickEffects(tick);
+    }
+
+    co_await PFellow->PAI->Tick(tick);
+
+    if (PFellow->status == xi::Status::Disappear)
+    {
+        FOR_EACH_PAIR_CAST_SECOND(CMobEntity*, PCurrentMob, m_mobList)
+        {
+            PCurrentMob->PEnmityContainer->Clear(PFellow->id);
+        }
+
+        FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PChar, m_charList)
+        {
+            PChar->SpawnFellowList.erase(PFellow->id);
+        }
+
+        m_fellowsToDelete.emplace_back(PFellow);
+        co_return;
+    }
+
+    co_return;
+}
+
 auto CZoneEntities::charTick(CCharEntity* PChar, timer::time_point tick) -> Task<void>
 {
     TracyZoneScoped;
@@ -2039,6 +2148,21 @@ auto CZoneEntities::ZoneServer(timer::time_point tick) -> Task<void>
     }
 
     //
+    // Fellow tick logic
+    //
+
+    tickEntityScratch_.clear();
+    FOR_EACH_PAIR_CAST_SECOND(CFellowEntity*, PFellow, m_fellowList)
+    {
+        tickEntityScratch_.push_back(PFellow);
+    }
+
+    for (auto* PEntity : tickEntityScratch_)
+    {
+        co_await fellowTick(static_cast<CFellowEntity*>(PEntity), tick);
+    }
+
+    //
     // Char tick logic
     //
 
@@ -2124,6 +2248,17 @@ auto CZoneEntities::ZoneServer(timer::time_point tick) -> Task<void>
             m_trustList.erase(itr);
             m_dynamicTargIdsToDelete.emplace_back(PTrust->targid, timer::now());
             destroy(PTrust);
+        }
+    }
+
+    for (const auto* PFellow : m_fellowsToDelete)
+    {
+        if (auto itr = m_fellowList.find(PFellow->targid); itr != m_fellowList.end())
+        {
+            onEntityDespawned(itr->second);
+            m_fellowList.erase(itr);
+            m_dynamicTargIdsToDelete.emplace_back(PFellow->targid, timer::now());
+            destroy(PFellow);
         }
     }
 
@@ -2267,6 +2402,7 @@ auto CZoneEntities::ZoneServer(timer::time_point tick) -> Task<void>
     m_npcsToDelete.clear();
     m_petsToDelete.clear();
     m_trustsToDelete.clear();
+    m_fellowsToDelete.clear();
     m_aggroableMobs.clear();
 
     co_return;

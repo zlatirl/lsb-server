@@ -76,6 +76,7 @@
 #include "data/enums/claim_type.h"
 #include "data/enums/mob_mod.h"
 #include "data/enums/recast.h"
+#include "fellow_entity.h"
 #include "ipc_client.h"
 #include "item_container.h"
 #include "items/item_equipment.h"
@@ -278,6 +279,7 @@ CCharEntity::~CCharEntity()
     }
 
     ClearTrusts(); // trusts don't survive zone lines
+    RemoveFellow();
 
     if (PLinkshell1 != nullptr)
     {
@@ -393,6 +395,7 @@ void CCharEntity::clearPacketList()
     SpawnMOBList.clear();
     SpawnPETList.clear();
     SpawnTRUSTList.clear();
+    SpawnFellowList.clear();
 }
 
 void CCharEntity::pushPacket(std::unique_ptr<CBasicPacket>&& packet)
@@ -1140,6 +1143,21 @@ void CCharEntity::ClearTrusts()
     PTrusts.clear();
 
     ReloadPartyInc();
+}
+
+void CCharEntity::RemoveFellow()
+{
+    if (PFellow == nullptr)
+    {
+        return;
+    }
+
+    if (PFellow->PAI->IsSpawned())
+    {
+        PFellow->PAI->Despawn();
+    }
+
+    PFellow = nullptr;
 }
 
 auto CCharEntity::persist() const -> CharPersist
@@ -2036,6 +2054,8 @@ void CCharEntity::OnAbility(CAbilityState& state, action_t& action)
                 // set primary target for jug ready abilities (JA targets the player, but the pet acts like a mob and makes its own decision on the skill target)
                 if (PPetEntity->getPetType() == PET_TYPE::JUG_PET)
                 {
+                    luautils::callGlobal<void>("xi.job_utils.beastmaster.enhanceSicReady", this, PPetEntity);
+
                     if ((PPetSkill->getValidTargets() & xi::TargetType::Enemy) != xi::TargetType::None)
                     {
                         PPetTarget = PPetEntity->battleTarget();

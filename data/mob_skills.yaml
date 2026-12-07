@@ -8933,6 +8933,14 @@ mob_skills:
     id:        1401
     animation:  138
 
+  explosive_impulse:
+    id:        1403
+    animation: 1056
+    range:     10
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 10}
+
   ocher_blast_attack_2:
     id:         1405
     name:       ocher_blast_alt
@@ -12065,6 +12073,11 @@ mob_skills:
     range:      25
     flags:      [no_tp_cost]
 
+  belly_dance_1950:
+    id:        1950
+    name:      belly_dance
+    animation: 1694
+
   magma_fan:
     id:         1951
     animation:  1345
@@ -13000,13 +13013,58 @@ mob_skills:
       affects: [hostile]
       sphere:  {origin: caster, radius: 15}
 
+  ofnir:
+    id:        2120
+    animation: 1441
+    range:     15
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  valfodr:
+    id:        2121
+    animation: 1446
+    range:     15
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  yggr:
+    id:        2122
+    animation: 1444
+    target:    [self]
+
+  gagnrath:
+    id:        2123
+    animation: 1442
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 15}
+
+  sanngetall:
+    id:        2124
+    animation: 1445
+    range:     15
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  geirrothr:
+    id:        2125
+    animation: 1443
+    range:     20
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 20}
+
   zantetsuken:
     id:         2126
     animation:  1447
-    ready_time: 1000
+    ready_time: 3000
+    range:      30
     aoe:
       affects: [hostile]
-      cone:    {origin: front, distance: 10}
+      sphere:  {origin: caster, radius: 30}
 
   snort_2127:
     id:         2127
@@ -13337,10 +13395,10 @@ mob_skills:
     id:         2189
     animation:  1539
     ready_time: 1000
-    knockback:     3
+    range:      15
     aoe:
       affects: [hostile]
-      cone:    {origin: front, distance: 15}
+      sphere:  {origin: caster, radius: 10}
 
   extreme_purgation:
     id:         2190
@@ -13355,7 +13413,9 @@ mob_skills:
     id:         2191
     animation:  1541
     ready_time: 1000
-    range:        10
+    aoe:
+      affects: [hostile]
+      cone:    {origin: front, distance: 10}
 
   doomvoid:
     id:         2192
@@ -14142,6 +14202,14 @@ mob_skills:
     id:        2517
     animation: 1779
 
+  norn_arrows:
+    id:        2518
+    animation: 2262
+    range:     30
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
   dexter_wing:
     id:         2519
     animation:  1756
@@ -14286,7 +14354,7 @@ mob_skills:
 
   implosion_2539:
     id:         2539
-    name:       implosion
+    name:       implosion_2
     animation:  1749
     ready_time: 1000
     range:      18

@@ -11,4 +11,8 @@ entity.onMobInitialize = function(mob)
     mob:setMod(xi.mod.WIND_ABSORB, 100)
 end
 
+entity.onMobSpawn = function(mob)
+    xi.assault.adjustMobLevel(mob)
+end
+
 return entity

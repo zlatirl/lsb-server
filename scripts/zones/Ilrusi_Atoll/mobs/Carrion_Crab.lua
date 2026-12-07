@@ -1,5 +1,5 @@
 -----------------------------------
--- Area: Ilrusi Atoll (Extermination)
+-- Area: Ilrusi Atoll (Extermination and Demolition Duty)
 --  Mob: Carrion Crab
 -----------------------------------
 local ID = zones[xi.zone.ILRUSI_ATOLL]
@@ -7,24 +7,21 @@ local ID = zones[xi.zone.ILRUSI_ATOLL]
 ---@type TMobEntity
 local entity = {}
 
-entity.onMobDespawn = function(mob)
-    local instance = mob:getInstance()
-    if not instance then
-        return
+entity.onMobSpawn = function(mob)
+    xi.assault.adjustMobLevel(mob)
+    mob:setMod(xi.mod.DMG, 2000)
+
+    if mob:getInstance():getID() == xi.assault.instance.DEMOLITION_DUTY then
+        xi.assault.contents[xi.assault.mission.DEMOLITION_DUTY].onCrabSpawn(mob)
     end
+end
 
-    local crabMob  = GetMobByID(ID.mob[43].UNDEAD_CRAB, instance)
-    local randVal  = math.randomInt(1, 5)
-
+entity.onMobDeath = function(mob, player, optParams)
     if
-        randVal == 1 and
-        crabMob and
-        crabMob:getLocalVar('CrabSpawned') == 0
+        (optParams.isKiller or optParams.noKiller) and
+        mob:getInstance():getID() == xi.assault.instance.EXTERMINATION
     then
-        SpawnMob(ID.mob[43].UNDEAD_CRAB, instance)
-        crabMob:setLocalVar('CrabSpawned', 1)
-    else
-        instance:setProgress(instance:getProgress() + 1)
+        xi.assault.contents[xi.assault.mission.EXTERMINATION].onCarrionDeath(mob, ID.mob.UNDEAD_CRAB)
     end
 end
 

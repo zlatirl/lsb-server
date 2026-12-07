@@ -3,6 +3,8 @@
 --  Mob: Sandworm
 -- Note: Title Given if Sandworm does not Doomvoid
 -----------------------------------
+mixins = { require('scripts/mixins/families/sandworm') }
+-----------------------------------
 ---@type TMobEntity
 local entity = {}
 

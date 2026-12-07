@@ -138,6 +138,16 @@ void CZoneInstance::InsertTRUST(CBaseEntity* PTrust)
     }
 }
 
+void CZoneInstance::InsertFELLOW(CBaseEntity* PFellow)
+{
+    TracyZoneScoped;
+
+    if (PFellow->PInstance)
+    {
+        PFellow->PInstance->InsertFELLOW(PFellow);
+    }
+}
+
 void CZoneInstance::FindPartyForMob(CBaseEntity* PEntity)
 {
     TracyZoneScoped;
@@ -310,6 +320,16 @@ void CZoneInstance::SpawnTRUSTs(CCharEntity* PChar)
     if (PChar->PInstance)
     {
         PChar->PInstance->SpawnTRUSTs(PChar);
+    }
+}
+
+void CZoneInstance::SpawnFELLOWs(CCharEntity* PChar)
+{
+    TracyZoneScoped;
+
+    if (PChar->PInstance)
+    {
+        PChar->PInstance->SpawnFELLOWs(PChar);
     }
 }
 

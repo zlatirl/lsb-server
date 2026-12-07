@@ -244,6 +244,16 @@ end
 -- Generates a chamber plan based on the chamber ID and tier
 -- All selected mobs are locked until released by the chamber
 xi.einherjar.makeChamberPlan = function(chamberId)
+    if chamberId == xi.einherjar.chamber.ODIN then
+        return
+        {
+            boss      = ID.mob.ODIN,
+            special   = nil,
+            waves     = { {} },
+            waveCount = 1,
+        }
+    end
+
     local chamberTier = math.ceil(chamberId / 3)
     local chamberConfig =
     {

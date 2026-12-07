@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  cpp:
+    underlying: uint8_t
+  lua:
+    table: xi.fellowStyle
+
+values:
+  none:     0
+  shield:   1
+  attacker: 2
+  healer:   3
+  stalwart: 4
+  fierce:   5
+  soothing: 6

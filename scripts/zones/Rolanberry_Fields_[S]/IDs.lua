@@ -12,6 +12,7 @@ zones[xi.zone.ROLANBERRY_FIELDS_S] =
         ITEM_OBTAINED                 = 6395, -- Obtained: <item>.
         GIL_OBTAINED                  = 6396, -- Obtained <number> gil.
         KEYITEM_OBTAINED              = 6398, -- Obtained key item: <keyitem>.
+        FELLOW_MESSAGE_OFFSET         = 6424, -- I'm ready. I suppose.
         CARRIED_OVER_POINTS           = 7006, -- You have carried over <number> login point[/s].
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
@@ -21,6 +22,7 @@ zones[xi.zone.ROLANBERRY_FIELDS_S] =
         FOUND_ITEM_WITH_EASE          = 7183, -- It appears your chocobo found this item with ease.
         I_CANNOT_HELP_YOU_NOW         = 7242, -- I cannot help you now. I have other orders to carry out.
         CAMPAIGN_RESULTS_TALLIED      = 7631, -- Campaign results tallied.
+        SANDWORM_SWALLOWS             = 7998, -- The sandworm swallows you whole!
         VOIDWALKER_DESPAWN            = 8006, -- The monster fades before your eyes, a look of disappointment on its face.
         VOIDWALKER_NO_MOB             = 8061, -- The <keyitem> quivers ever so slightly, but emits no light. There seem to be no monsters in the area.
         VOIDWALKER_MOB_TOO_FAR        = 8062, -- The <keyitem> quivers ever so slightly and emits a faint light. There seem to be no monsters in the immediate vicinity.
@@ -37,6 +39,7 @@ zones[xi.zone.ROLANBERRY_FIELDS_S] =
         DELICIEUSE_DELPHINE = GetFirstID('Delicieuse_Delphine'),
         ERLE                = GetFirstID('Erle'), -- PH at -341 4 6
         DYINYINGA           = GetFirstID('Dyinyinga'), -- PH at 170 -31.8 -170
+        LAMINA              = GetFirstID('Lamina'),
 
         VOIDWALKER =
         {

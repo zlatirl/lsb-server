@@ -1,0 +1,5 @@
+# ERA Custom: content: null removes the SoA content tag, so Home Point #1 shows on era (it was WotG content there).
+npcs:
+
+  17412804:
+    content: null

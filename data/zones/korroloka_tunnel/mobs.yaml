@@ -2673,6 +2673,7 @@ spawns:
     level:    [28, 28]
   17486191:
     template: Metallic_Slime
+    at:       [-413.666, -0.446, 120.294, 0]
     level:    [24, 30]
   17486192:
     template: Goblin_Bounty_Hunter

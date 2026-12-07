@@ -639,12 +639,35 @@ xi.job_utils.beastmaster.useSnarl = function(player, target, ability)
     player:transferEnmity(player:getPet(), 99, 11.5)
 end
 
+xi.job_utils.beastmaster.enhanceSicReady = function(player, pet)
+    local bonus = player:getMod(xi.mod.ENHANCES_SIC_READY)
+    if bonus <= 0 or pet == nil then
+        return
+    end
+
+    pet:setTP(math.min(pet:getTP() + bonus, 3000))
+
+    if pet:getLocalVar('sicReadyBonus') > 0 then
+        return
+    end
+
+    pet:setLocalVar('sicReadyBonus', bonus)
+    pet:addMod(xi.mod.TP_BONUS, bonus)
+    pet:addListener('WEAPONSKILL_STATE_EXIT', 'ENHANCES_SIC_READY', function(petArg)
+        petArg:delMod(xi.mod.TP_BONUS, petArg:getLocalVar('sicReadyBonus'))
+        petArg:setLocalVar('sicReadyBonus', 0)
+        petArg:removeListener('ENHANCES_SIC_READY')
+    end)
+end
+
 xi.job_utils.beastmaster.useSic = function(player, target, ability)
     local pet = player:getPet()
 
     if pet:getLocalVar('sicQueued') == 1 then
         return
     end
+
+    xi.job_utils.beastmaster.enhanceSicReady(player, pet)
 
     pet:setLocalVar('sicQueued', 1)
     pet:queue(0, doSic)

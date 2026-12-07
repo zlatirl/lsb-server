@@ -90,6 +90,7 @@
 #include "data/enums/automaton_head.h"
 #include "entities/automaton_entity.h"
 #include "entities/char_entity.h"
+#include "entities/fellow_entity.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
 #include "entities/pet_entity.h"
@@ -163,6 +164,7 @@
 #include "utils/blueutils.h"
 #include "utils/charutils.h"
 #include "utils/dboxutils.h"
+#include "utils/fellowutils.h"
 #include "utils/guildutils.h"
 #include "utils/instanceutils.h"
 #include "utils/itemutils.h"
@@ -13397,6 +13399,66 @@ void CLuaBaseEntity::resetRecasts()
 }
 
 /************************************************************************
+ *  Function: maxAbilityRecasts()
+ *  Purpose : Puts every Job Ability the player has on its full recast
+ *  Example : target:maxAbilityRecasts()
+ *  Notes   : Merit reductions apply; charge abilities lose all charges
+ ************************************************************************/
+
+void CLuaBaseEntity::maxAbilityRecasts()
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (!PChar)
+    {
+        return;
+    }
+
+    std::map<Recast, timer::duration> fullRecasts;
+
+    for (const auto job : { PChar->GetMJob(), PChar->GetSJob() })
+    {
+        if (job == xi::Job::NONE)
+        {
+            continue;
+        }
+
+        for (const auto* PAbility : ability::GetAbilities(job))
+        {
+            if (!PAbility || !charutils::hasAbility(PChar, PAbility->getID()))
+            {
+                continue;
+            }
+
+            auto recastReduction = 0s;
+            if (PAbility->getMeritModID() > 0 && !(PAbility->getAddType() & ADDTYPE_MERIT))
+            {
+                recastReduction = std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(static_cast<xi::Merit>(PAbility->getMeritModID()), PChar));
+            }
+
+            timer::duration recast = PAbility->getRecastTime() - recastReduction;
+            if (const auto* charge = ability::GetCharge(PChar, static_cast<uint16>(PAbility->getRecastId())))
+            {
+                recast = (charge->chargeTime - std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(static_cast<xi::Merit>(charge->merit), PChar))) * charge->maxCharges;
+            }
+
+            auto& longest = fullRecasts[PAbility->getRecastId()];
+            longest       = std::max(longest, recast);
+        }
+    }
+
+    for (const auto& [recastId, recast] : fullRecasts)
+    {
+        if (recast > 0s)
+        {
+            PChar->PRecastContainer->Add(RECAST_ABILITY, recastId, recast);
+        }
+    }
+
+    PChar->pushPacket<GP_SERV_COMMAND_CLISTATUS2>(PChar);
+    PChar->pushPacket<GP_SERV_COMMAND_ABIL_RECAST>(PChar);
+}
+
+/************************************************************************
  *  Function: addListener()
  *  Purpose : Instructs the Event Handler to monitor for an Event, then
  *            execute a prepared Lua function once the Event has occurred
@@ -16653,6 +16715,138 @@ auto CLuaBaseEntity::getPet() -> CBaseEntity*
 }
 
 /************************************************************************
+ *  Function: hasFellow()
+ *  Purpose : Returns true if the player owns an Adventuring Fellow
+ *  Example : if player:hasFellow() then
+ ************************************************************************/
+
+bool CLuaBaseEntity::hasFellow()
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    return PChar != nullptr && PChar->m_PFellowData != nullptr;
+}
+
+/************************************************************************
+ *  Function: getFellow()
+ *  Purpose : Returns the player's summoned Adventuring Fellow, if any
+ *  Example : local fellow = player:getFellow()
+ ************************************************************************/
+
+auto CLuaBaseEntity::getFellow() -> CBaseEntity*
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar == nullptr)
+    {
+        return nullptr;
+    }
+
+    return PChar->PFellow;
+}
+
+/************************************************************************
+ *  Function: spawnFellow()
+ *  Purpose : Summons the player's Adventuring Fellow
+ *  Example : player:spawnFellow() or player:spawnFellow(true) for quest summons in any zone
+ *  Notes   : Returns false if there is no fellow, it is already out, or the party has no room
+ ************************************************************************/
+
+bool CLuaBaseEntity::spawnFellow(sol::optional<bool> ignoreZone)
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar == nullptr)
+    {
+        ShowWarning("Invalid Entity (%s) calling function.", m_PBaseEntity->getName());
+        return false;
+    }
+
+    return fellowutils::SpawnFellow(PChar, ignoreZone.value_or(false)) != nullptr;
+}
+
+/************************************************************************
+ *  Function: despawnFellow()
+ *  Purpose : Dismisses the player's Adventuring Fellow
+ *  Example : player:despawnFellow()
+ ************************************************************************/
+
+void CLuaBaseEntity::despawnFellow()
+{
+    if (auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity))
+    {
+        fellowutils::DespawnFellow(PChar);
+    }
+}
+
+/************************************************************************
+ *  Function: getFellowData()
+ *  Purpose : Returns the player's saved fellow data as a table, or nil
+ *  Example : local data = player:getFellowData()
+ ************************************************************************/
+
+auto CLuaBaseEntity::getFellowData() -> sol::object
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar == nullptr || PChar->m_PFellowData == nullptr)
+    {
+        return sol::lua_nil;
+    }
+
+    return luautils::GetFellowLuaTable(*PChar->m_PFellowData);
+}
+
+/************************************************************************
+ *  Function: setFellowData()
+ *  Purpose : Updates the given fields of the player's fellow data and saves it
+ *  Example : player:setFellowData({ level = 40, main = xi.item.ONION_SWORD })
+ *  Notes   : Creates the fellow if the player has none. Updates a summoned fellow's look and weapon.
+ ************************************************************************/
+
+void CLuaBaseEntity::setFellowData(sol::table table)
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar == nullptr)
+    {
+        ShowWarning("Invalid Entity (%s) calling function.", m_PBaseEntity->getName());
+        return;
+    }
+
+    auto* data = fellowutils::CreateFellowData(PChar);
+    luautils::SetFellowLuaTable(*data, std::move(table));
+    fellowutils::WriteFellowData(PChar);
+    fellowutils::RefreshFellow(PChar);
+}
+
+/************************************************************************
+ *  Function: deleteFellow()
+ *  Purpose : Dismisses and permanently removes the player's fellow
+ *  Example : player:deleteFellow()
+ ************************************************************************/
+
+void CLuaBaseEntity::deleteFellow()
+{
+    if (auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity))
+    {
+        fellowutils::RemoveFellowData(PChar);
+    }
+}
+
+/************************************************************************
+ *  Function: getPartyFellowCount()
+ *  Purpose : Number of summoned fellows in the player's party, in the player's zone
+ *  Example : local fellows = player:getPartyFellowCount()
+ ************************************************************************/
+
+uint8 CLuaBaseEntity::getPartyFellowCount()
+{
+    auto* PChar = dynamic_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar == nullptr)
+    {
+        return 0;
+    }
+
+    return fellowutils::GetPartyFellowCount(PChar);
+}
+
+/************************************************************************
  *  Function: getPetID()
  *  Purpose : Returns the Pet ID of an entity
  *  Example : local PetID = pet:getPetID()
@@ -19424,6 +19618,39 @@ void CLuaBaseEntity::useJobAbility(uint16 skillID, const sol::object& pet)
 }
 
 /************************************************************************
+ *  Function: useWeaponSkill()
+ *  Purpose : Makes a non-player entity use a player weapon skill
+ *  Example : fellow:useWeaponSkill(xi.weaponskill.FAST_BLADE, target)
+ ************************************************************************/
+
+void CLuaBaseEntity::useWeaponSkill(uint16 wsid, const sol::object& target)
+{
+    EntityId targetId{};
+
+    if ((target != sol::lua_nil) && target.is<CLuaBaseEntity*>())
+    {
+        CLuaBaseEntity* PLuaBaseEntity = target.as<CLuaBaseEntity*>();
+        targetId                       = EntityId(PLuaBaseEntity->m_PBaseEntity);
+    }
+
+    // clang-format off
+    m_PBaseEntity->PAI->QueueAction(queueAction_t(0ms, true, [targetId, wsid](auto PEntity)
+    {
+        if (targetId.resolve<CBattleEntity>())
+        {
+            PEntity->PAI->WeaponSkill(targetId, wsid);
+        }
+        else if (auto* PMob = dynamic_cast<CMobEntity*>(PEntity))
+        {
+            PEntity->PAI->WeaponSkill(PMob->battleTarget(), wsid);
+        }
+    }));
+    // clang-format on
+
+    m_PBaseEntity->PAI->checkQueueImmediately();
+}
+
+/************************************************************************
  *  Function: useMobAbility()
  *  Purpose : Uses a specified Mob Ability or the next one ready in the que
  *  Example : automation:useMobAbility(2132, automation) --Specifying pet
@@ -21281,6 +21508,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("hasRecast", CLuaBaseEntity::hasRecast);
     SOL_REGISTER("resetRecast", CLuaBaseEntity::resetRecast);
     SOL_REGISTER("resetRecasts", CLuaBaseEntity::resetRecasts);
+    SOL_REGISTER("maxAbilityRecasts", CLuaBaseEntity::maxAbilityRecasts);
 
     SOL_REGISTER("addListener", CLuaBaseEntity::addListener);
     SOL_REGISTER("removeListener", CLuaBaseEntity::removeListener);
@@ -21428,6 +21656,14 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("hasPet", CLuaBaseEntity::hasPet);
     SOL_REGISTER("hasJugPet", CLuaBaseEntity::hasJugPet);
     SOL_REGISTER("getPet", CLuaBaseEntity::getPet);
+    SOL_REGISTER("hasFellow", CLuaBaseEntity::hasFellow);
+    SOL_REGISTER("getFellow", CLuaBaseEntity::getFellow);
+    SOL_REGISTER("spawnFellow", CLuaBaseEntity::spawnFellow);
+    SOL_REGISTER("despawnFellow", CLuaBaseEntity::despawnFellow);
+    SOL_REGISTER("getFellowData", CLuaBaseEntity::getFellowData);
+    SOL_REGISTER("setFellowData", CLuaBaseEntity::setFellowData);
+    SOL_REGISTER("deleteFellow", CLuaBaseEntity::deleteFellow);
+    SOL_REGISTER("getPartyFellowCount", CLuaBaseEntity::getPartyFellowCount);
     SOL_REGISTER("getPetID", CLuaBaseEntity::getPetID);
     SOL_REGISTER("isAutomaton", CLuaBaseEntity::isAutomaton);
     SOL_REGISTER("isAvatar", CLuaBaseEntity::isAvatar);
@@ -21575,6 +21811,7 @@ void CLuaBaseEntity::Register()
 
     SOL_REGISTER("castSpell", CLuaBaseEntity::castSpell);
     SOL_REGISTER("useJobAbility", CLuaBaseEntity::useJobAbility);
+    SOL_REGISTER("useWeaponSkill", CLuaBaseEntity::useWeaponSkill);
     SOL_REGISTER("useMobAbility", CLuaBaseEntity::useMobAbility);
     SOL_REGISTER("usePetAbility", CLuaBaseEntity::usePetAbility);
     SOL_REGISTER("getAbilityDistance", CLuaBaseEntity::getAbilityDistance);

@@ -16,6 +16,10 @@ entity.onMobFight = function(mob, target)
     xi.voidwalker.onMobFight(mob, target)
 end
 
+entity.onMobMobskillChoose = function(mob, target)
+    return xi.voidwalker.onMobMobskillChoose(mob, target)
+end
+
 entity.onMobDisengage = function(mob)
     xi.voidwalker.onMobDisengage(mob)
 end

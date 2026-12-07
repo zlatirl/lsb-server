@@ -32,6 +32,7 @@
 #include "treasure_pool.h"
 #include "utils/blueutils.h"
 #include "utils/charutils.h"
+#include "utils/fellowutils.h"
 #include "utils/jailutils.h"
 #include "utils/zoneutils.h"
 
@@ -683,6 +684,7 @@ void CParty::AddMember(CBattleEntity* PEntity)
 
         // You lose all your summoned trusts upon joining a party
         PChar->ClearTrusts();
+        fellowutils::EnforcePartyLimit(PChar);
 
         PChar->m_charHistory.joinedParties++;
     }

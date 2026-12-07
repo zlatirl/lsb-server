@@ -690,6 +690,11 @@ void CZone::InsertTRUST(CBaseEntity* PTrust)
     m_zoneEntities->InsertTRUST(PTrust);
 }
 
+void CZone::InsertFELLOW(CBaseEntity* PFellow)
+{
+    m_zoneEntities->InsertFELLOW(PFellow);
+}
+
 void CZone::InsertTriggerArea(std::unique_ptr<ITriggerArea>&& triggerArea)
 {
     if (triggerArea != nullptr)
@@ -918,6 +923,11 @@ void CZone::SpawnPETs(CCharEntity* PChar)
 void CZone::SpawnTRUSTs(CCharEntity* PChar)
 {
     m_zoneEntities->SpawnTRUSTs(PChar);
+}
+
+void CZone::SpawnFELLOWs(CCharEntity* PChar)
+{
+    m_zoneEntities->SpawnFELLOWs(PChar);
 }
 
 void CZone::SpawnNPCs(CCharEntity* PChar)

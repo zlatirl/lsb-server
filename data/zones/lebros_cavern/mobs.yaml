@@ -765,36 +765,47 @@ spawns:
     level:    [77, 80]
   17035325:
     template: Dahak
+    at:       [411.000, -50.860, 21.000, 126]
     level:    [75, 75]
   17035326:
     template: Dahak
+    at:       [239.000, -30.000, 100.000, 253]
     level:    [75, 75]
   17035327:
     template: Dahak
+    at:       [193.000, -28.350, -58.000, 5]
     level:    [75, 75]
   17035328:
     template: Old_Troll
+    at:       [77.010, -50.432, -410.766, 34]
     level:    [75, 75]
   17035329:
     template: Old_Troll
+    at:       [81.123, -50.470, -392.813, 95]
     level:    [75, 75]
   17035330:
     template: Old_Troll
+    at:       [75.703, -50.261, -365.458, 247]
     level:    [75, 75]
   17035331:
     template: Old_Troll
+    at:       [88.865, -50.134, -365.466, 113]
     level:    [75, 75]
   17035332:
     template: Old_Troll
+    at:       [74.201, -50.013, -388.797, 162]
     level:    [75, 75]
   17035333:
     template: Old_Troll
+    at:       [88.350, -50.172, -400.810, 228]
     level:    [75, 75]
   17035334:
     template: Old_Troll
+    at:       [100.192, -49.195, -385.073, 75]
     level:    [75, 75]
   17035335:
     template: Old_Troll
+    at:       [102.077, -49.244, -384.449, 10]
     level:    [75, 75]
   17035352:
     template: Vulcanian_Bomb

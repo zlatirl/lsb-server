@@ -42,7 +42,7 @@ end
 -- Check if all 3 NPC info gathered, advance to Bheem phase
 local function checkAdvanceToPhase1(player)
     local d = unpackData(quest:getVar(player, 'Data'))
-    if d.pers >= 1 and d.face >= 0 and d.size >= 1 then
+    if d.pers >= 1 and quest:getVar(player, 'FaceSet') == 1 and d.size >= 1 then
         quest:setVar(player, 'Prog', 1)
     end
 end
@@ -128,11 +128,8 @@ quest.sections =
             ['Kuah_Dakonsa'] =
             {
                 onTrigger = function(player, npc)
-                    local data = quest:getVar(player, 'Data')
-                    local d    = unpackData(data)
-
-                    if d.face == -1 then
-                        return quest:event(20000, { [7] = data })
+                    if quest:getVar(player, 'FaceSet') == 0 then
+                        return quest:event(20000, { [7] = quest:getVar(player, 'Data') })
                     end
                 end,
             },
@@ -147,6 +144,7 @@ quest.sections =
 
                     local d = unpackData(quest:getVar(player, 'Data'))
                     quest:setVar(player, 'Data', packData(d.name, d.race, d.pers, option, d.size))
+                    quest:setVar(player, 'FaceSet', 1)
                     checkAdvanceToPhase1(player)
                 end,
             },
@@ -235,15 +233,25 @@ quest.sections =
         {
             ['Luto_Mewrilah'] = quest:progressEvent(10032),
 
-            -- TODO: Quest completion disabled until core changes made to save Fellows
-            -- onEventFinish =
-            -- {
-            --     [10032] = function(player, csid, option, npc)
-            --         if option == 0 and npcUtil.giveItem(player, xi.item.SILVER_INGOT) then
-            --             quest:complete(player)
-            --         end
-            --     end,
-            -- },
+            onEventFinish =
+            {
+                [10032] = function(player, csid, option, npc)
+                    if option == 0 and npcUtil.giveItem(player, xi.item.SILVER_INGOT) then
+                        local d = unpackData(quest:getVar(player, 'Data'))
+
+                        player:setFellowData({
+                            race        = d.race,
+                            nameId      = d.name,
+                            personality = d.pers,
+                            face        = d.face >= 0 and d.face or 15,
+                            size        = d.size,
+                        })
+
+                        quest:complete(player)
+                        xi.quest.setMustZone(player, xi.questLog.JEUNO, xi.quest.id.jeuno.GIRL_IN_THE_LOOKING_GLASS)
+                    end
+                end,
+            },
         },
     },
 }

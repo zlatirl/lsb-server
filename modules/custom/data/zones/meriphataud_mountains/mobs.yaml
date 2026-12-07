@@ -1,0 +1,25 @@
+# ERA Custom: era only has one Lord Asag (17265130); the other two LSB spawns are disabled.
+# Lord Asag's drops are era custom.
+
+templates:
+  Lord_Asag:
+    loot:
+      drops:
+        - chance: always
+          item:   offering_to_the_goblins
+        - chance: 5
+          item:   nesanica_torque
+        - chance: 5
+          one_of:
+            - airy_buckler
+            - salire_belt
+
+spawns:
+
+  17265131:
+    template: null
+    script: Lord_Asag
+
+  17265132:
+    template: null
+    script: Lord_Asag

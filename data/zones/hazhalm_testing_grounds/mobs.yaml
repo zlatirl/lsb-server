@@ -1857,7 +1857,17 @@ templates:
     id:            2941
     species:       odin
     type:          [battlefield]
-    spell_list_id: 5
+    spells:
+      - breakga
+      - blindga
+      - bindga
+      - blizzard_iv
+      - blizzaga_iii
+      - blizzaga_iv
+      - sleepga_ii
+      - slowga
+      - paralyga
+      - dread_spikes
     skill_list_id: 41
     attributes:
       combat:

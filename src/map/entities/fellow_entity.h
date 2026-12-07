@@ -24,6 +24,10 @@
 #include "common/macros.h"
 #include "mob_entity.h"
 
+#include <string>
+
+class CCharEntity;
+
 class CFellowEntity final : public CMobEntity
 {
 public:
@@ -32,5 +36,14 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CFellowEntity);
 
-    // TODO
+    static auto GetFellowName(uint8 race, uint8 nameId) -> std::string;
+
+    void FadeOut() override;
+    void Die() override;
+    void Spawn() override;
+    void OnDespawn(CDespawnState&) override;
+    void OnWeaponSkillFinished(CWeaponSkillState& state, action_t& action) override;
+
+private:
+    void releaseFromMaster();
 };

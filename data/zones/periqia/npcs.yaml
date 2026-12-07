@@ -2,156 +2,6 @@
 
 npcs:
 
-  17006664:
-    script:       Lamia_Necromancer
-    display_name: Lamia Necromancer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006665:
-    script:       Lamia_Toxophilite
-    display_name: Lamia Toxophilite
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006666:
-    script:       Lamia_Chaukidar
-    display_name: Lamia Chaukidar
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006667:
-    script:       Lamia_Fatedealer
-    display_name: Lamia Fatedealer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006668:
-    script:       Lamia_Necromancer
-    display_name: Lamia Necromancer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006669:
-    script:       Lamia_Toxophilite
-    display_name: Lamia Toxophilite
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006670:
-    script:       Lamia_Chaukidar
-    display_name: Lamia Chaukidar
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006671:
-    script:       Lamia_Fatedealer
-    display_name: Lamia Fatedealer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006672:
-    script:       Lamia_Necromancer
-    display_name: Lamia Necromancer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006673:
-    script:       Lamia_Toxophilite
-    display_name: Lamia Toxophilite
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006674:
-    script:       Lamia_Chaukidar
-    display_name: Lamia Chaukidar
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006675:
-    script:       Lamia_Fatedealer
-    display_name: Lamia Fatedealer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006676:
-    script:       Lamia_Necromancer
-    display_name: Lamia Necromancer
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006677:
-    script:       Lamia_Toxophilite
-    display_name: Lamia Toxophilite
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
-  17006678:
-    script:       Lamia_Chaukidar
-    display_name: Lamia Chaukidar
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   cutscene_only
-    widescan: true
-
   17006717:
     script:       Qiqirn_Mine
     display_name: Qiqirn Mine
@@ -419,7 +269,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -434,7 +284,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -449,7 +299,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -464,7 +314,7 @@ npcs:
       entity_flags: 27
       name_vis:     32
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 

@@ -37,6 +37,8 @@ zoneObject.onEventFinish = function(player, csid, option, npc)
         for _, entity in pairs(chars) do
             entity:setPos(0, 0, 0, 0, xi.zone.BHAFLAU_THICKETS)
         end
+    elseif csid == 104 then
+        xi.assault.contents[xi.assault.mission.BREAKING_MORALE].onCaughtFinish(player)
     end
 end
 

@@ -2,258 +2,157 @@
 
 npcs:
 
-  17059911:
-    script:       Ice_Cage
-    display_name: Ice Cage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17059912:
-    script:       Ice_Cage
-    display_name: Ice Cage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17059913:
-    script:       Ice_Cage
-    display_name: Ice Cage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17059914:
-    script:       Ice_Cage
-    display_name: Ice Cage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
-  17059915:
-    script:       Ice_Cage
-    display_name: Ice Cage
-    render:
-      look:
-        type:  standard
-        model: 50
-      moving: 32768
-    status:   status_7
-    widescan: true
-
   17059916:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-276.584, -3.985, 318.048, 3]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059917:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059918:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-159.398, -4.429, 359.310, 102]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059919:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059920:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-100.106, -4.022, 315.659, 89]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059921:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059922:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-82.182, -4.000, 261.020, 122]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059923:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059924:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-79.835, -4.000, 183.545, 246]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059925:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059926:
     script:       Qiqirn_Shepherd
     display_name: Qiqirn Shepherd
+    at:           [-0.437, -4.341, 200.133, 150]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
-    widescan: true
-
-  17059927:
-    script:       Qiqirn_Mine
-    display_name: Qiqirn Mine
-    render:
-      look:
-        type:  standard
-        model: 50
-    status:   status_7
     widescan: true
 
   17059928:
     script:       Qiqirn_Mine_Baron
     display_name: Qiqirn Mine Baron
+    at:           [-67.035, -4.266, 185.602, 222]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17059929:
     script:       Qiqirn_Greengrocer
     display_name: Qiqirn Greengrocer
+    at:           [-68.060, -4.572, 181.483, 48]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17059930:
     script:       Qiqirn_Dealer
     display_name: Qiqirn Dealer
+    at:           [-71.080, -4.727, 183.832, 139]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17059931:
     script:       Karakul
     display_name: Karakul
+    at:           [-275.302, -3.787, 325.692, 34]
     render:
       look:
         type:  standard
-        model: 50
+        model: 341
     status:   cutscene_only
     widescan: true
 
   17059932:
     script:       Karakul
     display_name: Karakul
+    at:           [-156.414, -4.124, 367.171, 140]
     render:
       look:
         type:  standard
-        model: 50
+        model: 341
     status:   cutscene_only
     widescan: true
 
   17059933:
     script:       Karakul
     display_name: Karakul
+    at:           [-96.223, -4.041, 305.982, 77]
     render:
       look:
         type:  standard
-        model: 50
+        model: 341
     status:   cutscene_only
     widescan: true
 
   17059934:
     script:       Karakul
     display_name: Karakul
+    at:           [-94.126, -3.942, 257.844, 4]
     render:
       look:
         type:  standard
-        model: 50
+        model: 341
     status:   cutscene_only
     widescan: true
 
   17059935:
     script:       Karakul
     display_name: Karakul
+    at:           [19.356, -4.056, 192.547, 0]
     render:
       look:
         type:  standard
-        model: 50
+        model: 341
     status:   cutscene_only
     widescan: true
 
@@ -782,6 +681,7 @@ npcs:
   17060058:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-278.288, -3.720, 326.500, 0]
     render:
       look:
         type:  standard
@@ -812,6 +712,7 @@ npcs:
   17060061:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-150.284, -4.588, 363.648, 0]
     render:
       look:
         type:  standard
@@ -842,6 +743,7 @@ npcs:
   17060064:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-102.556, -3.961, 342.924, 0]
     render:
       look:
         type:  standard
@@ -872,6 +774,7 @@ npcs:
   17060067:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-86.791, -3.662, 260.217, 0]
     render:
       look:
         type:  standard
@@ -902,6 +805,7 @@ npcs:
   17060070:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-61.939, -4.000, 203.154, 0]
     render:
       look:
         type:  standard
@@ -912,6 +816,7 @@ npcs:
   17060071:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-89.017, -4.498, 186.957, 0]
     render:
       look:
         type:  standard
@@ -922,6 +827,7 @@ npcs:
   17060072:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-55.116, -4.000, 191.189, 0]
     render:
       look:
         type:  standard
@@ -932,6 +838,7 @@ npcs:
   17060073:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-8.189, -3.756, 207.480, 0]
     render:
       look:
         type:  standard
@@ -962,6 +869,7 @@ npcs:
   17060076:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-227.196, -4.000, 259.108, 0]
     render:
       look:
         type:  standard
@@ -972,6 +880,7 @@ npcs:
   17060077:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-180.365, -4.039, 286.695, 0]
     render:
       look:
         type:  standard
@@ -982,6 +891,7 @@ npcs:
   17060078:
     script:       Mining_Point
     display_name: Mining Point
+    at:           [-218.531, -4.111, 226.136, 0]
     render:
       look:
         type:  standard
@@ -992,6 +902,7 @@ npcs:
   17060079:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-276.802, -3.726, 320.440, 0]
     render:
       look:
         type:  standard
@@ -1022,6 +933,7 @@ npcs:
   17060082:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-169.653, -4.237, 355.444, 0]
     render:
       look:
         type:  standard
@@ -1052,6 +964,7 @@ npcs:
   17060085:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-97.326, -3.558, 313.374, 0]
     render:
       look:
         type:  standard
@@ -1082,6 +995,7 @@ npcs:
   17060088:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-94.703, -3.590, 256.424, 0]
     render:
       look:
         type:  standard
@@ -1112,6 +1026,7 @@ npcs:
   17060091:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-58.818, -3.443, 185.530, 0]
     render:
       look:
         type:  standard
@@ -1122,6 +1037,7 @@ npcs:
   17060092:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-60.733, -3.132, 183.344, 0]
     render:
       look:
         type:  standard
@@ -1132,6 +1048,7 @@ npcs:
   17060093:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-60.347, -3.482, 176.632, 0]
     render:
       look:
         type:  standard
@@ -1142,6 +1059,7 @@ npcs:
   17060094:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [32.754, -3.593, 206.351, 0]
     render:
       look:
         type:  standard
@@ -1172,6 +1090,7 @@ npcs:
   17060097:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-137.617, -3.866, 257.097, 0]
     render:
       look:
         type:  standard
@@ -1182,6 +1101,7 @@ npcs:
   17060098:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-137.617, -3.866, 257.097, 0]
     render:
       look:
         type:  standard
@@ -1192,6 +1112,7 @@ npcs:
   17060099:
     script:       Harvesting_Point
     display_name: Harvesting Point
+    at:           [-101.447, -3.500, 233.018, 0]
     render:
       look:
         type:  standard

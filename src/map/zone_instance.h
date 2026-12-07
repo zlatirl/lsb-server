@@ -46,6 +46,7 @@ public:
     void SpawnMOBs(CCharEntity* PChar) override;
     void SpawnPETs(CCharEntity* PChar) override;
     void SpawnTRUSTs(CCharEntity* PChar) override;
+    void SpawnFELLOWs(CCharEntity* PChar) override;
     void SpawnNPCs(CCharEntity* PChar) override;
     void SpawnConditionalNPCs(CCharEntity* PChar) override; // display Moogle in MogHouse in zone
     void SpawnTransport(CCharEntity* PChar) override;       // display ship/boat in zone
@@ -59,6 +60,7 @@ public:
     void InsertMOB(CBaseEntity* PMob) override;
     void InsertPET(CBaseEntity* PPet) override;
     void InsertTRUST(CBaseEntity* PTrust) override;
+    void InsertFELLOW(CBaseEntity* PFellow) override;
 
     void FindPartyForMob(CBaseEntity* PEntity) override; // looking for a party for the monster
 

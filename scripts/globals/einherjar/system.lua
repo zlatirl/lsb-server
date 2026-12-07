@@ -21,6 +21,12 @@ local chamberMusicSlots =
     xi.musicSlot.COMBAT_PARTY,
 }
 
+local chamberMusic =
+{
+    DEFAULT = 0x8F,
+    ODIN    = 186, -- Iron Colossus
+}
+
 local function playersCount(players)
     local count = 0
     for _ in pairs(players) do
@@ -68,7 +74,7 @@ local chambersInstances =
     [xi.einherjar.chamber.ORTLINDE]     = nil,
     [xi.einherjar.chamber.GERHILDE]     = nil,
     [xi.einherjar.chamber.BRUNNHILDE]   = nil,
-    -- [xi.einherjar.chamber.ODIN]         = nil, -- ODIN_II shares the same chamber -- Not implemented
+    [xi.einherjar.chamber.ODIN]         = nil, -- ODIN_II shares the same chamber (not implemented)
 }
 
 -- Get the chamber instance by ID
@@ -76,12 +82,34 @@ xi.einherjar.getChamber = function(id)
     return chambersInstances[id]
 end
 
+local function dropPlayerFromMob(mob, player)
+    mob:clearEnmityForEntity(player)
+
+    local target = mob:getTarget()
+    if target and target:getID() == player:getID() then
+        mob:updateTarget()
+
+        target = mob:getTarget()
+        if target and target:getID() == player:getID() then
+            mob:disengage()
+        end
+    end
+end
+
+xi.einherjar.clearPlayerEnmity = function(player)
+    for _, chamberData in pairs(chambersInstances) do
+        for _, mob in pairs(chamberData.mobs) do
+            dropPlayerFromMob(mob, player)
+        end
+    end
+end
+
 -- Create a new chamber instance
-xi.einherjar.createNewChamber = function(chamberId, leader)
+xi.einherjar.createNewChamber = function(chamberId, leader, delaySpawn)
     log(chamberId, 'Creating chamber ' .. chamberId)
     local newInstance = xi.einherjar.new(chamberId, leader)
     chambersInstances[chamberId] = newInstance
-    if newInstance then
+    if newInstance and not delaySpawn then
         xi.einherjar.cycleWave(newInstance)
     end
 
@@ -404,9 +432,14 @@ xi.einherjar.new = function(chamberId, leader)
         },
         mods        = {},
         waveIndex   = 0,
-        lootCrate   = GetNPCByID(ID.npc.ARMOURY_CRATE[chamberId]),
-        tempCrate   = GetNPCByID(ID.npc.ARMOURY_CRATE[9 + chamberId]),
+        lootCrate   = nil,
+        tempCrate   = nil,
     }
+
+    if chamberId ~= xi.einherjar.chamber.ODIN then
+        chamberData.lootCrate = GetNPCByID(ID.npc.ARMOURY_CRATE[chamberId])
+        chamberData.tempCrate = GetNPCByID(ID.npc.ARMOURY_CRATE[9 + chamberId])
+    end
 
     -- Back out if we failed to create a plan
     if not chamberData.encounters then
@@ -418,6 +451,10 @@ xi.einherjar.new = function(chamberId, leader)
     -- Used to calculate completion rate for Ichor rewards
     for _, wave in ipairs(chamberData.encounters.waves) do
         chamberData.plannedMobs = chamberData.plannedMobs + #wave
+    end
+
+    if chamberId == xi.einherjar.chamber.ODIN then
+        chamberData.plannedMobs = 1
     end
 
     if chamberData.lootCrate then
@@ -483,8 +520,14 @@ xi.einherjar.onChamberEnter = function(chamberData, player, reconnecting)
     player:addListener('DEATH', 'EINHERJAR_DEATH', utils.bind(onPlayerDeath, chamberData))
     -- TODO: Add to chamber treasure pool
 
+    local isOdin = chamberData.id == xi.einherjar.chamber.ODIN
+
     for _, slot in ipairs(chamberMusicSlots) do
-        player:changeMusic(slot, 0x8F)
+        player:changeMusic(slot, isOdin and chamberMusic.ODIN or chamberMusic.DEFAULT)
+    end
+
+    if isOdin and not reconnecting then
+        xi.einherjar.consumeAllFeathers(player)
     end
 
     chamberData.players[playerId] = player
@@ -531,7 +574,7 @@ xi.einherjar.onChamberExit = function(chamberData, player, isZoningOut)
         xi.einherjar.voidAllLamps(player, chamberData.id)
 
         for _, remainingMob in pairs(chamberData.mobs) do
-            remainingMob:clearEnmityForEntity(player)
+            dropPlayerFromMob(remainingMob, player)
         end
 
         -- Expel player from chamber
@@ -539,7 +582,12 @@ xi.einherjar.onChamberExit = function(chamberData, player, isZoningOut)
         player:startEvent(4)
 
         -- Award Therion Ichor
-        local ampoulesReward = xi.einherjar.getAmpoulesReward(chamberData.id, #chamberData.deadMobs, chamberData.plannedMobs)
+        local defeatedCount = #chamberData.deadMobs
+        if chamberData.id == xi.einherjar.chamber.ODIN then
+            defeatedCount = chamberData.completed and 1 or 0
+        end
+
+        local ampoulesReward = xi.einherjar.getAmpoulesReward(chamberData.id, defeatedCount, chamberData.plannedMobs)
         player:messageSpecial(ID.text.AMPOULES_OBTAINED, ampoulesReward)
 
         if ampoulesReward ~= 0 then
@@ -605,6 +653,14 @@ end
 -- Mobs are grouped randomly and spawned in a random position within a range
 xi.einherjar.cycleWave = function(chamberData)
     if not chamberData.encounters.waves[chamberData.waveIndex + 1] then
+        if chamberData.id == xi.einherjar.chamber.ODIN then
+            log(chamberData.id, 'Odin defeated! Chamber cleared.')
+            chamberData.completed = true
+            onWin(chamberData)
+
+            return
+        end
+
         log(chamberData.id, 'All waves cleared! Showing armoury crate.')
         despawnSpecialMob(chamberData.encounters.special)
         npcUtil.showCrate(chamberData.lootCrate)

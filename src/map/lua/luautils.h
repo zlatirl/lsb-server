@@ -135,6 +135,13 @@ struct MonstrosityData_t;
 
 } // namespace monstrosity
 
+namespace fellowutils
+{
+
+struct FellowData_t;
+
+} // namespace fellowutils
+
 enum ConquestUpdate : uint8;
 
 namespace luautils
@@ -495,6 +502,12 @@ auto OnAutomatonAbility(CBaseEntity* PTarget, CBaseEntity* PMob, CMobSkill* PMob
 
 auto GetMonstrosityLuaTable(const monstrosity::MonstrosityData_t& data) -> sol::table;
 void SetMonstrosityLuaTable(monstrosity::MonstrosityData_t& data, sol::table table);
+auto GetFellowLuaTable(const fellowutils::FellowData_t& data) -> sol::table;
+void SetFellowLuaTable(fellowutils::FellowData_t& data, sol::table table);
+void OnFellowKill(CBaseEntity* PFellow, CCharEntity* PChar, uint16 kills, uint16 killLimit);
+void OnFellowTrigger(CCharEntity* PChar, CBaseEntity* PFellow);
+void OnFellowDisband(CCharEntity* PChar, CBaseEntity* PFellow);
+void OnFellowLeave(CBaseEntity* PFellow, CCharEntity* PChar);
 void OnMonstrosityReturnToEntrance(CCharEntity* PChar);
 
 auto OnWorldPassRequest(CCharEntity* PChar, uint16 para) -> WorldPassReply;

@@ -15,7 +15,7 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local params = {}
 
     params.baseDamage     = mob:getMainLvl() + 2
-    params.fTP            = { 100, 100, 100 } -- TODO: Capture fTPs. (Varies by mob)
+    params.fTP            = { 3.5, 3.5, 3.5 }
     params.element        = xi.element.FIRE
     params.attackType     = xi.attackType.MAGICAL
     params.damageType     = xi.damageType.FIRE
@@ -23,11 +23,33 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
 
     -- TODO: Cheese Hoarder Gigiroon Mines
 
-    -- TODO: Qiqirn Mines
-
     -- TODO: Goblin mines in [S] zones
 
     -- TODO: Blifnix Oilycheek's Goblin Mines
+
+    -- Assault: Counting Sheep
+    if mob:getZoneID() == xi.zone.LEUJAOAM_SANCTUM then
+        local roll = math.random(1, 100)
+        local info =
+        {
+            damage     = 100,
+            hitsLanded = 1,
+            attackType = xi.attackType.MAGICAL,
+            damageType = xi.damageType.FIRE,
+        }
+
+        if roll <= 10 then
+            info.damage = 50
+        elseif roll >= 96 then
+            info.damage = 200
+        end
+
+        if xi.mobskills.processDamage(mob, target, skill, action, info) then
+            target:takeDamage(info.damage, mob, info.attackType, info.damageType)
+        end
+
+        return info.damage
+    end
 
     -- Assault: Excavation Duty
     if mob:getZoneID() == xi.zone.LEBROS_CAVERN then
@@ -82,6 +104,12 @@ mobskillObject.onMobSkillFinalize = function(mob, skill)
         end)
 
     else
+        local target = mob:getTarget()
+
+        if mob:getZoneID() == xi.zone.LEUJAOAM_SANCTUM and target then
+            target:setUntargetable(true)
+        end
+
         mob:entityAnimationPacket('mai1') -- Animation: Mine jumps up and explodes.
         mob:setHP(0) -- TODO: Mine appears to despawn after 4-5 seconds, not have HP set to 0.
     end

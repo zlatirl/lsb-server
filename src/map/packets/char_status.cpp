@@ -27,6 +27,7 @@
 
 #include "data/enums/zone_misc.h"
 #include "entities/char_entity.h"
+#include "entities/fellow_entity.h"
 #include "items/item_linkshell.h"
 #include "monstrosity.h"
 #include "status_effect_container.h"
@@ -240,12 +241,13 @@ CCharStatusPacket::CCharStatusPacket(CCharEntity* PChar)
 
     // The client uses 66min as the maximum amount of time for death
     // Once this value reaches below 6min then the client will force homepoint the character
-    auto deadRemaining        = timer::count_seconds(6min + PChar->GetTimeUntilDeathHomepoint());
-    packet->dead_counter1     = static_cast<uint32>(60 * deadRemaining);
-    packet->dead_counter2     = earth_time::vanadiel_timestamp() + deadRemaining;
-    packet->costume_id        = PChar->m_Costume;
-    packet->model_hitbox_size = static_cast<uint8_t>(PChar->modelHitboxSize * 10);
-    packet->mount_id          = 0;
+    auto deadRemaining          = timer::count_seconds(6min + PChar->GetTimeUntilDeathHomepoint());
+    packet->dead_counter1       = static_cast<uint32>(60 * deadRemaining);
+    packet->dead_counter2       = earth_time::vanadiel_timestamp() + deadRemaining;
+    packet->costume_id          = PChar->m_Costume;
+    packet->fellow_target_index = PChar->PFellow ? PChar->PFellow->targid : 0;
+    packet->model_hitbox_size   = static_cast<uint8_t>(PChar->modelHitboxSize * 10);
+    packet->mount_id            = 0;
 
     if (PChar->animation == xi::Animation::NewFishingStart)
     {
@@ -323,7 +325,7 @@ CCharStatusPacket::CCharStatusPacket(CCharEntity* PChar)
     flags3.MentorFlag       = PChar->aman().isMentor();
     flags3.unknown_0_5      = 0; // unknown
     flags3.unknown_0_6      = 0; // unknown
-    flags3.unknown_0_7      = 0;
+    flags3.unknown_0_7      = PChar->PFellow != nullptr;
     flags3.BallistaTeam     = static_cast<uint8_t>(PChar->allegiance); // Different values used for Ballista
     flags3.unknown_2_16     = 0;                                       // Unused
 

@@ -103,6 +103,7 @@ void GP_CLI_COMMAND_POS::process(MapSession* PSession, CCharEntity* PChar) const
     PChar->loc.zone->SpawnMOBs(PChar);
     PChar->loc.zone->SpawnPETs(PChar);
     PChar->loc.zone->SpawnTRUSTs(PChar);
+    PChar->loc.zone->SpawnFELLOWs(PChar);
     PChar->requestedInfoSync = true; // Ask to update PCs during CZoneEntities::ZoneServer
 
     applyTo(

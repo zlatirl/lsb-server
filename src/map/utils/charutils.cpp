@@ -38,6 +38,7 @@
 #include <array>
 #include <bit>
 #include <chrono>
+#include <unordered_set>
 
 #include "map_constants.h"
 #include "persist_batch.h"
@@ -68,6 +69,7 @@
 #include "packets/s2c/0x055_scenarioitem.h"
 #include "packets/s2c/0x061_clistatus.h"
 #include "packets/s2c/0x062_clistatus2.h"
+#include "packets/s2c/0x0aa_magic_data.h"
 #include "packets/s2c/0x0ac_command_data.h"
 #include "packets/s2c/0x0ad_dungeon.h"
 #include "packets/s2c/0x0b4_config.h"
@@ -112,6 +114,7 @@
 #include "char_points_queries.h"
 #include "charutils.h"
 #include "enums/item_lockflg.h"
+#include "fellowutils.h"
 #include "items/transactions/player_trade.h"
 #include "items/transactions/synth.h"
 #include "itemutils.h"
@@ -875,6 +878,7 @@ auto LoadChar(const uint32 charId) -> std::unique_ptr<CCharEntity>
     PChar->PJobPoints = std::make_unique<CJobPoints>(PChar);
 
     LoadFromCharPetSQL(PChar);
+    PChar->m_PFellowData = fellowutils::LoadFellowData(PChar->id);
     LoadFromCharFlagsSQL(PChar);
 
     monstrosity::TryPopulateMonstrosityData(PChar);
@@ -1936,6 +1940,21 @@ void UnequipItem(CCharEntity* PChar, uint8 equipSlotID, Recalculate recalculate,
         PChar->PLatentEffectContainer->DelLatentEffects(static_cast<CItemEquipment*>(PItem)->getReqLvl(), equipSlotID);
         PChar->delPetModifiers(&static_cast<CItemEquipment*>(PItem)->petModList);
 
+        // ERA Custom: drop the buff from a spell the item granted (ADDS_SPELL) and refresh the spell list
+        if (const auto spellId = static_cast<uint16>(((CItemEquipment*)PItem)->getModifier(xi::Mod::ADDS_SPELL)); spellId > 0)
+        {
+            if (spellId == static_cast<uint16>(SpellID::Enlight))
+            {
+                PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Enlight);
+            }
+            else if (spellId == static_cast<uint16>(SpellID::Endark))
+            {
+                PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Endark);
+            }
+
+            PChar->pushPacket<GP_SERV_COMMAND_MAGIC_DATA>(PChar);
+        }
+
         switch (equipSlotID)
         {
             case SLOT_HEAD:
@@ -2797,83 +2816,46 @@ void SaveJobChangeGear(CCharEntity* PChar)
         return;
     }
 
-    auto getEquipIdFromSlot = [](CCharEntity* PChar, SLOTTYPE slot) -> uint16
+    struct SavedEquip
     {
-        return (PChar->getEquip(slot) != nullptr) ? PChar->getEquip(slot)->getID() : 0;
+        uint8  equipSlotId;
+        uint16 itemId;
+        uint8  containerId;
+        uint8  slotId;
     };
 
-    uint16 main   = getEquipIdFromSlot(PChar, SLOT_MAIN);
-    uint16 sub    = getEquipIdFromSlot(PChar, SLOT_SUB);
-    uint16 ranged = getEquipIdFromSlot(PChar, SLOT_RANGED);
-    uint16 ammo   = getEquipIdFromSlot(PChar, SLOT_AMMO);
-    uint16 head   = getEquipIdFromSlot(PChar, SLOT_HEAD);
-    uint16 body   = getEquipIdFromSlot(PChar, SLOT_BODY);
-    uint16 hands  = getEquipIdFromSlot(PChar, SLOT_HANDS);
-    uint16 legs   = getEquipIdFromSlot(PChar, SLOT_LEGS);
-    uint16 feet   = getEquipIdFromSlot(PChar, SLOT_FEET);
-    uint16 neck   = getEquipIdFromSlot(PChar, SLOT_NECK);
-    uint16 waist  = getEquipIdFromSlot(PChar, SLOT_WAIST);
-    uint16 ear1   = getEquipIdFromSlot(PChar, SLOT_EAR1);
-    uint16 ear2   = getEquipIdFromSlot(PChar, SLOT_EAR2);
-    uint16 ring1  = getEquipIdFromSlot(PChar, SLOT_RING1);
-    uint16 ring2  = getEquipIdFromSlot(PChar, SLOT_RING2);
-    uint16 back   = getEquipIdFromSlot(PChar, SLOT_BACK);
+    // Store where each piece is, not just its item id, so the exact copy (augments etc.) comes back on job change
+    std::vector<SavedEquip> rows;
+    for (uint8 equipSlot = SLOT_MAIN; equipSlot <= SLOT_BACK; equipSlot++)
+    {
+        const auto* PItem = PChar->getEquip(static_cast<SLOTTYPE>(equipSlot));
+        const auto  eloc  = PChar->equipLocation(equipSlot);
 
-    db::preparedStmt(
-        "INSERT INTO char_equip_saved SET "
-        "charid = ?, "
-        "jobid = ?, "
-        "main = ?, "
-        "sub = ?, "
-        "ranged = ?, "
-        "ammo = ?, "
-        "head = ?, "
-        "body = ?, "
-        "hands = ?, "
-        "legs = ?, "
-        "feet = ?, "
-        "neck = ?, "
-        "waist = ?, "
-        "ear1 = ?, "
-        "ear2 = ?, "
-        "ring1 = ?, "
-        "ring2 = ?, "
-        "back = ? "
-        "ON DUPLICATE KEY UPDATE "
-        "main = VALUES(main), "
-        "sub = VALUES(sub), "
-        "ranged = VALUES(ranged), "
-        "ammo = VALUES(ammo), "
-        "head = VALUES(head), "
-        "body = VALUES(body), "
-        "hands = VALUES(hands), "
-        "legs = VALUES(legs), "
-        "feet = VALUES(feet), "
-        "neck = VALUES(neck), "
-        "waist = VALUES(waist), "
-        "ear1 = VALUES(ear1), "
-        "ear2 = VALUES(ear2), "
-        "ring1 = VALUES(ring1), "
-        "ring2 = VALUES(ring2), "
-        "back = VALUES(back)",
-        PChar->id,
-        PChar->GetMJob(),
-        main,
-        sub,
-        ranged,
-        ammo,
-        head,
-        body,
-        hands,
-        legs,
-        feet,
-        neck,
-        waist,
-        ear1,
-        ear2,
-        ring1,
-        ring2,
-        back);
+        if (PItem && eloc)
+        {
+            rows.push_back({ equipSlot, PItem->getID(), static_cast<uint8>(eloc->Container), eloc->Slot });
+        }
+    }
+
+    const auto charId = PChar->id;
+    const auto jobId  = static_cast<uint8>(PChar->GetMJob());
+
+    db::transaction(
+        [&]()
+        {
+            db::preparedStmt("DELETE FROM char_equip_saved WHERE charid = ? AND jobid = ?", charId, jobId);
+
+            for (const auto& row : rows)
+            {
+                db::preparedStmt("INSERT INTO char_equip_saved (charid, jobid, equipslotid, itemid, containerid, slotid) VALUES (?,?,?,?,?,?)",
+                                 charId,
+                                 jobId,
+                                 row.equipSlotId,
+                                 row.itemId,
+                                 row.containerId,
+                                 row.slotId);
+            }
+        });
 }
 
 void LoadJobChangeGear(CCharEntity* PChar)
@@ -2883,54 +2865,73 @@ void LoadJobChangeGear(CCharEntity* PChar)
         return;
     }
 
-    const auto rset = db::preparedStmt("SELECT main, sub, ranged, ammo, head, body, hands, legs, feet, neck, waist, ear1, ear2, ring1, ring2, back "
-                                       "FROM char_equip_saved AS equip "
-                                       "WHERE charid = ? AND jobid = ? LIMIT 1",
+    const auto rset = db::preparedStmt("SELECT equipslotid, itemid, containerid, slotid "
+                                       "FROM char_equip_saved "
+                                       "WHERE charid = ? AND jobid = ? "
+                                       "ORDER BY equipslotid",
                                        PChar->id,
-                                       PChar->GetMJob());
-    FOR_DB_SINGLE_RESULT(rset)
+                                       static_cast<uint8>(PChar->GetMJob()));
+
+    const std::vector<xi::Container> validContainers = { xi::Container::Inventory, xi::Container::Wardrobe, xi::Container::Wardrobe2, xi::Container::Wardrobe3, xi::Container::Wardrobe4, xi::Container::Wardrobe5, xi::Container::Wardrobe6, xi::Container::Wardrobe7, xi::Container::Wardrobe8 };
+
+    // Each copy can only go into one slot, so two identical rings/earrings both get equipped
+    std::unordered_set<const CItem*> usedItems;
+
+    const auto isWanted = [&](const CItem* PItem, uint16 itemId) -> bool
     {
-        const std::vector<xi::Container> validContainers = { xi::Container::Inventory, xi::Container::Wardrobe, xi::Container::Wardrobe2, xi::Container::Wardrobe3, xi::Container::Wardrobe4, xi::Container::Wardrobe5, xi::Container::Wardrobe6, xi::Container::Wardrobe7, xi::Container::Wardrobe8 };
+        return dynamic_cast<const CItemEquipment*>(PItem) && PItem->getID() == itemId && !usedItems.contains(PItem);
+    };
 
-        for (uint8 equipSlot = SLOT_MAIN; equipSlot <= SLOT_BACK; equipSlot++)
+    FOR_DB_MULTIPLE_RESULTS(rset)
+    {
+        const auto equipSlot   = rset->get<uint8>("equipslotid");
+        const auto itemId      = rset->get<uint16>("itemid");
+        const auto containerId = rset->get<uint8>("containerid");
+        const auto slotId      = rset->get<uint8>("slotid");
+
+        if (equipSlot > SLOT_BACK || itemId == 0)
         {
-            const auto itemId = rset->get<uint16>(equipSlot);
+            continue;
+        }
 
-            if (itemId > 0)
+        CItem*        PEquip         = nullptr;
+        xi::Container equipContainer = static_cast<xi::Container>(containerId);
+
+        // The exact copy that was saved, if it's still where it was
+        if (slotId > 0 && std::ranges::find(validContainers, equipContainer) != validContainers.end())
+        {
+            auto* PContainer = PChar->getStorage(equipContainer);
+            auto* PItem      = PContainer ? PContainer->GetItem(slotId) : nullptr;
+
+            if (isWanted(PItem, itemId))
             {
-                CItemEquipment* compareItem = nullptr;
+                PEquip = PItem;
+            }
+        }
 
-                // Get item that theoretically could be equipped an adjacent slot
-                if (equipSlot == SLOT_MAIN || equipSlot == SLOT_EAR1 || equipSlot == SLOT_RING1)
-                {
-                    // Check one item to the "right"
-                    compareItem = PChar->getEquip(static_cast<SLOTTYPE>(equipSlot + 1));
-                }
-                else if (equipSlot == SLOT_SUB || equipSlot == SLOT_EAR2 || equipSlot == SLOT_RING2)
-                {
-                    // Check one item to the "left"
-                    compareItem = PChar->getEquip(static_cast<SLOTTYPE>(equipSlot - 1));
-                }
-
-                for (const auto container : validContainers)
-                {
-                    auto* PContainer = PChar->getStorage(container);
-
-                    const auto* PEquip = PContainer->FindItem(
-                        [&](CItem* PItem)
-                        {
-                            // ensure this is the item we actually want from the db
-                            // Validate that we're not trying to equip the same item to two different slots
-                            return dynamic_cast<CItemEquipment*>(PItem) && PItem->getID() == itemId && PItem != compareItem;
-                        });
-
-                    if (PEquip)
+        // Otherwise any copy that isn't already in another slot (moved items, sets saved before locations were stored)
+        if (PEquip == nullptr)
+        {
+            for (const auto container : validContainers)
+            {
+                PEquip = PChar->getStorage(container)->FindItem(
+                    [&](CItem* PItem)
                     {
-                        charutils::EquipItem(PChar, PEquip->getSlotID(), equipSlot, container);
-                        break;
-                    }
+                        return isWanted(PItem, itemId);
+                    });
+
+                if (PEquip)
+                {
+                    equipContainer = container;
+                    break;
                 }
             }
+        }
+
+        if (PEquip)
+        {
+            usedItems.insert(PEquip);
+            charutils::EquipItem(PChar, PEquip->getSlotID(), equipSlot, equipContainer);
         }
     }
 }
@@ -3167,6 +3168,12 @@ void EquipItem(CCharEntity* PChar, uint8 slotID, uint8 equipSlotID, xi::Containe
 
     PChar->updatemask |= UPDATE_HP;
     PChar->updatemask |= UPDATE_LOOK;
+
+    // ERA Custom: show a spell the new item grants (ADDS_SPELL)
+    if (PItem && PItem->getModifier(xi::Mod::ADDS_SPELL) > 0)
+    {
+        PChar->pushPacket<GP_SERV_COMMAND_MAGIC_DATA>(PChar);
+    }
 
     // Racing silks change a personal chocobo's speed while worn; the client reads its own speed from 0x037.
     if (mountutils::isPersonalChocobo(PChar))
@@ -4093,7 +4100,24 @@ void delKeyItem(CCharEntity* PChar, xi::KeyItem keyItemId)
 
 auto hasSpell(CCharEntity* PChar, uint16 spellId) -> int32
 {
-    return PChar->m_SpellList[spellId];
+    if (PChar->m_SpellList[spellId])
+    {
+        return 1;
+    }
+
+    // ERA Custom: spells granted by equipped items (ADDS_SPELL)
+    for (int i = 0; i < 16; ++i)
+    {
+        if (auto* PItem = static_cast<CItemEquipment*>(PChar->getEquip(static_cast<SLOTTYPE>(i))))
+        {
+            if (battleutils::GetScaledItemModifier(PChar, PItem, xi::Mod::ADDS_SPELL) == spellId)
+            {
+                return 1;
+            }
+        }
+    }
+
+    return 0;
 }
 
 auto addSpell(CCharEntity* PChar, uint16 spellID) -> int32
@@ -4660,6 +4684,49 @@ void DistributeExperiencePoints(CCharEntity* PChar, CMobEntity* PMob)
                 return;
             }
 
+            const bool hasFellow = PMember->PFellow != nullptr;
+            fellowutils::OnMobKilled(PMember, PMob);
+
+            // Custom Era Code
+            if ((PMob->m_Type & xi::MobType::Notorious) != xi::MobType::Normal)
+            {
+                uint32 nmHuntCheck = charutils::GetCharVar(PMember, "NMHuntTarget");
+
+                if (PMob->id == nmHuntCheck)
+                {
+                    charutils::SetCharVar(PMember, "NMHuntClear", 1);
+
+                    if (lua["xi"]["nmHunt"]["checkKill"].valid())
+                    {
+                        auto checkKill = lua["xi"]["nmHunt"]["checkKill"];
+                        checkKill(PMember);
+                    }
+                }
+
+                uint32 mafiaCheck = charutils::GetCharVar(PMember, "MafiaCurrentMob");
+
+                if (PMob->id == mafiaCheck)
+                {
+                    charutils::SetCharVar(PMember, "MafiaHuntKilled", 1);
+
+                    if (lua["xi"]["mafia"]["checkKill"].valid())
+                    {
+                        auto checkKill = lua["xi"]["mafia"]["checkKill"];
+                        checkKill(PMember);
+                    }
+                }
+            }
+
+            // Custom Era Code - Zeni on kill in Sanction zones
+            if (PMember->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sanction) &&
+                region >= REGION_TYPE::WEST_AHT_URHGAN &&
+                region <= REGION_TYPE::ALZADAAL &&
+                pcinzone <= 6 &&
+                PMob->GetMLevel() > 40)
+            {
+                charutils::AddPoints(PMember, "zeni_point", static_cast<uint32>(PMob->GetMLevel() - 40));
+            }
+
             const int16 moblevel    = PMob->GetMLevel() + PMob->getMod(xi::Mod::EXP_LVL_MOD);
             const uint8 memberlevel = GetExpLevel(PMember);
 
@@ -4697,7 +4764,7 @@ void DistributeExperiencePoints(CCharEntity* PChar, CMobEntity* PMob)
                 return;
             }
 
-            const uint32 exp         = calcExpResult->exp;
+            uint32       exp         = calcExpResult->exp;
             const bool   wasChained  = calcExpResult->wasChained;
             const uint16 chainWindow = calcExpResult->chainWindow;
 
@@ -4708,6 +4775,11 @@ void DistributeExperiencePoints(CCharEntity* PChar, CMobEntity* PMob)
                 {
                     PMember->expChain.chainNumber = 1;
                 }
+            }
+
+            if (hasFellow)
+            {
+                exp = static_cast<uint32>(exp * settings::get<float>("main.FELLOW_MASTER_EXP_RATE"));
             }
 
             charutils::AddExperiencePoints(false, true, false, PMember, PMob, exp, mobCheck, wasChained);
@@ -5046,7 +5118,14 @@ void AddExperiencePoints(bool expFromRaise, bool awardRegionPoints, bool fromScr
     // Scripts have their own settings in main.lua settings. This is for exp from combat.
     if (!expFromRaise && !fromScripts)
     {
-        exp = (uint32)(exp * settings::get<float>("map.EXP_RATE"));
+        if (PChar->getCharVar("MentorFlag") == 1)
+        {
+            exp = (uint32)(exp * settings::get<float>("map.MENTOR_EXP_RATE"));
+        }
+        else
+        {
+            exp = (uint32)(exp * settings::get<float>("map.EXP_RATE"));
+        }
     }
     uint16 currentExp  = PChar->jobs.exp[static_cast<uint8>(PChar->GetMJob())];
     bool   onLimitMode = false;
@@ -5146,6 +5225,28 @@ void AddExperiencePoints(bool expFromRaise, bool awardRegionPoints, bool fromScr
         if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sanction) && (region >= xi::Region::WestAhtUrhgan && region <= xi::Region::Alzadaal))
         {
             charutils::AddPoints(PChar, "imperial_standing", (int32)(exp * 0.1f));
+            PChar->pushPacket<GP_SERV_COMMAND_CONQUEST>(PChar);
+        }
+
+        // Custom Era Code - Allied Notes Sigil zones
+        if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sigil) &&
+            (region >= REGION_TYPE::RONFAURE_FRONT && region <= REGION_TYPE::VALDEAUNIA_FRONT))
+        {
+            charutils::AddPoints(PChar, "allied_notes", (int32)(exp * 0.25f));
+            PChar->pushPacket<GP_SERV_COMMAND_CONQUEST>(PChar);
+        }
+
+        // Custom Era Code - Cruor
+        if (region != REGION_TYPE::DYNAMIS && region != REGION_TYPE::LIMBUS && region != REGION_TYPE::ALZADAAL)
+        {
+            float cruorrate = 0.015f;
+
+            if (PChar->getCharVar("MentorFlag") == 1)
+            {
+                cruorrate *= settings::get<float>("map.EXP_RATE");
+            }
+
+            charutils::AddPoints(PChar, "cruor", (int32)(exp * cruorrate));
             PChar->pushPacket<GP_SERV_COMMAND_CONQUEST>(PChar);
         }
 
@@ -7510,6 +7611,10 @@ auto hasEntitySpawned(CCharEntity* PChar, CBaseEntity* entity) -> bool
     {
         spawnlist = &PChar->SpawnTRUSTList;
     }
+    else if (entity->objtype == TYPE_FELLOW)
+    {
+        spawnlist = &PChar->SpawnFellowList;
+    }
     else
     {
         return false;
@@ -7604,6 +7709,8 @@ void removeCharFromZone(CCharEntity* PChar)
         PChar->animation = xi::Animation::None;
         PChar->updatemask |= UPDATE_HP;
     }
+
+    fellowutils::SaveZoningState(PChar);
 
     if (!PChar->PTrusts.empty())
     {

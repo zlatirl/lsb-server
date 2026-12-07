@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  flags: true
+  cpp:
+    underlying: uint8_t
+  lua:
+    table: xi.fellowArmorLock
+
+values:
+  none:  0x00
+  body:  0x02
+  hands: 0x04
+  legs:  0x08
+  feet:  0x10

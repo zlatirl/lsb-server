@@ -7,24 +7,14 @@ local ID = zones[xi.zone.ILRUSI_ATOLL]
 ---@type TMobEntity
 local entity = {}
 
-entity.onMobDespawn = function(mob)
-    local instance = mob:getInstance()
-    if not instance then
-        return
-    end
+entity.onMobSpawn = function(mob)
+    xi.assault.adjustMobLevel(mob)
+    mob:setMod(xi.mod.DMG, 2000)
+end
 
-    local slimeMob = GetMobByID(ID.mob[43].UNDEAD_SLIME, instance)
-    local randVal  = math.randomInt(1, 5)
-
-    if
-        randVal == 1 and
-        slimeMob and
-        slimeMob:getLocalVar('SlimeSpawned') == 0
-    then
-        SpawnMob(ID.mob[43].UNDEAD_SLIME, instance)
-        slimeMob:setLocalVar('SlimeSpawned', 1)
-    else
-        instance:setProgress(instance:getProgress() + 1)
+entity.onMobDeath = function(mob, player, optParams)
+    if optParams.isKiller or optParams.noKiller then
+        xi.assault.contents[xi.assault.mission.EXTERMINATION].onCarrionDeath(mob, ID.mob.UNDEAD_SLIME)
     end
 end
 

@@ -5,260 +5,286 @@ npcs:
   17047628:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-439.747, 2.355, -311.461, 100]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047629:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-432.201, 2.392, -325.867, 81]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047630:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-444.516, 2.321, -308.664, 85]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047631:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-429.207, 2.149, -324.427, 41]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047632:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-357.708, 2.649, -391.746, 124]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047633:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-353.047, 2.549, -397.390, 101]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047634:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-322.999, 2.658, -392.337, 197]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047635:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-345.608, 2.432, -402.709, 148]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047636:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-262.946, 2.377, -450.633, 172]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047637:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-312.565, 2.482, -443.474, 150]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047638:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-317.218, 2.452, -446.207, 21]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047639:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-246.818, 2.402, -438.961, 43]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047640:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-325.126, 1.065, -454.527, 16]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047641:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-293.960, 2.428, -444.410, 164]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047642:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-248.070, 2.342, -448.097, 242]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047643:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-159.342, 2.477, -393.399, 17]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047644:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-163.233, 2.523, -371.825, 140]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047645:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-155.055, 2.321, -408.085, 46]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047646:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-156.995, 2.085, -362.392, 121]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047647:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-376.805, -10.444, -306.071, 67]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047648:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-377.704, -9.986, -338.588, 165]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047649:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-220.882, 1.628, -377.887, 141]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047650:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-219.339, 1.622, -377.777, 136]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047651:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-186.336, -7.475, -298.090, 244]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047652:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-174.090, -7.379, -297.907, 184]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
   17047653:
     script:       Qiqirn_Spy
     display_name: Qiqirn Spy
+    at:           [-181.912, -7.484, -296.350, 26]
     render:
       look:
         type:  standard
-        model: 50
+        model: 1735
     status:   cutscene_only
     widescan: true
 
@@ -417,7 +443,7 @@ npcs:
         type:  standard
         model: 52
       moving: 32768
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047813:
@@ -428,7 +454,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047814:
@@ -439,7 +465,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047815:
@@ -452,7 +478,7 @@ npcs:
         model: 961
       entity_flags: 0
       name_vis:     6
-    status: cutscene_only
+    status: normal
 
   17047816:
     script:       Supplies_Crate
@@ -462,7 +488,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047817:
@@ -473,7 +499,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047818:
@@ -484,7 +510,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047819:
@@ -495,7 +521,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -507,7 +533,7 @@ npcs:
       look:
         type:  standard
         model: 961
-    status:   cutscene_only
+    status:   normal
     widescan: true
     content:  toau
 
@@ -529,7 +555,7 @@ npcs:
         sub:   28717
       entity_flags: 27
       name_prefix:  32
-    status:   cutscene_only
+    status:   normal
     widescan: true
 
   17047822:

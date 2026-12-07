@@ -31,33 +31,93 @@ zones[xi.zone.PERIQIA] =
         FADES_INTO_NOTHINGNESS        = 7535, -- The <keyitem> fades into nothingness...
         PARTY_FALLEN                  = 7536, -- All party members have fallen in battle. Mission failure in <number> [minute/minutes].
         EXCALIACE_MESSAGE_OFFSET      = 7545, -- Such a lot of trouble for one little corsair... Shall we be on our way?
+        RYAAF_TEXT                    = 7563, -- Y-you're not a zombie...? You came all the way in here to find me...?
+        RHAGMAKAH_TEXT                = 7568, -- My thanks!
+        BALARAHB_TEXT                 = 7572, -- I thank you for saving me. My name is Balarahb. It wouldn't have been long before a draugar or a qutrub dragged me down into unlife with them.
+        MONSTER_LOOKED_THIS_WAY       = 7576, -- You think the monster may have looked this way!
+        YOUVE_BEEN_FOUND              = 7577, -- You've been found!
+        YOU_LIFT_THE_SWITCH           = 7585, -- You lift the switch on the bridge mechanism.
+        SWITCH_IS_ALREADY_ON          = 7586, -- The switch is already on.
+        MACHINERY_COMING_TO_LIFE      = 7587, -- You lift the switch on the bridge mechanism. From a distance, you hear the sound of machinery coming to life...
     },
 
     mob =
     {
+        -- Seagull Grounded.
         DEBAUCHER             = GetFirstID('Debaucher') + 7,
         EXCALIACE             = GetFirstID('Excaliace'),
-        K23H1_LAMIA           = GetFirstID('K23H1-LAMIA'),
-        PUTRID_IMMORTAL_GUARD = GetFirstID('Putrid_Immortal_Guard'),
-    },
 
+        -- Requiem.
+        PUTRID_IMMORTAL_GUARD = GetFirstID('Putrid_Immortal_Guard'),
+
+        -- Saving Private Ryaaf.
+        CURSED_CHIGOE         = GetFirstID('Cursed_Chigoe'),
+        EXPERIMENTAL_UNDEAD   = GetFirstID('Experimental_Undead'),
+
+        -- Shooting Down the Baron.
+        BLACK_BARON           = GetFirstID('Black_Baron'),
+
+        -- Building Bridges.
+        LAMIA_NECROMANCER     = GetFirstID('Lamia_Necromancer'),
+
+        -- Shades of Vengeance.
+        K23H1_LAMIA           = GetFirstID('K23H1-LAMIA'),
+    },
     npc =
     {
-        ANCIENT_LOCKBOX = GetFirstID('Ancient_Lockbox'),
-        RUNE_OF_RELEASE = GetFirstID('Rune_of_Release'),
-        _1K6            = GetFirstID('_1k6'),
-        _1KH            = GetFirstID('_1kh'),
-        _1KT            = GetFirstID('_1kt'),
-        _1KX            = GetFirstID('_1kx'),
-        _1KZ            = GetFirstID('_1kz'),
-        _JK1            = GetFirstID('_jk1'),
-        _JK3            = GetFirstID('_jk3'),
-        _JK5            = GetFirstID('_jk5'),
-        _JK6            = GetFirstID('_jk6'),
-        _JK7            = GetFirstID('_jk7'),
-        _JKH            = GetFirstID('_jkh'),
-        _JKI            = GetFirstID('_jki'),
-    }
+        ANCIENT_LOCKBOX    = GetFirstID('Ancient_Lockbox'),
+        RUNE_OF_RELEASE    = GetFirstID('Rune_of_Release'),
+
+        -- Requiem.
+        _1KH               = GetFirstID('_1kh'),
+        _1KT               = GetFirstID('_1kt'),
+        _JK5               = GetFirstID('_jk5'),
+        _JK6               = GetFirstID('_jk6'),
+        _JK7               = GetFirstID('_jk7'),
+        _JKH               = GetFirstID('_jkh'),
+        _JKI               = GetFirstID('_jki'),
+
+        -- Saving Private Ryaaf.
+        BALARAHB           = GetFirstID('Balarahb'),
+        RHAGMAKAH          = GetFirstID('Rhagmakah'),
+        RYAAF              = GetFirstID('Ryaaf'),
+        RYAAF_OPEN_DOORS   =
+        {
+            GetFirstID('_1k1'),
+        },
+
+        -- Building Bridges.
+        BRIDGE_SWITCHES    = GetTableOfIDs('Bridge_Switch'),
+        BRIDGES_OPEN_DOORS =
+        {
+            GetFirstID('_1k1'),
+        },
+
+        -- Unused.
+        _1K6               = GetFirstID('_1k6'),
+        _1KX               = GetFirstID('_1kx'),
+        _1KZ               = GetFirstID('_1kz'),
+        _JK1               = GetFirstID('_jk1'),
+        _JK3               = GetFirstID('_jk3'),
+
+        -- Shades of Vengeance.
+        SHADES_OPEN_DOORS  =
+        {
+            GetFirstID('_1ks'),
+        },
+
+        -- Seagull Grounded.
+        SEAGULL_OPEN_DOORS =
+        {
+            GetFirstID('_1k9'),
+        },
+
+        -- Shooting Down the Baron.
+        BARON_OPEN_DOORS   =
+        {
+            GetFirstID('_jkg'),
+        },
+    },
 }
 
 return zones[xi.zone.PERIQIA]

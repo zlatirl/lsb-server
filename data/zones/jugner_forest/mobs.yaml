@@ -131,8 +131,9 @@ templates:
     attributes:
       combat:
         skill: axe
+      jobs: [war, war]
       resists:
-        immune_status: [gravity, bind, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, paralyze, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -145,7 +146,7 @@ templates:
         hp: 13500
     loot:
       drops:
-        - chance: uncommon
+        - chance: 21.5
           item:   fierce_belt
     content: wotg
 
@@ -1218,9 +1219,10 @@ templates:
     attributes:
       combat:
         skill: scythe
-      jobs: [pld, war]
+      jobs:  [pld, war]
+      speed: 50
       resists:
-        immune_status: [gravity, bind, paralyze, light_sleep, dark_sleep]
+        immune_status: [gravity, bind, silence, paralyze, poison, light_sleep, dark_sleep]
       render:
         look:
           type:  standard
@@ -1233,130 +1235,10 @@ templates:
         hp: 39100
     loot:
       drops:
-        - chance: very_common
-          item:   krabkatoa_shell
-        - chance: very_common
-          item:   krabkatoa_shell
-        - chance: uncommon
+        - chance: 22
           item:   karka_ring
-        - chance: uncommon
+        - chance: 20
           item:   acubens_helm
-        - chance: common
-          item:   igneous_barnacle
-        - chance: uncommon
-          one_of:
-            petrified_log:             10
-            mahogany_log:               8
-            coral_fragment:           5.5
-            ebony_log:                5.5
-            chunk_of_gold_ore:          5
-            chunk_of_mythril_ore:       5
-            demon_horn:                 5
-            gold_ingot:                 5
-            handful_of_wyvern_scales:   5
-            mythril_ingot:              5
-            platinum_ingot:             5
-            ram_horn:                   5
-            chunk_of_darksteel_ore:     3
-            chunk_of_platinum_ore:      3
-            darksteel_ingot:            3
-            reraiser:                   3
-            spool_of_gold_thread:     2.5
-            square_of_raxa:           2.5
-            vile_elixir:              2.5
-            ram_skin:                   2
-            hi-reraiser:                1
-            square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
-            chunk_of_dark_ore:        0.5
-            chunk_of_earth_ore:       0.5
-            chunk_of_fire_ore:        0.5
-            chunk_of_ice_ore:         0.5
-            chunk_of_light_ore:       0.5
-            chunk_of_lightning_ore:   0.5
-            chunk_of_water_ore:       0.5
-            chunk_of_wind_ore:        0.5
-            manticore_hide:           0.5
-            philosophers_stone:       0.5
-            phoenix_feather:          0.5
-            slab_of_granite:          0.5
-            wyvern_skin:              0.5
-        - chance: uncommon
-          one_of:
-            petrified_log:             10
-            mahogany_log:               8
-            coral_fragment:           5.5
-            ebony_log:                5.5
-            chunk_of_gold_ore:          5
-            chunk_of_mythril_ore:       5
-            demon_horn:                 5
-            gold_ingot:                 5
-            handful_of_wyvern_scales:   5
-            mythril_ingot:              5
-            platinum_ingot:             5
-            ram_horn:                   5
-            chunk_of_darksteel_ore:     3
-            chunk_of_platinum_ore:      3
-            darksteel_ingot:            3
-            reraiser:                   3
-            spool_of_gold_thread:     2.5
-            square_of_raxa:           2.5
-            vile_elixir:              2.5
-            ram_skin:                   2
-            hi-reraiser:                1
-            square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
-            chunk_of_dark_ore:        0.5
-            chunk_of_earth_ore:       0.5
-            chunk_of_fire_ore:        0.5
-            chunk_of_ice_ore:         0.5
-            chunk_of_light_ore:       0.5
-            chunk_of_lightning_ore:   0.5
-            chunk_of_water_ore:       0.5
-            chunk_of_wind_ore:        0.5
-            manticore_hide:           0.5
-            philosophers_stone:       0.5
-            phoenix_feather:          0.5
-            slab_of_granite:          0.5
-            wyvern_skin:              0.5
-        - chance: uncommon
-          one_of:
-            petrified_log:             10
-            mahogany_log:               8
-            coral_fragment:           5.5
-            ebony_log:                5.5
-            chunk_of_gold_ore:          5
-            chunk_of_mythril_ore:       5
-            demon_horn:                 5
-            gold_ingot:                 5
-            handful_of_wyvern_scales:   5
-            mythril_ingot:              5
-            platinum_ingot:             5
-            ram_horn:                   5
-            chunk_of_darksteel_ore:     3
-            chunk_of_platinum_ore:      3
-            darksteel_ingot:            3
-            reraiser:                   3
-            spool_of_gold_thread:     2.5
-            square_of_raxa:           2.5
-            vile_elixir:              2.5
-            ram_skin:                   2
-            hi-reraiser:                1
-            square_of_rainbow_cloth:    1
-            vile_elixir_+1:             1
-            chunk_of_dark_ore:        0.5
-            chunk_of_earth_ore:       0.5
-            chunk_of_fire_ore:        0.5
-            chunk_of_ice_ore:         0.5
-            chunk_of_light_ore:       0.5
-            chunk_of_lightning_ore:   0.5
-            chunk_of_water_ore:       0.5
-            chunk_of_wind_ore:        0.5
-            manticore_hide:           0.5
-            philosophers_stone:       0.5
-            phoenix_feather:          0.5
-            slab_of_granite:          0.5
-            wyvern_skin:              0.5
     content: wotg
 
   Kumbaba:
@@ -1882,6 +1764,8 @@ templates:
     attributes:
       combat:
         skill: axe
+      jobs:  [war, war]
+      speed: 100
       resists:
         immune_status: [gravity, bind, light_sleep, dark_sleep]
       render:
@@ -2399,7 +2283,8 @@ templates:
     attributes:
       combat:
         skill: hand_to_hand
-      jobs: [mnk, mnk]
+      jobs:  [mnk, mnk]
+      speed: 50
       resists:
         immune_status: [gravity, paralyze, slow]
       render:
@@ -2413,7 +2298,7 @@ templates:
         hp: 13500
     loot:
       drops:
-        - chance: uncommon
+        - chance: 19.2
           item:   backlash_torque
     content: wotg
 
@@ -4557,15 +4442,15 @@ spawns:
   17203685:
     template: Krabkatoa
     at:       [1.000, 1.000, 1.000]
-    level:    [90, 90]
+    level:    [85, 85]
   17203686:
     template: Yacumama
     at:       [1.000, 1.000, 1.000]
-    level:    [82, 82]
+    level:    [80, 80]
   17203687:
     template: Capricornus
     at:       [1.000, 1.000, 1.000]
-    level:    [82, 82]
+    level:    [80, 80]
   17203688:
     template: Quagmire_Pugil
     at:       [1.000, 1.000, 1.000]

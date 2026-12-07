@@ -277,6 +277,13 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         return;
     }
 
+    if (m_type == ENTITY_SPAWN && type == ENTITY_UPDATE)
+    {
+        type = ENTITY_SPAWN;
+    }
+
+    m_type = type;
+
     auto packet = this->as<GP_SERV_CHAR_NPC>();
 
     packet->id = 0x0E;
@@ -291,6 +298,10 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
     {
         case ENTITY_DESPAWN:
         {
+            if (PEntity->objtype == TYPE_FELLOW)
+            {
+                ref<uint8>(0x28) = 0x08;
+            }
             ref<uint8>(0x1F) = 0x02; // despawn animation
             ref<uint8>(0x0A) = 0x30;
             updatemask       = UPDATE_ALL_MOB;
@@ -299,6 +310,11 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
         case ENTITY_SPAWN:
         {
             updatemask = UPDATE_ALL_MOB;
+
+            if (PEntity->objtype == TYPE_FELLOW)
+            {
+                ref<uint8>(0x28) = 0x04;
+            }
 
             if (PEntity->look.size == MODEL_EQUIPPED || PEntity->look.size == MODEL_CHOCOBO)
             {
@@ -457,6 +473,46 @@ void CEntityUpdatePacket::updateWith(CBaseEntity* PEntity, ENTITYUPDATE type, ui
                     std::memcpy(buffer_.data() + 0x34, PMob->packetName.c_str(), std::min<size_t>(PMob->packetName.size(), PacketNameLength));
                 }
             }
+        }
+        break;
+        case TYPE_FELLOW:
+        {
+            auto* PFellow = static_cast<CMobEntity*>(PEntity);
+
+            this->setSize(0x56);
+            ref<uint8>(0x0A) |= 0x50;
+
+            if (updatemask & UPDATE_HP)
+            {
+                ref<uint8>(0x1E) = PFellow->GetHPP();
+                ref<uint8>(0x1F) = static_cast<uint8>(PEntity->animation);
+                ref<uint8>(0x28) |= PFellow->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Terror) ? 0x10 : 0x00;
+                ref<uint8>(0x28) |= PFellow->health.hp > 0 && PFellow->animation == xi::Animation::Death ? 0x08 : 0;
+                ref<uint8>(0x29) = static_cast<uint8>(PEntity->allegiance);
+            }
+
+            if (updatemask & UPDATE_STATUS)
+            {
+                ref<uint32>(0x2C) = PFellow->m_OwnerID.UniqueNo;
+            }
+
+            ref<uint8>(0x21) = 0x1B;
+            ref<uint8>(0x25) = 0x0C;
+            ref<uint8>(0x27) = 0x28;
+            ref<uint8>(0x28) |= 0x40;
+            ref<uint8>(0x2A) = 0x00;
+            ref<uint8>(0x2B) = 0x02;
+
+            packet->Flags1.GraphSize = PEntity->modelSize;
+
+            const uint8 gateId = PFellow->StatusEffectContainer->GetConfrontationSubPower() & 0x0F;
+            packet->Flags2.b   = (packet->Flags2.b & 0x0F) | (gateId << 4);
+
+            std::memcpy(buffer_.data() + 0x30, &PEntity->look, sizeof(look_t));
+            std::memset(buffer_.data() + 0x44, 0U, this->getSize() - 0x44);
+            std::memcpy(buffer_.data() + 0x44, PFellow->packetName.c_str(), std::min<size_t>(PFellow->packetName.size(), PacketNameLength));
+
+            return;
         }
         break;
         default:

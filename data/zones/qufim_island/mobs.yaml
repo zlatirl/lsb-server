@@ -3077,6 +3077,7 @@ spawns:
     level:    [35, 35]
   17293641:
     template: Ingaevon
+    at:       [-501.416, -11.379, 354.359, 0]
     level:    [53, 55]
   17293642:
     template: Malefic_Fencer

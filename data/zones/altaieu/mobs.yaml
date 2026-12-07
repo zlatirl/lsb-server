@@ -6,8 +6,11 @@ templates:
     id:            21
     species:       aern
     type:          [notorious]
-    spell_list_id: 145
-    skill_list_id: 329
+    spells:
+      - aero_v
+      - aeroga_iv
+      - tornado_ii
+    skill_list_id: 2115
     title:         virtuous_saint
     attributes:
       combat:
@@ -29,6 +32,7 @@ templates:
         type: [scripted]
       stats:
         hp: 66000
+        mp: 80000
     loot:
       drops:
         - chance: always
@@ -45,6 +49,47 @@ templates:
           item:   sin_of_indignation
         - chance: rare
           item:   sin_of_indulgence
+
+  Absolute_Virtues_Wynav:
+    id:            56
+    display_name:  Aerns_Wynav
+    species:       wynav
+    type:          [called]
+    spells:
+      - fire_iv
+      - firaga_iii
+      - stone_iv
+      - stonega_iii
+      - water_iv
+      - waterga_iii
+      - aero_iv
+      - aeroga_iii
+      - blizzard_iv
+      - blizzaga_iii
+      - thunder_iv
+      - thundaga_iii
+      - banishga_iii
+      - sleepga_ii
+    skill_list_id: 714
+    attributes:
+      combat:
+        skill: scythe
+        delay: 200
+      resists:
+        immune_status: [light_sleep, dark_sleep]
+      render:
+        look:
+          type:  standard
+          model: 530
+        entity_flags: 1155
+        model_size:      1
+        hitbox:         12
+      behaviors:
+        links: true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 1500
 
   Aerns_Elemental:
     id:            54
@@ -4246,26 +4291,32 @@ spawns:
     at:       [461.266, -1.643, -580.192, 4]
     level:    [92, 92]
   16912877:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.115, -1.346, -571.896, 181]
     level:    [65, 69]
   16912878:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.214, -1.336, -573.022, 202]
     level:    [65, 69]
   16912879:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.557, -1.360, -574.178, 193]
     level:    [65, 69]
   16912880:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.115, -1.346, -571.896, 181]
     level:    [65, 69]
   16912881:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.214, -1.336, -573.022, 202]
     level:    [65, 69]
   16912882:
-    template: Aerns_Wynav
+    template: Absolute_Virtues_Wynav
+    script:   Absolute_Virtues_Wynav
     at:       [463.557, -1.360, -574.178, 193]
     level:    [65, 69]

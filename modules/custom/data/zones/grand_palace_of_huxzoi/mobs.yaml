@@ -1,0 +1,170 @@
+# ERA Custom: era drops (was era_custom_drops.sql). loot lists are the retail drops plus era's additions; YAML lists replace rather than append.
+
+templates:
+  Indoor_aern_blm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_brd:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_drk:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_mnk:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_nin:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_pld:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_rdm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_rng:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_sam:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_thf:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_war:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san
+
+  Indoor_aern_whm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   high-quality_aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 8
+          item:   scroll_of_suiton_san

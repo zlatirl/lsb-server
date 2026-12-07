@@ -2809,6 +2809,10 @@ end
 function CBaseEntity:resetRecasts()
 end
 
+---@return nil
+function CBaseEntity:maxAbilityRecasts()
+end
+
 ---@param eventName string
 ---@param identifier string
 ---@param func function
@@ -3545,6 +3549,44 @@ function CBaseEntity:getPet()
 end
 
 ---@nodiscard
+---@return boolean
+function CBaseEntity:hasFellow()
+end
+
+---@nodiscard
+---@return CBaseEntity?
+function CBaseEntity:getFellow()
+end
+
+---@param ignoreZone boolean?
+---@return boolean
+function CBaseEntity:spawnFellow(ignoreZone)
+end
+
+---@return nil
+function CBaseEntity:despawnFellow()
+end
+
+---@nodiscard
+---@return table?
+function CBaseEntity:getFellowData()
+end
+
+---@param table table
+---@return nil
+function CBaseEntity:setFellowData(table)
+end
+
+---@return nil
+function CBaseEntity:deleteFellow()
+end
+
+---@nodiscard
+---@return integer
+function CBaseEntity:getPartyFellowCount()
+end
+
+---@nodiscard
 ---@return integer
 function CBaseEntity:getPetID()
 end
@@ -4162,6 +4204,12 @@ end
 ---@param pet CBaseEntity?
 ---@return nil
 function CBaseEntity:useJobAbility(skillID, pet)
+end
+
+---@param wsid integer
+---@param target CBaseEntity?
+---@return nil
+function CBaseEntity:useWeaponSkill(wsid, target)
 end
 
 ---@param skillID xi.mobSkill

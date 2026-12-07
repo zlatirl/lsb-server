@@ -337,11 +337,48 @@ local function DespawnPet(mob)
     end
 end
 
+local urdTranceSkills =
+{
+    xi.mobSkill.ZEPHYR_ARROW,
+    xi.mobSkill.LETHE_ARROWS,
+    xi.mobSkill.CYCLONIC_TURMOIL,
+    xi.mobSkill.CYCLONIC_TORRENT,
+}
+
+local verthandiSeasonTime = 120
+
+local verthandiSeasons =
+{
+    { breeze = xi.mobSkill.SUMMER_BREEZE, skills = { xi.mobSkill.CYCLONIC_TURMOIL, xi.mobSkill.LETHE_ARROWS } },
+    { breeze = xi.mobSkill.AUTUMN_BREEZE, skills = { xi.mobSkill.CYCLONIC_TORRENT, xi.mobSkill.ZEPHYR_ARROW } },
+    { breeze = xi.mobSkill.WINTER_BREEZE, skills = { xi.mobSkill.NORN_ARROWS,      xi.mobSkill.CYCLONIC_TORRENT } },
+    { breeze = xi.mobSkill.SPRING_BREEZE, skills = { xi.mobSkill.LETHE_ARROWS,     xi.mobSkill.ZEPHYR_ARROW } },
+}
+
+local skillByMobName =
+{
+    ['Verthandi'] = function(mob)
+        local season = verthandiSeasons[mob:getLocalVar('VERTHANDI_CURRENT_SEASON')] or verthandiSeasons[1]
+
+        return season.skills[math.randomInt(1, #season.skills)]
+    end,
+}
+
 local modByMobName =
 {
+    ['Yacumama'] = function(mob)
+        mob:setMod(xi.mod.DOUBLE_ATTACK, 10)
+    end,
+
     ['Krabkatoa'] = function(mob)
         mob:addStatusEffect(xi.effect.REGAIN, { power = 10, origin = mob })
         mob:addMod(xi.mod.DOUBLE_ATTACK, 10)
+        mob:setMod(xi.mod.WATER_NULL, 100)
+    end,
+
+    ['Verthandi'] = function(mob)
+        mob:addMod(xi.mod.DMG, -9800)
+        mob:addMod(xi.mod.MDEF, 30)
     end,
 
     ['Tammuz'] = function(mob)
@@ -377,6 +414,12 @@ local mixinByMobName =
 
     ['Yacumama'] = function(mob)
         doMobSkillEveryHPP(mob, 20, 80, xi.mobSkill.HUNDRED_FISTS_1, not mob:hasStatusEffect(xi.effect.HUNDRED_FISTS))
+
+        if mob:hasStatusEffect(xi.effect.HUNDRED_FISTS) then
+            mob:setMod(xi.mod.MOVE_SPEED_STACKABLE, 10)
+        else
+            mob:setMod(xi.mod.MOVE_SPEED_STACKABLE, 0)
+        end
     end,
 
     ['Lamprey_Lord'] = function(mob)
@@ -407,6 +450,101 @@ local mixinByMobName =
 
     ['Skuld'] = function(mob)
         doMobSkillEveryHPP(mob, 20, 80, xi.mobSkill.CHAINSPELL_1, not mob:hasStatusEffect(xi.effect.CHAINSPELL))
+
+        local chainspellUsed = mob:getLocalVar('SKULD_CHAINSPELL_USED')
+        local hasChainspell  = mob:hasStatusEffect(xi.effect.CHAINSPELL)
+        local currentAction  = mob:getCurrentAction()
+
+        if hasChainspell and chainspellUsed == 0 then
+            mob:setLocalVar('SKULD_CHAINSPELL_USED', 1)
+            mob:setLocalVar('SKULD_LAST_ACTION', currentAction)
+        end
+
+        if hasChainspell and chainspellUsed == 1 then
+            if
+                mob:getLocalVar('SKULD_LAST_ACTION') == xi.act.MAGIC_FINISH and
+                currentAction ~= xi.act.MAGIC_FINISH
+            then
+                mob:resetEnmity(mob:getTarget())
+            end
+
+            mob:setLocalVar('SKULD_LAST_ACTION', currentAction)
+        end
+
+        if chainspellUsed == 1 and not hasChainspell then
+            mob:setMod(xi.mod.FASTCAST, mob:getMod(xi.mod.FASTCAST) + 10)
+            mob:setLocalVar('SKULD_CHAINSPELL_USED', 0)
+            mob:setLocalVar('SKULD_LAST_ACTION', 0)
+        end
+    end,
+
+    ['Urd'] = function(mob)
+        local tranceUsed = mob:getLocalVar('URD_TRANCE_USED')
+        local mobhpp     = mob:getHPP()
+
+        doMobSkillEveryHPP(mob, 20, 80, xi.mobSkill.TRANCE, tranceUsed == 0)
+
+        if
+            tranceUsed == 0 and
+            mob:getLocalVar('MOB_SKILL_' .. mobhpp) == 1 and
+            mob:getLocalVar('URD_TRANCE_HPP') ~= mobhpp
+        then
+            mob:setLocalVar('URD_TRANCE_USED', 1)
+            mob:setLocalVar('URD_TRANCE_HPP', mobhpp)
+            mob:setLocalVar('URD_TRANCE_SEQUENCE', 0)
+
+            return
+        end
+
+        if tranceUsed == 0 then
+            return
+        end
+
+        local sequence = mob:getLocalVar('URD_TRANCE_SEQUENCE')
+
+        if sequence >= #urdTranceSkills then
+            mob:setLocalVar('URD_TRANCE_USED', 0)
+        elseif not xi.combat.behavior.isEntityBusy(mob) then
+            mob:useMobAbility(urdTranceSkills[sequence + 1])
+            mob:setLocalVar('URD_TRANCE_SEQUENCE', sequence + 1)
+        end
+    end,
+
+    ['Verthandi'] = function(mob)
+        local now        = GetSystemTime()
+        local lastChange = mob:getLocalVar('VERTHANDI_LAST_SEASON_CHANGE')
+        local season     = mob:getLocalVar('VERTHANDI_CURRENT_SEASON')
+
+        if lastChange == 0 then
+            mob:setLocalVar('VERTHANDI_LAST_SEASON_CHANGE', now)
+            mob:setLocalVar('VERTHANDI_CURRENT_SEASON', 1)
+
+            mob:addListener('WEAPONSKILL_USE', 'VERTHANDI_NORN_ARROWS', function(mobArg, target, skill)
+                if skill:getID() == xi.mobSkill.NORN_ARROWS then
+                    mobArg:hideHP(false)
+                end
+            end)
+
+            return
+        end
+
+        if
+            now < lastChange + verthandiSeasonTime or
+            xi.combat.behavior.isEntityBusy(mob)
+        then
+            return
+        end
+
+        local nextSeason = season % #verthandiSeasons + 1
+
+        if mob:getLocalVar('VERTHANDI_BREEZE_CAST') == 0 then
+            mob:useMobAbility(verthandiSeasons[nextSeason].breeze)
+            mob:setLocalVar('VERTHANDI_BREEZE_CAST', 1)
+        else
+            mob:setLocalVar('VERTHANDI_CURRENT_SEASON', nextSeason)
+            mob:setLocalVar('VERTHANDI_LAST_SEASON_CHANGE', now)
+            mob:setLocalVar('VERTHANDI_BREEZE_CAST', 0)
+        end
     end,
 
     ['Erebus'] = function(mob)
@@ -445,6 +583,16 @@ xi.voidwalker.onMobSpawn = function(mob)
     if mods then
         mods(mob)
     end
+end
+
+xi.voidwalker.onMobMobskillChoose = function(mob, target)
+    local choose = skillByMobName[mob:getName()]
+
+    if choose then
+        return choose(mob)
+    end
+
+    return 0
 end
 
 xi.voidwalker.onMobFight = function(mob, target)

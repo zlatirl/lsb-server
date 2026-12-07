@@ -213,6 +213,7 @@ public:
     virtual void SpawnPETs(CCharEntity* PChar);
     virtual void SpawnNPCs(CCharEntity* PChar);
     virtual void SpawnTRUSTs(CCharEntity* PChar);
+    virtual void SpawnFELLOWs(CCharEntity* PChar);
     virtual void SpawnConditionalNPCs(CCharEntity* PChar); // Spawn Moogle in Moghouse in zone (if applicable)
     virtual void SpawnTransport(CCharEntity* PChar);       // Spawn ships/boats in the zone
     void         SavePlayTime();
@@ -226,6 +227,7 @@ public:
     virtual void InsertMOB(CBaseEntity* PMob);
     virtual void InsertPET(CBaseEntity* PPet);
     virtual void InsertTRUST(CBaseEntity* PTrust);
+    virtual void InsertFELLOW(CBaseEntity* PFellow);
 
     virtual void FindPartyForMob(CBaseEntity* PEntity);
 

@@ -10,6 +10,7 @@ g_mixins.draw_in = function(mobArg)
             {
                 conditions =
                 {
+                    not target:isInEvent() and
                     mob:checkDistance(target) >= mob:getMeleeRange(target) * 2,
                 },
                 position = mob:getPos(),

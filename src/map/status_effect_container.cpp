@@ -364,6 +364,62 @@ auto CStatusEffectContainer::CanGainStatusEffect(CStatusEffect* PStatusEffect) -
         return false;
     }
 
+    // block effects with fealty if appropriate
+    if (HasStatusEffect(xi::StatusEffect::Fealty))
+    {
+        static constexpr std::array blockedByFealty = {
+            xi::StatusEffect::SleepI,
+            xi::StatusEffect::Poison,
+            xi::StatusEffect::Paralysis,
+            xi::StatusEffect::Blindness,
+            xi::StatusEffect::Silence,
+            xi::StatusEffect::Petrification,
+            xi::StatusEffect::Disease,
+            xi::StatusEffect::CurseI,
+            xi::StatusEffect::Stun,
+            xi::StatusEffect::Bind,
+            xi::StatusEffect::Weight,
+            xi::StatusEffect::Slow,
+            xi::StatusEffect::CharmI,
+            xi::StatusEffect::Doom,
+            xi::StatusEffect::Amnesia,
+            xi::StatusEffect::CharmIi,
+            xi::StatusEffect::GradualPetrification,
+            xi::StatusEffect::SleepIi,
+            xi::StatusEffect::CurseIi,
+            xi::StatusEffect::Kaustra,
+            xi::StatusEffect::Mute,
+            xi::StatusEffect::Bane,
+            xi::StatusEffect::Plague,
+            xi::StatusEffect::StrDown,
+            xi::StatusEffect::DexDown,
+            xi::StatusEffect::VitDown,
+            xi::StatusEffect::AgiDown,
+            xi::StatusEffect::IntDown,
+            xi::StatusEffect::MndDown,
+            xi::StatusEffect::ChrDown,
+            xi::StatusEffect::MagicAccDown,
+            xi::StatusEffect::MagicAtkDown,
+            xi::StatusEffect::MaxHpDown,
+            xi::StatusEffect::MaxMpDown,
+            xi::StatusEffect::AccuracyDown,
+            xi::StatusEffect::AttackDown,
+            xi::StatusEffect::EvasionDown,
+            xi::StatusEffect::DefenseDown,
+            xi::StatusEffect::MagicDefDown,
+            xi::StatusEffect::InhibitTp,
+            xi::StatusEffect::Helix,
+            xi::StatusEffect::Requiem,
+            xi::StatusEffect::Lullaby,
+            xi::StatusEffect::Elegy,
+        };
+
+        if (std::ranges::contains(blockedByFealty, statusEffect))
+        {
+            return false;
+        }
+    }
+
     // check if a status effect blocks this
     xi::StatusEffect blockId = effects::EffectsParams[static_cast<uint16>(statusEffect)].BlockId;
     if (static_cast<uint16>(blockId) != 0 && HasStatusEffect(blockId))

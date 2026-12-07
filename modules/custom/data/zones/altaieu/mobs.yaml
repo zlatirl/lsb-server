@@ -1,0 +1,345 @@
+# ERA Custom: era drop rates for Absolute Virtue (retail: Sins after the first three are 15%, Indulgence 5%),
+# and era's Scroll of Suiton: San on Ulaern / Omaern.
+# YAML lists replace rather than append, so the full drop list is repeated here.
+
+templates:
+  Absolute_Virtue:
+    loot:
+      drops:
+        - chance: always
+          item: sin_of_invidiousness
+        - chance: always
+          item: sin_of_insolence
+        - chance: always
+          item: sin_of_infatuation
+        - chance: 60
+          item: sin_of_intemperance
+        - chance: 44
+          item: sin_of_indolence
+        - chance: 30
+          item: sin_of_indignation
+        - chance: 13
+          item: sin_of_indulgence
+  Ulaern_blm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_brd:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_bst:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_drg:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_drk:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_mnk:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_nin:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_pld:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_rdm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_rng:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_sam:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_smn:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_thf:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_war:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Ulaern_whm:
+    loot:
+      drops:
+        - chance: uncommon
+          item:   aern_organ
+        - chance: rare
+          item:   sample_of_luminian_tissue
+        - chance: rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 4
+          item:   scroll_of_suiton_san
+
+  Omaern_blm:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_brd:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_drk:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_mnk:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_nin:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_pld:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_rdm:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_rng:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_sam:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_thf:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_war:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san
+
+  Omaern_whm:
+    loot:
+      drops:
+        - chance: rare
+          item:   aern_organ
+        - chance: very_rare
+          item:   sample_of_luminian_tissue
+        - chance: very_rare
+          one_of: [fire_cluster, ice_cluster, wind_cluster, earth_cluster, lightning_cluster, water_cluster, light_cluster, dark_cluster]
+        - chance: 6
+          item:   scroll_of_suiton_san

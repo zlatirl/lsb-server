@@ -1001,12 +1001,12 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [70, 70]
   17047594:
-    template: Mamool_Ja_Trainee_bst
+    template: Mamool_Ja_Trainee_blu
     script:   Mamool_Ja_Trainee
     at:       [-442.100, -3.469, 209.067, 136]
     level:    [77, 78]
   17047595:
-    template: Mamool_Ja_Trainee_blu
+    template: Mamool_Ja_Trainee_bst
     script:   Mamool_Ja_Trainee
     at:       [-456.800, -3.694, 200.261, 110]
     level:    [77, 78]
@@ -1040,12 +1040,12 @@ spawns:
     at:       [-483.900, -3.548, 313.670, 136]
     level:    [77, 78]
   17047602:
-    template: Mamool_Ja_Trainee_bst
+    template: Mamool_Ja_Trainee_blu
     script:   Mamool_Ja_Trainee
     at:       [-361.900, -3.378, 240.764, 65]
     level:    [77, 78]
   17047603:
-    template: Mamool_Ja_Trainee_blu
+    template: Mamool_Ja_Trainee_bst
     script:   Mamool_Ja_Trainee
     at:       [-362.100, -3.579, 297.851, 184]
     level:    [77, 78]
@@ -1078,93 +1078,120 @@ spawns:
     level:    [70, 70]
   17047610:
     template: Mamool_Ja_Recruit
+    at:       [34.881, 2.550, -236.980, 147]
     level:    [77, 78]
   17047611:
     template: Mamool_Ja_Recruit
+    at:       [38.042, 2.588, -215.933, 57]
     level:    [77, 78]
   17047612:
     template: Mamool_Ja_Trainer
+    at:       [32.347, 2.338, -249.942, 132]
     level:    [77, 78]
   17047613:
     template: Mamool_Ja_Recruit
+    at:       [-7.127, 2.414, -203.518, 216]
     level:    [77, 78]
   17047614:
     template: Mamool_Ja_Recruit
+    at:       [-31.285, 2.345, -223.524, 228]
     level:    [77, 78]
   17047615:
     template: Mamool_Ja_Trainer
+    at:       [1.456, 2.347, -183.876, 0]
     level:    [77, 78]
   17047616:
     template: Mamool_Ja_Trainer
+    at:       [-23.002, 2.437, -197.298, 101]
     level:    [77, 78]
   17047617:
     template: Mamool_Ja_Trainer
+    at:       [-18.059, 2.384, -198.018, 202]
     level:    [77, 78]
   17047618:
     template: Mamool_Ja_Recruit
+    at:       [0.431, 2.338, -275.084, 215]
     level:    [77, 78]
   17047619:
     template: Mamool_Ja_Recruit
+    at:       [-6.239, 2.384, -289.692, 117]
     level:    [77, 78]
   17047620:
     template: Mamool_Ja_Trainer
+    at:       [-12.028, 2.378, -289.109, 88]
     level:    [77, 78]
   17047621:
     template: Mamool_Ja_Recruit
+    at:       [-51.702, 2.501, -239.098, 150]
     level:    [77, 78]
   17047622:
     template: Mamool_Ja_Trainer
+    at:       [-69.637, 2.339, -241.555, 247]
     level:    [77, 78]
   17047623:
     template: Mamool_Ja_Trainer
+    at:       [26.732, -5.547, -264.729, 172]
     level:    [77, 78]
   17047624:
     template: Mamool_Ja_Trainer
+    at:       [11.992, -5.546, -214.494, 195]
     level:    [77, 78]
   17047625:
     template: Mamool_Ja_Trainer
+    at:       [-29.563, -5.438, -255.287, 81]
     level:    [77, 78]
   17047626:
     template: Mamool_Ja_Trainer
+    at:       [-65.367, -5.494, -266.156, 25]
     level:    [77, 78]
   17047627:
     template: Mamool_Ja_Trainer
+    at:       [-70.353, -5.478, -215.144, 135]
     level:    [77, 78]
   17047654:
     template: Puk_WW
     script:   Puk
+    at:       [-429.891, 2.371, -320.727, 172]
     level:    [62, 67]
   17047655:
     template: Puk_WW
     script:   Puk
+    at:       [-434.231, 2.305, -361.235, 79]
     level:    [62, 67]
   17047656:
     template: Puk_WW
     script:   Puk
+    at:       [-352.199, 2.712, -391.180, 129]
     level:    [62, 67]
   17047657:
     template: Puk_WW
     script:   Puk
+    at:       [-325.809, 2.515, -393.143, 98]
     level:    [62, 67]
   17047658:
     template: Puk_WW
     script:   Puk
+    at:       [-254.032, 2.405, -434.603, 221]
     level:    [62, 67]
   17047659:
     template: Puk_WW
     script:   Puk
+    at:       [-324.370, 1.850, -450.560, 192]
     level:    [62, 67]
   17047660:
     template: Puk_WW
     script:   Puk
+    at:       [-241.743, 2.259, -428.206, 140]
     level:    [62, 67]
   17047661:
     template: Puk_WW
     script:   Puk
+    at:       [-163.319, 2.165, -360.180, 158]
     level:    [62, 67]
   17047662:
     template: Puk_WW
     script:   Puk
+    at:       [-165.807, 2.139, -361.967, 244]
     level:    [62, 67]
   17047663:
     template: Pit_Bugard

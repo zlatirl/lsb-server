@@ -375,6 +375,28 @@ templates:
       stats:
         mp: 9999
 
+  Experimental_Undead_fake:
+    id:            20021
+    species:       fomor
+    skill_list_id: 115
+    attributes:
+      combat:
+        skill: dagger
+        delay: 360
+      jobs: [thf, thf]
+      render:
+        look:
+          type:  misc
+          model: 1875
+        entity_flags: 1155
+        model_size:      1
+        hitbox:         17
+      behaviors:
+        aggressive:     true
+        true_detection: true
+      spawn:
+        type: [scripted]
+
   Experimental_Undead_brd:
     id:            5468
     species:       fomor
@@ -500,6 +522,70 @@ templates:
         hp: 25000
         mp:  9999
 
+  Lamia_Chaukidar:
+    id:            2326
+    species:       lamiae
+    skill_list_id: 171
+    attributes:
+      combat:
+        skill: axe
+      jobs: [cor, cor]
+      render:
+        look:
+          type:  automaton
+          model: 1656
+        entity_flags:  515
+        animation_sub:  12
+        model_size:      1
+        hitbox:         12
+      behaviors:
+        aggressive:     true
+      spawn:
+        type: [scripted]
+
+  Lamia_Fatedealer:
+    id:            2332
+    species:       lamiae
+    skill_list_id: 171
+    attributes:
+      combat:
+        skill: axe
+      jobs: [cor, cor]
+      render:
+        look:
+          type:  automaton
+          model: 1655
+        entity_flags:  515
+        animation_sub:  12
+        model_size:      1
+        hitbox:         12
+      behaviors:
+        aggressive:     true
+      spawn:
+        type: [scripted]
+
+  Lamia_Necromancer:
+    id:            2338
+    species:       lamiae
+    spell_list_id: 28
+    skill_list_id: 171
+    attributes:
+      combat:
+        skill: axe
+      jobs: [blm, blm]
+      render:
+        look:
+          type:  automaton
+          model: 1654
+        entity_flags:  517
+        animation_sub:  12
+        model_size:      2
+        hitbox:         13
+      behaviors:
+        aggressive:     true
+      spawn:
+        type: [scripted]
+
   Lamia_No14:
     id:            2341
     species:       lamiae
@@ -539,6 +625,27 @@ templates:
       behaviors:
         aggressive: true
         links:      true
+      spawn:
+        type: [scripted]
+
+  Lamia_Toxophilite:
+    id:            2361
+    species:       lamiae
+    skill_list_id: 171
+    attributes:
+      combat:
+        skill: axe
+      jobs: [rng, rng]
+      render:
+        look:
+          type:  automaton
+          model: 1649
+        entity_flags:  517
+        animation_sub:  12
+        model_size:      2
+        hitbox:         13
+      behaviors:
+        aggressive:     true
       spawn:
         type: [scripted]
 
@@ -1133,12 +1240,12 @@ spawns:
     at:       [-26.400, -15.920, 455.917, 75]
     level:    [77, 78]
   17006656:
-    template: Experimental_Undead_blm
+    template: Experimental_Undead_fake
     script:   Experimental_Undead
     at:       [-229.000, -19.810, 448.000]
     level:    [77, 78]
   17006657:
-    template: Experimental_Undead_blm
+    template: Experimental_Undead_fake
     script:   Experimental_Undead
     at:       [-72.000, -19.810, 412.000]
     level:    [77, 78]
@@ -1166,6 +1273,66 @@ spawns:
     template: Periqia_Pugil
     at:       [-259.016, -5.087, 9.619, 198]
     level:    [75, 77]
+  17006664:
+    template: Lamia_Necromancer
+    at:       [-179.000, -15.605, 381.000, 89]
+    level:    [82, 83]
+  17006665:
+    template: Lamia_Toxophilite
+    at:       [-96.000, -15.955, 419.000, 82]
+    level:    [82, 83]
+  17006666:
+    template: Lamia_Chaukidar
+    at:       [-151.000, -15.623, 496.000, 56]
+    level:    [82, 83]
+  17006667:
+    template: Lamia_Fatedealer
+    at:       [-60.000, -15.807, 461.000, 0]
+    level:    [82, 83]
+  17006668:
+    template: Lamia_Necromancer
+    at:       [-138.000, -15.692, 419.000, 107]
+    level:    [82, 83]
+  17006669:
+    template: Lamia_Toxophilite
+    at:       [-20.000, -15.676, 460.000, 59]
+    level:    [82, 83]
+  17006670:
+    template: Lamia_Chaukidar
+    at:       [-62.000, -15.000, 536.000, 192]
+    level:    [82, 83]
+  17006671:
+    template: Lamia_Fatedealer
+    at:       [22.000, -15.747, 500.000, 190]
+    level:    [82, 83]
+  17006672:
+    template: Lamia_Necromancer
+    at:       [-21.000, -15.676, 421.000, 128]
+    level:    [82, 83]
+  17006673:
+    template: Lamia_Toxophilite
+    at:       [21.000, -15.823, 419.000, 253]
+    level:    [82, 83]
+  17006674:
+    template: Lamia_Chaukidar
+    at:       [-12.000, -15.810, 344.000, 201]
+    level:    [82, 83]
+  17006675:
+    template: Lamia_Fatedealer
+    at:       [-20.000, -15.653, 369.000, 196]
+    level:    [82, 83]
+  17006676:
+    template: Lamia_Necromancer
+    at:       [22.000, -15.747, 500.000, 158]
+    level:    [82, 83]
+  17006677:
+    template: Lamia_Toxophilite
+    at:       [-59.000, -15.895, 385.000, 79]
+    level:    [82, 83]
+  17006678:
+    template: Lamia_Chaukidar
+    at:       [-270.000, -15.785, 419.000, 145]
+    level:    [82, 83]
   17006679:
     template: Chigoe_Breeder
     at:       [-228.208, -4.976, -12.615, 90]

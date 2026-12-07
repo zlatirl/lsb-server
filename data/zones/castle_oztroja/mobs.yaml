@@ -3229,7 +3229,7 @@ spawns:
   17396143:
     template: Yagudo_Muralist
     at:       [185.513, -16.250, -139.871, 236]
-    level:    [75, 75]
+    level:    [47, 49]
   17396144:
     template: Mimic
     at:       [1.000, 1.000, 1.000]

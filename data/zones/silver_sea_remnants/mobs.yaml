@@ -944,107 +944,107 @@ spawns:
   17088513:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [380.410, 15.500, -259.440]
+    at:       [378.509, 15.500, -261.348, 0]
     level:    [73, 75]
   17088514:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [469.150, 11.498, -327.440]
+    at:       [448.929, 11.550, -338.084, 0]
     level:    [73, 75]
   17088515:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [471.800, 11.500, -351.910]
+    at:       [468.600, 11.500, -331.315, 0]
     level:    [73, 75]
   17088516:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [496.550, 11.550, -352.470]
+    at:       [512.560, 11.550, -334.473, 0]
     level:    [73, 75]
   17088517:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [496.510, 11.550, -327.540]
+    at:       [493.693, 11.550, -351.718, 0]
     level:    [73, 75]
   17088518:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [469.270, 15.500, -250.880]
+    at:       [458.342, 15.549, -273.254, 0]
     level:    [73, 75]
   17088519:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [473.970, 15.500, -269.500]
+    at:       [468.232, 15.500, -251.925, 0]
     level:    [73, 75]
   17088520:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [416.040, 11.550, -352.830]
+    at:       [422.805, 11.550, -351.590, 0]
     level:    [73, 75]
   17088521:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [424.950, 11.550, -353.730]
+    at:       [405.454, 11.550, -345.290, 0]
     level:    [73, 75]
   17088522:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [408.150, 15.500, -408.260]
+    at:       [406.104, 15.500, -411.652, 0]
     level:    [73, 75]
   17088523:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [430.300, 15.500, -409.770]
+    at:       [411.778, 15.499, -434.114, 0]
     level:    [73, 75]
   17088524:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [476.370, 3.500, -470.490]
+    at:       [444.493, 3.500, -475.617, 0]
     level:    [73, 75]
   17088525:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [462.600, 3.500, -457.250]
+    at:       [447.159, 3.550, -455.953, 0]
     level:    [73, 75]
   17088526:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [401.590, 3.500, -530.450]
+    at:       [392.865, 3.550, -472.429, 0]
     level:    [73, 75]
   17088527:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [394.200, 3.500, -480.490]
+    at:       [393.476, 3.550, -526.332, 0]
     level:    [73, 75]
   17088528:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [402.430, 3.500, -530.870]
+    at:       [389.198, 3.499, -470.964, 0]
     level:    [73, 75]
   17088529:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [393.400, 3.500, -487.450]
+    at:       [406.692, 3.500, -532.840, 0]
     level:    [73, 75]
   17088530:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [392.940, 3.500, -519.190]
+    at:       [406.326, 3.500, -509.765, 0]
     level:    [73, 75]
   17088531:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [390.300, 3.500, -494.370]
+    at:       [392.081, 3.500, -509.224, 0]
     level:    [73, 75]
   17088532:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [409.790, 3.500, -476.440]
+    at:       [405.476, 3.500, -483.624, 0]
     level:    [73, 75]
   17088533:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [396.470, 3.550, -476.040]
+    at:       [387.636, 3.500, -522.974, 0]
     level:    [73, 75]
   17088534:
     template: Ashu_Talif_Crew_mnk
@@ -1054,22 +1054,22 @@ spawns:
   17088535:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [180.000, 11.500, -331.000]
+    at:       [180.000, 11.500, -331.000, 0]
     level:    [73, 75]
   17088536:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [171.000, 11.500, -340.000]
+    at:       [171.000, 11.500, -340.000, 0]
     level:    [73, 75]
   17088537:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [189.000, 11.500, -340.000]
+    at:       [189.000, 11.500, -340.000, 0]
     level:    [73, 75]
   17088538:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [180.000, 11.500, -349.000]
+    at:       [180.000, 11.500, -349.000, 0]
     level:    [73, 75]
   17088539:
     template: Ashu_Talif_Crew_mnk
@@ -1168,82 +1168,82 @@ spawns:
   17088558:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [312.690, -0.449, -382.690]
+    at:       [312.690, -0.449, -382.690, 0]
     level:    [76, 77]
   17088559:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [324.390, -0.500, -399.240]
+    at:       [324.390, -0.500, -399.240, 0]
     level:    [76, 77]
   17088560:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [343.510, -0.449, -355.110]
+    at:       [343.510, -0.449, -355.110, 0]
     level:    [76, 77]
   17088561:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [364.470, -0.500, -401.170]
+    at:       [364.470, -0.500, -401.170, 0]
     level:    [76, 77]
   17088562:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [352.480, -1.000, -397.830]
+    at:       [352.480, -1.000, -397.830, 0]
     level:    [76, 77]
   17088563:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [322.500, -0.500, -408.960]
+    at:       [322.500, -0.500, -408.960, 0]
     level:    [76, 77]
   17088564:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [354.310, -1.000, -362.120]
+    at:       [354.310, -1.000, -362.120, 0]
     level:    [76, 77]
   17088565:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [357.360, -0.500, -409.660]
+    at:       [357.360, -0.500, -409.660, 0]
     level:    [76, 77]
   17088566:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [349.500, -0.500, -385.390]
+    at:       [349.500, -0.500, -385.390, 0]
     level:    [76, 77]
   17088567:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [337.670, -0.449, -385.660]
+    at:       [337.670, -0.449, -385.660, 0]
     level:    [76, 77]
   17088568:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [344.340, -0.500, -392.710]
+    at:       [344.340, -0.500, -392.710, 0]
     level:    [76, 77]
   17088569:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [358.570, -0.500, -387.610]
+    at:       [358.570, -0.500, -387.610, 0]
     level:    [76, 77]
   17088570:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [349.020, -0.500, -359.610]
+    at:       [349.020, -0.500, -359.610, 0]
     level:    [76, 77]
   17088571:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [330.410, -0.500, -378.190]
+    at:       [330.410, -0.500, -378.190, 0]
     level:    [76, 77]
   17088572:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [351.400, -1.000, -363.120]
+    at:       [351.400, -1.000, -363.120, 0]
     level:    [76, 77]
   17088573:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [346.990, -0.500, -412.810]
+    at:       [346.990, -0.500, -412.810, 0]
     level:    [76, 77]
   17088574:
     template: Heraldic_Imp
@@ -1251,7 +1251,7 @@ spawns:
     level:    [73, 75]
   17088575:
     template: Heraldic_Imp
-    at:       [285.350, 4.030, 325.700]
+    at:       [285.350, 4.030, 325.700, 0]
     level:    [73, 75]
   17088576:
     template: Heraldic_Imp
@@ -1264,82 +1264,82 @@ spawns:
   17088578:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [270.970, 3.500, 332.838]
+    at:       [270.970, 3.500, 332.838, 0]
     level:    [73, 75]
   17088579:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [264.439, 3.549, 306.746]
+    at:       [264.439, 3.549, 306.746, 0]
     level:    [73, 75]
   17088580:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [240.910, 3.500, 306.391]
+    at:       [240.910, 3.500, 306.391, 0]
     level:    [73, 75]
   17088581:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [279.440, 3.499, 333.330]
+    at:       [279.440, 3.499, 333.330, 0]
     level:    [73, 75]
   17088582:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [272.022, 3.000, 308.375]
+    at:       [272.022, 3.000, 308.375, 0]
     level:    [73, 75]
   17088583:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [292.190, 3.500, 290.028]
+    at:       [292.190, 3.500, 290.028, 0]
     level:    [73, 75]
   17088584:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [276.596, 3.500, 304.422]
+    at:       [276.596, 3.500, 304.422, 0]
     level:    [73, 75]
   17088585:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [257.400, 3.499, 286.428]
+    at:       [257.400, 3.499, 286.428, 0]
     level:    [73, 75]
   17088586:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [228.370, 3.500, 306.601]
+    at:       [228.370, 3.500, 306.601, 0]
     level:    [73, 75]
   17088587:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [254.770, 3.500, 317.940]
+    at:       [254.770, 3.500, 317.940, 0]
     level:    [73, 75]
   17088588:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [271.716, 3.000, 288.407]
+    at:       [271.716, 3.000, 288.407, 0]
     level:    [73, 75]
   17088589:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [243.520, 3.000, 287.502]
+    at:       [243.520, 3.000, 287.502, 0]
     level:    [73, 75]
   17088590:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [257.850, 3.500, 291.082]
+    at:       [257.850, 3.500, 291.082, 0]
     level:    [73, 75]
   17088591:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [249.720, 3.000, 312.795]
+    at:       [249.720, 3.000, 312.795, 0]
     level:    [73, 75]
   17088592:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [270.571, 3.500, 280.703]
+    at:       [270.571, 3.500, 280.703, 0]
     level:    [73, 75]
   17088593:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [269.053, 3.500, 324.708]
+    at:       [269.053, 3.500, 324.708, 0]
     level:    [73, 75]
   17088594:
     template: Deadpan_Devilet
@@ -1372,7 +1372,7 @@ spawns:
   17088601:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [446.675, 3.500, 312.403]
+    at:       [446.675, 3.500, 312.403, 0]
     level:    [73, 75]
   17088602:
     template: Ashu_Talif_Crew_rdm
@@ -1455,7 +1455,7 @@ spawns:
     level:    [80, 80]
   17088618:
     template: Heraldic_Imp
-    at:       [420.690, -0.449, 511.221]
+    at:       [420.690, -0.449, 511.221, 0]
     level:    [73, 75]
   17088619:
     template: Heraldic_Imp
@@ -1467,87 +1467,87 @@ spawns:
     level:    [73, 75]
   17088621:
     template: Heraldic_Imp
-    at:       [432.900, -0.910, 541.573]
+    at:       [432.900, -0.910, 541.573, 0]
     level:    [73, 75]
   17088622:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [404.110, -0.500, 514.609]
+    at:       [404.110, -0.500, 514.609, 0]
     level:    [73, 75]
   17088623:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [439.050, -0.500, 559.846]
+    at:       [439.050, -0.500, 559.846, 0]
     level:    [73, 75]
   17088624:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [419.700, -0.500, 547.763]
+    at:       [419.700, -0.500, 547.763, 0]
     level:    [73, 75]
   17088625:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [435.020, -0.500, 511.292]
+    at:       [435.020, -0.500, 511.292, 0]
     level:    [73, 75]
   17088626:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [409.470, -1.000, 530.473]
+    at:       [409.470, -1.000, 530.473, 0]
     level:    [73, 75]
   17088627:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [438.230, -0.639, 555.981]
+    at:       [438.230, -0.639, 555.981, 0]
     level:    [73, 75]
   17088628:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [426.960, -0.449, 540.218]
+    at:       [426.960, -0.449, 540.218, 0]
     level:    [73, 75]
   17088629:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [435.980, -1.000, 552.385]
+    at:       [435.980, -1.000, 552.385, 0]
     level:    [73, 75]
   17088630:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [401.660, -0.500, 536.495]
+    at:       [401.660, -0.500, 536.495, 0]
     level:    [73, 75]
   17088631:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [429.210, -0.500, 533.820]
+    at:       [429.210, -0.500, 533.820, 0]
     level:    [73, 75]
   17088632:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [386.120, -0.500, 573.278]
+    at:       [386.120, -0.500, 573.278, 0]
     level:    [73, 75]
   17088633:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [422.180, -0.449, 564.390]
+    at:       [422.180, -0.449, 564.390, 0]
     level:    [73, 75]
   17088634:
     template: Ashu_Talif_Crew_mnk
     script:   Ashu_Talif_Crew
-    at:       [436.820, -1.000, 551.703]
+    at:       [436.820, -1.000, 551.703, 0]
     level:    [73, 75]
   17088635:
     template: Ashu_Talif_Crew_rdm
     script:   Ashu_Talif_Crew
-    at:       [452.100, -0.500, 521.124]
+    at:       [452.100, -0.500, 521.124, 0]
     level:    [73, 75]
   17088636:
     template: Ashu_Talif_Crew_rng
     script:   Ashu_Talif_Crew
-    at:       [404.640, -0.500, 542.135]
+    at:       [404.640, -0.500, 542.135, 0]
     level:    [73, 75]
   17088637:
     template: Ashu_Talif_Crew_cor
     script:   Ashu_Talif_Crew
-    at:       [399.300, -0.500, 518.236]
+    at:       [399.300, -0.500, 518.236, 0]
     level:    [73, 75]
   17088638:
     template: Archaic_Rampart
@@ -1624,7 +1624,7 @@ spawns:
     level:    [80, 82]
   17088655:
     template: Archaic_Gear
-    at:       [-358.100, -0.912, -525.360]
+    at:       [-358.100, -0.912, -525.360, 0]
     level:    [80, 82]
   17088656:
     template: Archaic_Gears
@@ -1636,7 +1636,7 @@ spawns:
     level:    [80, 82]
   17088658:
     template: Devilet
-    at:       [-342.400, -0.104, -331.030]
+    at:       [-342.400, -0.104, -331.030, 0]
     level:    [79, 80]
   17088659:
     template: Archaic_Gear
@@ -1672,7 +1672,7 @@ spawns:
     level:    [80, 82]
   17088667:
     template: Gyroscopic_Gear
-    at:       [-354.690, -1.000, -317.750]
+    at:       [-354.690, -1.000, -317.750, 0]
     level:    [80, 82]
   17088668:
     template: Don_Poroggo
@@ -1783,7 +1783,7 @@ spawns:
     level:    [80, 82]
   17088693:
     template: Archaic_Rampart
-    at:       [-232.500, -4.500, -367.500, 32]
+    at:       [-252.093, -4.000, -347.809, 32]
     level:    [80, 82]
   17088694:
     template: Haunt_SSR
@@ -1798,7 +1798,7 @@ spawns:
     level:    [75, 76]
   17088697:
     template: Archaic_Rampart
-    at:       [-207.500, -5.000, -367.500, 96]
+    at:       [-187.997, -4.000, -347.916, 96]
     level:    [80, 82]
   17088698:
     template: Haunt_SSR
@@ -1813,7 +1813,7 @@ spawns:
     level:    [75, 76]
   17088701:
     template: Archaic_Rampart
-    at:       [-207.500, -5.000, -392.500, 160]
+    at:       [-188.036, -4.000, -412.040, 160]
     level:    [80, 82]
   17088702:
     template: Haunt_SSR
@@ -1828,7 +1828,7 @@ spawns:
     level:    [75, 76]
   17088705:
     template: Archaic_Rampart
-    at:       [-232.500, -5.000, -392.500, 224]
+    at:       [-252.028, -4.000, -411.990, 224]
     level:    [80, 82]
   17088706:
     template: Haunt_SSR
@@ -1915,7 +1915,7 @@ spawns:
     level:    [80, 82]
   17088727:
     template: Archaic_Rampart
-    at:       [-446.500, -4.448, 86.500]
+    at:       [-446.500, -4.448, 86.500, 0]
     level:    [80, 82]
   17088728:
     template: Night_Eft
@@ -1954,7 +1954,7 @@ spawns:
     level:    [73, 73]
   17088739:
     template: Archaic_Rampart
-    at:       [-446.500, -4.448, 73.500]
+    at:       [-446.500, -4.448, 73.500, 0]
     level:    [80, 82]
   17088740:
     template: Night_Eft
@@ -1999,27 +1999,27 @@ spawns:
     level:    [80, 82]
   17088751:
     template: Archaic_Gear
-    at:       [-301.300, -3.996, 171.804, 26]
+    at:       [-300.000, 0.000, 210.000, 128]
     level:    [80, 82]
   17088752:
     template: Archaic_Gear
-    at:       [-306.500, -3.698, 176.373, 66]
+    at:       [-300.000, 0.000, 206.000, 128]
     level:    [80, 82]
   17088753:
     template: Archaic_Gear
-    at:       [-300.700, -4.006, 170.552, 195]
+    at:       [-300.000, 0.000, 202.000, 128]
     level:    [80, 82]
   17088754:
     template: Archaic_Gear
-    at:       [-300.900, -4.011, 168.494, 195]
+    at:       [-300.000, 0.000, 198.000, 128]
     level:    [80, 82]
   17088755:
     template: Archaic_Gear
-    at:       [-261.200, -4.045, 50.473, 190]
+    at:       [-300.000, 0.000, 194.000, 128]
     level:    [80, 82]
   17088756:
     template: Archaic_Gear
-    at:       [-260.700, -4.067, 35.088, 194]
+    at:       [-300.000, 0.000, 190.000, 128]
     level:    [80, 82]
   17088757:
     template: Archaic_Gears
@@ -2067,7 +2067,7 @@ spawns:
     level:    [80, 82]
   17088768:
     template: Archaic_Rampart
-    at:       [-286.500, -4.448, 86.500]
+    at:       [-286.500, -4.448, 86.500, 0]
     level:    [80, 82]
   17088769:
     template: Night_Eft
@@ -2107,7 +2107,7 @@ spawns:
     level:    [73, 73]
   17088780:
     template: Archaic_Rampart
-    at:       [-286.500, -4.448, 73.500]
+    at:       [-286.500, -4.448, 73.500, 0]
     level:    [80, 82]
   17088781:
     template: Night_Eft

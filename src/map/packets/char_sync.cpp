@@ -22,6 +22,7 @@
 #include "char_sync.h"
 
 #include "entities/char_entity.h"
+#include "entities/fellow_entity.h"
 #include "status_effect_container.h"
 #include "utils/mountutils.h"
 
@@ -34,7 +35,7 @@ CCharSyncPacket::CCharSyncPacket(CCharEntity* PChar, const CharSyncRecipient rec
     ref<uint8>(0x05)  = 0x09;
     ref<uint16>(0x06) = PChar->targid;
     ref<uint32>(0x08) = PChar->id;
-    // ref<uint16>(0x0C) = PChar->PFellow ? PChar->PFellow->targid : 0
+    ref<uint16>(0x0C) = PChar->PFellow ? PChar->PFellow->targid : 0;
 
     ref<uint8>(0x10) = PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AlliedTags) ? 0x02 : 0x00; // 0x02 - Campaign Battle, 0x04 - Level Sync
 

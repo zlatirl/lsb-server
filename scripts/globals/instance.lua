@@ -54,10 +54,10 @@ xi.instance.lookup =
     [xi.zone.ILRUSI_ATOLL] =
     {
         -- Assault: Golden Salvage
-        -- Assault: Lamia No.13
-        -- Assault: Extermination
-        -- Assault: Demolition Duty
-        -- Assault: Searat Salvation
+        -- Assault: Lamia No.13 (scripts/assaults/Ilrusi_Atoll/lamia_no_13.lua)
+        -- Assault: Extermination (scripts/assaults/Ilrusi_Atoll/extermination.lua)
+        -- Assault: Demolition Duty (scripts/assaults/Ilrusi_Atoll/demolition_duty.lua)
+        -- Assault: Searat Salvation (scripts/assaults/Ilrusi_Atoll/searat_salvation.lua)
         -- Assault: Apkallu Seizure
         -- Assault: Lost and Found
         -- Assault: Deserter
@@ -70,8 +70,9 @@ xi.instance.lookup =
         { 5600, { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
         -- Assault: Seagull Grounded (scripts/assaults/Periqia/seagull_grounded.lua)
         -- Assault: Requiem (scripts/assaults/Periqia/requiem.lua)
-        -- Assault: Saving Private Ryaaf
-        -- Assault: Shooting Down the Baron
+        -- Assault: Saving Private Ryaaf (scripts/assaults/Periqia/saving_private_ryaaf.lua)
+        -- Assault: Shooting Down the Baron (scripts/assaults/Periqia/shooting_down_the_baron.lua)
+        -- Assault: Building Bridges (scripts/assaults/Periqia/building_bridges.lua)
         -- Assault: Stop the Bloodshed
         -- Assault: Defuse the Threat
         -- Assault: Operation: Snake Eyes
@@ -92,25 +93,25 @@ xi.instance.lookup =
 
     [xi.zone.LEBROS_CAVERN] =
     {
-        { 6300, { 203, 21, -4, 0, 50, 0, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Excavation Duty
-        -- Assault: Lebros Supplies
-        -- Assault: Troll Fugitives
-        -- Assault: Evade and Escape
-        -- Assault: Siegemaster Assassination
-        -- Assault: Apkallu Breeding
-        -- Assault: Wamoura Farm Raid
-        -- Assault: Egg Conservation
-        -- Assault: Operation: Black Pearl
-        -- Assault: Better Than One
+        -- Assault: Excavation Duty (scripts/assaults/Lebros_Cavern/excavation_duty.lua)
+        -- Assault: Lebros Supplies (scripts/assaults/Lebros_Cavern/lebros_supplies.lua)
+        -- Assault: Troll Fugitives (scripts/assaults/Lebros_Cavern/troll_fugitives.lua)
+        -- Assault: Evade and Escape (scripts/assaults/Lebros_Cavern/evade_and_escape.lua)
+        -- Assault: Siegemaster Assassination (scripts/assaults/Lebros_Cavern/siegemaster_assassination.lua)
+        -- { 6305, { 203, 26, -1, 0, 60, 2, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Apkallu Breeding
+        -- { 6306, { 203, 27, -4, 0, 70, 0, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Wamoura Farm Raid
+        -- { 6307, { 203, 28, -1, 0, 70, 2, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Egg Conservation
+        -- { 6308, { 203, 29, -1, 0, 70, 2, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Operation: Black Pearl
+        -- { 6309, { 203, 30, -1, 0, 70, 2, 1 }, { 203, 4 }, { 208, 0 } }, -- Assault: Better Than One
     },
 
     [xi.zone.MAMOOL_JA_TRAINING_GROUNDS] =
     {
         -- Assault: Imperial Agent Rescue (scripts/assaults/Mamool_Ja_Training_Grounds/imperial_agent_rescue.lua)
-        -- Assault: Preemptive Strike
-        -- Assault: Sagelord Elimination
-        -- Assault: Breaking Morale
-        -- Assault: The Double Agent
+        -- Assault: Preemptive Strike (scripts/assaults/Mamool_Ja_Training_Grounds/preemptive_strike.lua)
+        -- Assault: Sagelord Elimination (scripts/assaults/Mamool_Ja_Training_Grounds/sagelord_elimination.lua)
+        -- Assault: Breaking Morale (scripts/assaults/Mamool_Ja_Training_Grounds/breaking_morale.lua)
+        -- Assault: The Double Agent (scripts/assaults/Mamool_Ja_Training_Grounds/the_double_agent.lua)
         -- Assault: Imperial Treasure Retrieval
         -- Assault: Blitzkrieg
         -- Assault: Marids in the Mist
@@ -121,10 +122,10 @@ xi.instance.lookup =
     [xi.zone.LEUJAOAM_SANCTUM] =
     {
         { 6900, { 140, 1, -4, 0, 50, 0, 1 }, { 140, 4 }, { 147, 0 } }, -- Assault: Leujaoam Cleansing
-        -- Assault: Orichalcum Survey
-        -- Assault: Escort Professor Chanoix
-        -- Assault: Shanarha Grass Conservation
-        -- Assault: Counting Sheep
+        -- Assault: Orichalcum Survey (scripts/assaults/Leujaoam_Sanctum/orichalcum_survey.lua)
+        -- Assault: Escort Professor Chanoix (scripts/assaults/Leujaoam_Sanctum/escort_professor_chanoix.lua)
+        -- Assault: Shanarha Grass Conservation (scripts/assaults/Leujaoam_Sanctum/shanarha_grass_conservation.lua)
+        -- Assault: Counting Sheep (scripts/assaults/Leujaoam_Sanctum/counting_sheep.lua)
         -- Assault: Supplies Recovery
         -- Assault: Azure Experiments
         -- Assault: Imperial Code
@@ -157,7 +158,7 @@ xi.instance.lookup =
         { 7700, { 405, 58,  -6, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Path of Darkness
         { 7701, { 405, 59, -10, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Nashmeira's Plea
         { 7702, { 405, 60, -34, 0, 99, 5, 1, 0, 14 }, { 116, 1 }, { 411, 5 } }, -- Waking the Colossus/Divine Interference
-        -- Forging a New Myth
+        { 7703, { 405, 72, -18, 0, 99, 5, 0 }, { 116, 1 }, { 411, 5 } },        -- Forging a New Myth
         { 7704, { 405, 51,  -4, 0, 75, 5, 1 }, { 116, 2 }, { 411, 5 } },        -- Nyzul Isle Investigation
     },
 

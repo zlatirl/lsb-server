@@ -5,11 +5,11 @@ npcs:
   17088787:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [340.000, 15.500, -220.000, 192]
+    at:           [171.000, 11.500, -331.000, 0]
     render:
       look:
         type:  standard
-        model: 961
+        model: 965
       entity_flags:  131
       animation_sub:   8
       moving:          7
@@ -20,7 +20,7 @@ npcs:
   17088788:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-327.500, -1.000, -287.500, 96]
+    at:           [189.000, 11.500, -331.000, 0]
     render:
       look:
         type:  standard
@@ -31,7 +31,7 @@ npcs:
   17088789:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-327.500, -1.000, -312.500, 160]
+    at:           [171.000, 11.500, -349.000, 0]
     render:
       look:
         type:  standard
@@ -42,7 +42,7 @@ npcs:
   17088790:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-352.500, -1.000, -312.500, 224]
+    at:           [189.000, 11.500, -349.000, 0]
     render:
       look:
         type:  standard
@@ -53,7 +53,7 @@ npcs:
   17088791:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-309.000, -4.500, 149.000, 32]
+    at:           [211.000, 15.500, -251.000, 128]
     render:
       look:
         type:  standard
@@ -64,7 +64,7 @@ npcs:
   17088792:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-291.000, -4.500, 149.000, 96]
+    at:           [229.000, 15.500, -251.000, 128]
     render:
       look:
         type:  standard
@@ -75,7 +75,7 @@ npcs:
   17088793:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-291.000, -4.500, 131.000, 160]
+    at:           [211.000, 15.500, -269.000, 128]
     render:
       look:
         type:  standard
@@ -86,7 +86,7 @@ npcs:
   17088794:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-309.000, -4.500, 131.000, 224]
+    at:           [229.000, 15.500, -269.000, 128]
     render:
       look:
         type:  standard
@@ -97,7 +97,7 @@ npcs:
   17088795:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-229.000, -4.500, 29.000, 32]
+    at:           [251.000, 11.500, -331.000, 128]
     render:
       look:
         type:  standard
@@ -108,7 +108,7 @@ npcs:
   17088796:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-211.000, -4.500, 29.000, 96]
+    at:           [269.000, 11.500, -331.000, 128]
     render:
       look:
         type:  standard
@@ -119,7 +119,7 @@ npcs:
   17088797:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-211.000, -4.500, 11.000, 160]
+    at:           [251.000, 11.500, -349.000, 128]
     render:
       look:
         type:  standard
@@ -130,7 +130,7 @@ npcs:
   17088798:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-229.000, -4.500, 11.000, 224]
+    at:           [269.000, 11.500, -349.000, 128]
     render:
       look:
         type:  standard
@@ -141,7 +141,7 @@ npcs:
   17088799:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-309.000, -0.500, -11.000, 32]
+    at:           [251.000, 15.500, -411.000, 192]
     render:
       look:
         type:  standard
@@ -152,7 +152,7 @@ npcs:
   17088800:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-291.000, -0.500, -11.000, 96]
+    at:           [269.000, 15.500, -411.000, 192]
     render:
       look:
         type:  standard
@@ -163,7 +163,7 @@ npcs:
   17088801:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-291.000, -0.500, -29.000, 160]
+    at:           [251.000, 15.500, -429.000, 192]
     render:
       look:
         type:  standard
@@ -174,7 +174,7 @@ npcs:
   17088802:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-309.000, -0.500, -29.000, 224]
+    at:           [269.000, 15.500, -429.000, 192]
     render:
       look:
         type:  standard
@@ -257,13 +257,13 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088811:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [-207.130, -5.000, -367.134, 96]
+    at:           [0.000, 0.000, 0.000, 0]
     render:
       look:
         type:  standard
@@ -277,7 +277,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088813:
@@ -286,7 +286,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088814:
@@ -295,7 +295,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088815:
@@ -304,7 +304,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088816:
@@ -313,7 +313,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088817:
@@ -322,7 +322,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088818:
@@ -331,7 +331,7 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
     widescan: true
 
   17088819:
@@ -373,7 +373,7 @@ npcs:
   17088823:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [340.000, 15.000, -220.000, 192]
+    at:           [340.000, 15.500, -220.000, 192]
     render:
       look:
         type:  standard
@@ -416,7 +416,7 @@ npcs:
   17089352:
     script:       Socket
     display_name: Socket
-    at:           [260.000, 0.050, 513.500]
+    at:           [260.000, 0.050, 513.500, 0]
     render:
       look:
         type:  standard
@@ -428,7 +428,7 @@ npcs:
   17089353:
     script:       Slot
     display_name: Slot
-    at:           [-326.500, 0.050, 513.500]
+    at:           [-339.000, 0.000, -326.000, 0]
     render:
       look:
         type:  standard
@@ -695,7 +695,7 @@ npcs:
   17089386:
     script:       _240
     display_name: Gilded Doors
-    at:           [340.000, 13.987, -200.000]
+    at:           [340.000, 13.987, -200.000, 0]
     render:
       look:
         type: door
@@ -709,7 +709,7 @@ npcs:
   17089387:
     script:       _241
     display_name: Gilded Doors
-    at:           [320.000, 13.987, -220.000]
+    at:           [320.000, 13.987, -220.000, 0]
     render:
       look:
         type: door
@@ -723,7 +723,7 @@ npcs:
   17089388:
     script:       _242
     display_name: Gilded Doors
-    at:           [360.000, 13.987, -220.000]
+    at:           [360.000, 13.987, -220.000, 0]
     render:
       look:
         type: door
@@ -737,7 +737,7 @@ npcs:
   17089389:
     script:       _243
     display_name: Gilded Doors
-    at:           [220.000, 9.987, -360.000]
+    at:           [220.000, 9.987, -360.000, 0]
     render:
       look:
         type: door
@@ -751,7 +751,7 @@ npcs:
   17089390:
     script:       _244
     display_name: Gilded Doors
-    at:           [220.000, 1.987, -440.000]
+    at:           [220.000, 1.987, -440.000, 0]
     render:
       look:
         type: door
@@ -765,7 +765,7 @@ npcs:
   17089391:
     script:       _245
     display_name: Gilded Doors
-    at:           [320.000, 1.987, -500.000]
+    at:           [320.000, 1.987, -500.000, 0]
     render:
       look:
         type: door
@@ -779,7 +779,7 @@ npcs:
   17089392:
     script:       _246
     display_name: Gilded Doors
-    at:           [360.000, 1.987, -500.000]
+    at:           [360.000, 1.987, -500.000, 0]
     render:
       look:
         type: door
@@ -793,7 +793,7 @@ npcs:
   17089393:
     script:       _247
     display_name: Gilded Doors
-    at:           [460.000, 1.987, -440.000]
+    at:           [460.000, 1.987, -440.000, 0]
     render:
       look:
         type: door
@@ -807,7 +807,7 @@ npcs:
   17089394:
     script:       _248
     display_name: Gilded Doors
-    at:           [460.000, 9.987, -360.000]
+    at:           [460.000, 9.987, -360.000, 0]
     render:
       look:
         type: door
@@ -821,7 +821,7 @@ npcs:
   17089395:
     script:       _249
     display_name: Gilded Doors
-    at:           [339.899, -2.012, -440.000]
+    at:           [339.899, -2.012, -440.000, 0]
     render:
       look:
         type: door
@@ -835,7 +835,7 @@ npcs:
   17089396:
     script:       _24a
     display_name: Gilded Doors
-    at:           [340.000, -2.012, -320.000]
+    at:           [340.000, -2.012, -320.000, 0]
     render:
       look:
         type: door
@@ -849,7 +849,7 @@ npcs:
   17089397:
     script:       _24b
     display_name: Gilded Doors
-    at:           [260.000, 1.987, 360.000]
+    at:           [260.000, 1.987, 360.000, 0]
     render:
       look:
         type: door
@@ -863,7 +863,7 @@ npcs:
   17089398:
     script:       _24a
     display_name: Gilded Doors
-    at:           [180.000, -2.012, 360.000]
+    at:           [180.000, -2.012, 360.000, 0]
     render:
       look:
         type: door
@@ -877,7 +877,7 @@ npcs:
   17089399:
     script:       _24d
     display_name: Gilded Doors
-    at:           [280.000, -6.012, 420.000]
+    at:           [280.000, -6.012, 420.000, 0]
     render:
       look:
         type: door
@@ -891,7 +891,7 @@ npcs:
   17089400:
     script:       _24e
     display_name: Gilded Doors
-    at:           [260.000, -2.012, 480.000]
+    at:           [260.000, -2.012, 480.000, 0]
     render:
       look:
         type: door
@@ -905,7 +905,7 @@ npcs:
   17089401:
     script:       _24f
     display_name: Gilded Doors
-    at:           [260.000, -2.012, 600.000]
+    at:           [260.000, -2.012, 600.000, 0]
     render:
       look:
         type: door
@@ -919,7 +919,7 @@ npcs:
   17089402:
     script:       _24g
     display_name: Gilded Doors
-    at:           [420.000, -2.012, 600.000]
+    at:           [420.000, -2.012, 600.000, 0]
     render:
       look:
         type: door
@@ -933,7 +933,7 @@ npcs:
   17089403:
     script:       _24h
     display_name: Gilded Doors
-    at:           [420.000, -2.012, 480.000]
+    at:           [420.000, -2.012, 480.000, 0]
     render:
       look:
         type: door
@@ -947,7 +947,7 @@ npcs:
   17089404:
     script:       _24i
     display_name: Gilded Doors
-    at:           [400.000, -6.012, 420.000]
+    at:           [400.000, -6.012, 420.000, 0]
     render:
       look:
         type: door
@@ -961,7 +961,7 @@ npcs:
   17089405:
     script:       _24j
     display_name: Gilded Doors
-    at:           [500.000, -2.012, 360.000]
+    at:           [500.000, -2.012, 360.000, 0]
     render:
       look:
         type: door
@@ -975,7 +975,7 @@ npcs:
   17089406:
     script:       _24k
     display_name: Gilded Doors
-    at:           [420.000, 1.987, 360.000]
+    at:           [420.000, 1.987, 360.000, 0]
     render:
       look:
         type: door
@@ -989,7 +989,7 @@ npcs:
   17089407:
     script:       _24l
     display_name: Gilded Doors
-    at:           [-400.000, -2.012, -540.000]
+    at:           [-400.000, -2.012, -540.000, 0]
     render:
       look:
         type: door
@@ -1003,7 +1003,7 @@ npcs:
   17089408:
     script:       _24m
     display_name: Gilded Doors
-    at:           [-460.000, -6.012, -320.000]
+    at:           [-460.000, -6.012, -320.000, 0]
     render:
       look:
         type: door
@@ -1017,7 +1017,7 @@ npcs:
   17089409:
     script:       _24n
     display_name: Gilded Doors
-    at:           [-400.000, -2.012, -300.000]
+    at:           [-400.000, -2.012, -300.000, 0]
     render:
       look:
         type: door
@@ -1031,7 +1031,7 @@ npcs:
   17089410:
     script:       _24o
     display_name: Gilded Doors
-    at:           [-280.000, -2.012, -300.000]
+    at:           [-280.000, -2.012, -300.000, 0]
     render:
       look:
         type: door
@@ -1045,7 +1045,7 @@ npcs:
   17089411:
     script:       _24p
     display_name: Gilded Doors
-    at:           [-219.990, -6.012, -320.000]
+    at:           [-219.990, -6.012, -320.000, 0]
     render:
       look:
         type: door
@@ -1059,7 +1059,7 @@ npcs:
   17089412:
     script:       _24q
     display_name: Gilded Doors
-    at:           [-280.000, -2.012, -540.000]
+    at:           [-280.000, -2.012, -540.000, 0]
     render:
       look:
         type: door
@@ -1073,7 +1073,7 @@ npcs:
   17089413:
     script:       _24r
     display_name: Gilded Doors
-    at:           [-340.000, -2.012, -480.000]
+    at:           [-340.000, -2.012, -480.000, 0]
     render:
       look:
         type: door
@@ -1087,7 +1087,7 @@ npcs:
   17089414:
     script:       _24s
     display_name: Gilded Doors
-    at:           [-340.000, -2.012, -360.000]
+    at:           [-340.000, -2.012, -360.000, 0]
     render:
       look:
         type: door
@@ -1101,7 +1101,7 @@ npcs:
   17089415:
     script:       _24t
     display_name: Gilded Doors
-    at:           [-360.000, -2.012, 20.000]
+    at:           [-360.000, -2.012, 20.000, 0]
     render:
       look:
         type: door
@@ -1115,7 +1115,7 @@ npcs:
   17089416:
     script:       _24u
     display_name: Gilded Doors
-    at:           [-320.000, -2.012, 20.000]
+    at:           [-320.000, -2.012, 20.000, 0]
     render:
       look:
         type: door
@@ -1129,7 +1129,7 @@ npcs:
   17089417:
     script:       _24v
     display_name: Gilded Doors
-    at:           [-340.000, -2.012, 640.000]
+    at:           [-340.000, -2.012, 640.000, 0]
     render:
       look:
         type: door
@@ -1143,7 +1143,7 @@ npcs:
   17089418:
     script:       _24w
     display_name: _24w
-    at:           [-340.000, -6.000, 600.000]
+    at:           [-340.000, -6.000, 600.000, 0]
     render:
       look:
         type: door
@@ -1157,7 +1157,7 @@ npcs:
   17089419:
     script:       _24x
     display_name: Gilded Gateway
-    at:           [-340.000, -6.000, 600.000]
+    at:           [-340.000, -6.000, 600.000, 0]
     render:
       look:
         type: door
@@ -1171,7 +1171,7 @@ npcs:
   17089420:
     script:       _24y
     display_name: Weather
-    at:           [-339.984, -5.000, 531.754]
+    at:           [-339.984, -5.000, 531.754, 0]
     render:
       look:
         type: door

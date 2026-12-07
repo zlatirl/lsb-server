@@ -57,6 +57,7 @@ public:
     auto getPets() -> sol::table;
     auto getTimeLimit() -> uint32;
     auto getEntryPos() -> sol::table;
+    void setEntryPos(float x, float y, float z, uint8 rot);
     auto getLevelCap() -> uint8;
     auto getLastTimeUpdate() -> uint32;
     auto getProgress() -> uint32;

@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=schemas/fellows.schema.json
+#
+# Adventuring Fellow static data.
+# races:    species each fellow race uses for its base stats.
+# headgear: head style -> personality (1-12, as Unlisted Qualities stores it) -> head model.
+# armor:    nation that owns the region -> armor tier -> body, hands, legs and feet models.
+# summon_minutes: familiarity threshold -> summon duration in minutes.
+# kill_limit:     familiarity threshold -> kills before the fellow leaves.
+# exp_next_level: level -> experience needed for the next level.
+# kill_exp:       lowest level of a band -> experience per kill by how many levels the mob is above the fellow.
+#                 The last value covers anything higher. Weaker mobs give 200 + 25 per level, between 20 and 175.
+
+fellows:
+  races:
+    hume_male:       humes
+    hume_female:     humes
+    elvaan_male:     elvaan
+    elvaan_female:   elvaan
+    tarutaru_male:   tarutaru
+    tarutaru_female: tarutaru
+    mithra:          mithra
+    galka:           galks
+
+  headgear:
+    0: { 1:    0, 2:    0, 3:    0, 4:    0, 5:    0, 6:    0, 7:    0, 8:    0, 9:    0, 10:   0, 11:   0, 12:   0 }
+    1: { 1:    1, 2:   17, 3:    5, 4:   28, 5:    6, 6:  149, 7:   20, 8:   32, 9:  131, 10:  34, 11:  15, 12:  14 }
+    2: { 1:   26, 2:    2, 3:   16, 4:   18, 5:   32, 6:  129, 7:  149, 8:   21, 9:   19, 10:  15, 11:  28, 12:  12 }
+    3: { 1:  149, 2:    9, 3:   27, 4:  133, 5:  133, 6:    5, 7:  130, 8:   36, 9:   20, 10:  18, 11: 129, 12:  16 }
+    4: { 1:    5, 2:   36, 3:  108, 4:  129, 5:  149, 6:  150, 7:   19, 8:   56, 9:  133, 10: 149, 11:  18, 12:   4 }
+    5: { 1:   29, 2:  149, 3:  114, 4:   12, 5:    4, 6:  130, 7:   23, 8:  130, 9:   13, 10:  20, 11: 133, 12:  58 }
+    6: { 1:    7, 2:   23, 3:   58, 4:   35, 5:   18, 6:  162, 7:    5, 8:   54, 9:  149, 10: 133, 11:  33, 12:  24 }
+    7: { 1:   96, 2:   94, 3:  150, 4:    5, 5:   56, 6:   27, 7:   13, 8:   18, 9:   21, 10:   7, 11:  12, 12: 141 }
+    8: { 1:  115, 2:  114, 3:   22, 4:   24, 5:  134, 6:   59, 7:   57, 8:    4, 9:  162, 10:  19, 11: 101, 12:  55 }
+    9: { 1:   52, 2:   49, 3:   53, 4:   51, 5:   49, 6:   52, 7:   53, 8:   51, 9:   53, 10:  49, 11:  51, 12:  52 }
+
+  armor:
+    0:
+      0:  { body:  28, hands:  28, legs:  28, feet:  28 }
+      1:  { body:   2, hands:   2, legs:   2, feet:   2 }
+      2:  { body:  29, hands:  29, legs:  29, feet:  29 }
+      3:  { body: 138, hands: 138, legs: 138, feet: 138 }
+      4:  { body: 108, hands: 108, legs:  52, feet:  52 }
+      5:  { body:  25, hands:  25, legs:  25, feet:  25 }
+      6:  { body:   9, hands:   9, legs:   9, feet:   9 }
+      7:  { body: 114, hands: 114, legs:  53, feet:  53 }
+      8:  { body:  22, hands:  22, legs:  22, feet:  22 }
+      9:  { body:  55, hands:  55, legs:  55, feet:  55 }
+      10: { body: 139, hands: 139, legs: 139, feet: 139 }
+      11: { body: 141, hands: 141, legs: 141, feet: 141 }
+    1:
+      0:  { body:   6, hands:   6, legs:   6, feet:   6 }
+      1:  { body:   5, hands:   5, legs:   5, feet:   5 }
+      2:  { body:  26, hands:  26, legs:  27, feet:  26 }
+      3:  { body:  17, hands:  17, legs:  17, feet:  17 }
+      4:  { body: 129, hands: 129, legs: 129, feet: 129 }
+      5:  { body:  12, hands:  12, legs:  12, feet:  12 }
+      6:  { body:   7, hands:   7, legs:   7, feet:   7 }
+      7:  { body:   4, hands:   4, legs:   4, feet:   4 }
+      8:  { body:  13, hands:  13, legs:  13, feet:  13 }
+      9:  { body:  27, hands:  27, legs:  27, feet:  27 }
+      10: { body: 150, hands: 150, legs: 150, feet: 150 }
+      11: { body:  98, hands:  98, legs:  98, feet:  98 }
+    2:
+      0:  { body:  21, hands:  21, legs:  21, feet:  21 }
+      1:  { body: 149, hands: 149, legs: 149, feet: 149 }
+      2:  { body: 131, hands: 131, legs: 131, feet: 131 }
+      3:  { body:  23, hands:  23, legs:  23, feet:  23 }
+      4:  { body:  18, hands:  18, legs:  18, feet:  18 }
+      5:  { body:  97, hands:  20, legs:  20, feet:  20 }
+      6:  { body:  19, hands:  19, legs:  19, feet:  19 }
+      7:  { body:  43, hands:  10, legs:  11, feet:  11 }
+      8:  { body: 115, hands: 115, legs: 115, feet: 115 }
+      9:  { body:  57, hands:  57, legs:  57, feet:  57 }
+      10: { body: 101, hands: 101, legs: 101, feet: 101 }
+      11: { body: 142, hands: 142, legs: 142, feet: 142 }
+    3:
+      0:  { body:   8, hands:   8, legs:   8, feet:   8 }
+      1:  { body: 103, hands: 102, legs: 104, feet: 105 }
+      2:  { body:  15, hands:   0, legs:  15, feet:   3 }
+      3:  { body:  31, hands:  31, legs:  31, feet:  31 }
+      4:  { body:  48, hands: 103, legs: 102, feet: 104 }
+      5:  { body:  34, hands: 117, legs:  32, feet:   0 }
+      6:  { body:  45, hands:  24, legs:  24, feet:  24 }
+      7:  { body:  56, hands:  56, legs:  56, feet:  56 }
+      8:  { body:  33, hands:   3, legs:   3, feet:  10 }
+      9:  { body:  35, hands:  15, legs:  33, feet:  15 }
+      10: { body: 134, hands: 134, legs: 134, feet: 134 }
+      11: { body: 161, hands: 161, legs: 161, feet: 161 }
+
+  summon_minutes:
+    0:  90
+    10: 100
+    20: 110
+    40: 120
+    50: 130
+    60: 140
+    70: 150
+    80: 180
+
+  kill_limit:
+    0:   50
+    20:  60
+    70:  70
+    80:  80
+    90:  90
+    120: 100
+
+  exp_next_level:
+    30: 5800
+    31: 5900
+    32: 6000
+    33: 6100
+    34: 6200
+    35: 6300
+    36: 6400
+    37: 6500
+    38: 6600
+    39: 6700
+    40: 6800
+    41: 6900
+    42: 7000
+    43: 7100
+    44: 7200
+    45: 7300
+    46: 7400
+    47: 7500
+    48: 7600
+    49: 7700
+    50: 7800
+    51: 8000
+    52: 9200
+    53: 10400
+    54: 11600
+    55: 12800
+    56: 14000
+    57: 15200
+    58: 16400
+    59: 17600
+    60: 18800
+    61: 20000
+    62: 21500
+    63: 23000
+    64: 24500
+    65: 26000
+    66: 27500
+    67: 29000
+    68: 30500
+    69: 32000
+    70: 34000
+    71: 36000
+    72: 38000
+    73: 40000
+    74: 42000
+    75: 44000
+
+  kill_exp:
+    30: [200, 240, 280, 320, 350]
+    31: [200, 250, 300, 400]
+    51: [200, 250, 300, 400, 500]
+    56: [200, 260, 320, 400, 480, 500]
+    61: [200, 260, 320, 400, 480, 560, 600]

@@ -31,6 +31,7 @@
 
 #include "entities/base_entity.h"
 #include "entities/char_entity.h"
+#include "entities/fellow_entity.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
 #include "entities/pet_entity.h"
@@ -71,6 +72,7 @@ public:
     void SpawnPETs(CCharEntity* PChar);
     void SpawnNPCs(CCharEntity* PChar);
     void SpawnTRUSTs(CCharEntity* PChar);
+    void SpawnFELLOWs(CCharEntity* PChar);
     void SpawnConditionalNPCs(CCharEntity* PChar); // display Moogle in MogHouse in zone
     void SpawnTransport(CCharEntity* PChar);       // display ship/boat in zone
     void DespawnPC(CCharEntity* PChar);
@@ -86,6 +88,7 @@ public:
     void InsertMOB(CBaseEntity* PMob);
     void InsertPET(CBaseEntity* PPet);
     void InsertTRUST(CBaseEntity* PTrust);
+    void InsertFELLOW(CBaseEntity* PFellow);
 
     void FindPartyForMob(CBaseEntity* PEntity); // looking for a party for the monster
 
@@ -110,6 +113,7 @@ public:
     void ForEachMob(FnRef<void(CMobEntity*)> func);
     void ForEachNpc(FnRef<void(CNpcEntity*)> func);
     void ForEachTrust(FnRef<void(CTrustEntity*)> func);
+    void ForEachFellow(FnRef<void(CFellowEntity*)> func);
     void ForEachPet(FnRef<void(CPetEntity*)> func);
     void ForEachAlly(FnRef<void(CMobEntity*)> func);
 
@@ -124,6 +128,7 @@ private:
     auto npcTick(CNpcEntity* PNpc, timer::time_point tick) -> Task<void>;
     auto petTick(CPetEntity* PPet, timer::time_point tick) -> Task<void>;
     auto trustTick(CTrustEntity* PTrust, timer::time_point tick) -> Task<void>;
+    auto fellowTick(CFellowEntity* PFellow, timer::time_point tick) -> Task<void>;
     auto charTick(CCharEntity* PChar, timer::time_point tick) -> Task<void>;
 
     // aggro check when a mob becomes visible
@@ -149,6 +154,7 @@ private:
     EntityList_t m_mobList;
     EntityList_t m_petList;
     EntityList_t m_trustList;
+    EntityList_t m_fellowList;
     EntityList_t m_npcList;
     EntityList_t m_TransportList;
     EntityList_t m_charList;
@@ -178,6 +184,7 @@ private:
     std::vector<CNpcEntity*>         m_npcsToDelete;
     std::vector<CPetEntity*>         m_petsToDelete;
     std::vector<CTrustEntity*>       m_trustsToDelete;
+    std::vector<CFellowEntity*>      m_fellowsToDelete;
     std::vector<CMobEntity*>         m_aggroableMobs;
     std::unordered_set<CCharEntity*> m_charsToChangeZone;
 };

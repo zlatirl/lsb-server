@@ -1,0 +1,22 @@
+# ERA Custom: era drops for Odin (was era_custom_drops.sql). loot lists are the retail drops plus era's additions; YAML lists replace rather than append.
+
+templates:
+  Odin:
+    loot:
+      drops:
+        - chance: always
+          one_of: [aquarian_abjuration_body, earthen_abjuration_body, martial_abjuration_body, wyrmal_abjuration_body]
+        - chance: always
+          one_of: [aquarian_abjuration_hands, aquarian_abjuration_feet, dryadic_abjuration_feet, earthen_abjuration_hands, earthen_abjuration_legs, martial_abjuration_legs, martial_abjuration_feet, neptunal_abjuration_head, neptunal_abjuration_legs, wyrmal_abjuration_head]
+        - chance: always
+          one_of: [hadean_abjuration_head, hadean_abjuration_body, hadean_abjuration_hands, hadean_abjuration_legs, hadean_abjuration_feet, phantasmal_abjuration_head, phantasmal_abjuration_body, phantasmal_abjuration_hands, phantasmal_abjuration_legs, phantasmal_abjuration_feet]
+        - chance: very_common
+          one_of: [aquarian_abjuration_body, earthen_abjuration_body, martial_abjuration_body, wyrmal_abjuration_body, hadean_abjuration_body, phantasmal_abjuration_body]
+        - chance: very_common
+          one_of: [hofud, valkyries_fork, valhalla_helm, valhalla_breastplate]
+        - chance: 25
+          one_of: [colossuss_torque, aesir_torque]
+        - chance: 25
+          one_of: [colossuss_earring, aesir_ear_pendant]
+        - chance: 25
+          one_of: [colossuss_mantle, aesir_mantle]

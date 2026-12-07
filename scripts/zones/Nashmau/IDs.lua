@@ -39,6 +39,7 @@ zones[xi.zone.NASHMAU] =
         SANCTION                      = 10794, -- You have received the Empire's Sanction.
         NENE_DELIVERY_DIALOG          = 10866, -- Yooo want to send gooods? Yooo want to send clink clink?
         NANA_DELIVERY_DIALOG          = 10867, -- Yooo send gooods. Yooo send clink clink.
+        HAVE_BEEN_RETURNED            = 11808, -- <number> <item> have been returned to you.
         YOYOROON_SHOP_DIALOG          = 11826, -- Boooss, boooss! Yoyoroon bring yooo goood custooomer! Yoyoroon goood wooorker, nooo?
         PIPIROON_SHOP_DIALOG          = 11827, -- Yes? I'm a busy man. Make it quick.
         RETRIEVE_DIALOG_ID            = 11927, -- You retrieve <item> from the porter moogle's care.
@@ -49,6 +50,8 @@ zones[xi.zone.NASHMAU] =
     },
     npc =
     {
+        FERRY_GUARD_OFFSET = GetFirstID('Bellowing_Scout'),
+        FERRY_BLOCKER_OFFSET = GetFirstID('_1h0'),
     },
 }
 

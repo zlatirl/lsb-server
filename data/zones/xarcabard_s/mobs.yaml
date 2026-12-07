@@ -3700,7 +3700,7 @@ templates:
     skill_list_id: 6
     title:         zirnitra_wingclipper
     attributes:
-      jobs: [whm, whm]
+      jobs: [war, whm]
       resists:
         immune_status: [stun, slow, poison, light_sleep, dark_sleep]
       render:
