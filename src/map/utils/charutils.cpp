@@ -1943,11 +1943,11 @@ void UnequipItem(CCharEntity* PChar, uint8 equipSlotID, Recalculate recalculate,
         // ERA Custom: drop the buff from a spell the item granted (ADDS_SPELL) and refresh the spell list
         if (const auto spellId = static_cast<uint16>(((CItemEquipment*)PItem)->getModifier(xi::Mod::ADDS_SPELL)); spellId > 0)
         {
-            if (spellId == static_cast<uint16>(SpellID::Enlight))
+            if (spellId == static_cast<uint16>(xi::Spell::Enlight))
             {
                 PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Enlight);
             }
-            else if (spellId == static_cast<uint16>(SpellID::Endark))
+            else if (spellId == static_cast<uint16>(xi::Spell::Endark))
             {
                 PChar->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Endark);
             }
@@ -4719,8 +4719,8 @@ void DistributeExperiencePoints(CCharEntity* PChar, CMobEntity* PMob)
 
             // Custom Era Code - Zeni on kill in Sanction zones
             if (PMember->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sanction) &&
-                region >= REGION_TYPE::WEST_AHT_URHGAN &&
-                region <= REGION_TYPE::ALZADAAL &&
+                region >= xi::Region::WestAhtUrhgan &&
+                region <= xi::Region::Alzadaal &&
                 pcinzone <= 6 &&
                 PMob->GetMLevel() > 40)
             {
@@ -5230,14 +5230,14 @@ void AddExperiencePoints(bool expFromRaise, bool awardRegionPoints, bool fromScr
 
         // Custom Era Code - Allied Notes Sigil zones
         if (PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sigil) &&
-            (region >= REGION_TYPE::RONFAURE_FRONT && region <= REGION_TYPE::VALDEAUNIA_FRONT))
+            (region >= xi::Region::RonfaureFront && region <= xi::Region::ValdeauniaFront))
         {
             charutils::AddPoints(PChar, "allied_notes", (int32)(exp * 0.25f));
             PChar->pushPacket<GP_SERV_COMMAND_CONQUEST>(PChar);
         }
 
         // Custom Era Code - Cruor
-        if (region != REGION_TYPE::DYNAMIS && region != REGION_TYPE::LIMBUS && region != REGION_TYPE::ALZADAAL)
+        if (region != xi::Region::Dynamis && region != xi::Region::Limbus && region != xi::Region::Alzadaal)
         {
             float cruorrate = 0.015f;
 

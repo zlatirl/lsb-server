@@ -30,9 +30,9 @@
 
 #include "ai/ai_container.h"
 #include "ai/controllers/fellow_controller.h"
+#include "data/enums/msg_basic.h"
 #include "entities/char_entity.h"
 #include "entities/fellow_entity.h"
-#include "enums/msg_basic.h"
 #include "items/item_weapon.h"
 #include "itemutils.h"
 #include "lua/luautils.h"
@@ -457,7 +457,7 @@ auto LoadFellowData(const uint32 charId) -> std::unique_ptr<FellowData_t>
 
 void SaveFellowData(const uint32 charId, const FellowData_t& data)
 {
-    constexpr auto query =
+    db::preparedStmt(
         "INSERT INTO char_fellow SET "
         "charid = ?, "
         "race = ?, "
@@ -516,10 +516,7 @@ void SaveFellowData(const uint32 charId, const FellowData_t& data)
         "next_tactics = VALUES(next_tactics), "
         "next_rendezvous = VALUES(next_rendezvous), "
         "zone_hp = VALUES(zone_hp), "
-        "zone_mp = VALUES(zone_mp)";
-
-    db::preparedStmt(
-        query,
+        "zone_mp = VALUES(zone_mp)",
         charId,
         data.Race,
         data.NameId,

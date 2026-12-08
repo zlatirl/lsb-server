@@ -78,7 +78,7 @@ namespace
             return;
         }
 
-        if (!transaction->give(LOC_INVENTORY, std::move(PItem)).has_value() || !transaction->commit())
+        if (!transaction->give(xi::Container::Inventory, std::move(PItem)).has_value() || !transaction->commit())
         {
             ShowError("era_dynamis: unable to give Perpetual Hourglass to player");
         }
@@ -128,7 +128,7 @@ class EraDynamisModule : public CPPModule
             }
 
             uint8 itemsUpdated = 0;
-            PChar->getStorage(LOC_INVENTORY)->ForEachItem([&](CItem* PItem)
+            PChar->getStorage(xi::Container::Inventory)->ForEachItem([&](CItem* PItem)
             {
                 if (PItem && PItem->getID() == HOURGLASS_ID && PItem->exdata<HourglassExdata>().token == dynamisToken)
                 {
@@ -154,7 +154,7 @@ class EraDynamisModule : public CPPModule
             }
 
             bool found = false;
-            PChar->getStorage(LOC_INVENTORY)->ForEachItem([&](CItem* PItem)
+            PChar->getStorage(xi::Container::Inventory)->ForEachItem([&](CItem* PItem)
             {
                 if (PItem && PItem->getID() == HOURGLASS_ID && PItem->exdata<HourglassExdata>().token == dynamisToken)
                 {

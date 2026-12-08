@@ -13413,7 +13413,7 @@ void CLuaBaseEntity::maxAbilityRecasts()
         return;
     }
 
-    std::map<Recast, timer::duration> fullRecasts;
+    std::map<xi::Recast, timer::duration> fullRecasts;
 
     for (const auto job : { PChar->GetMJob(), PChar->GetSJob() })
     {
@@ -13450,7 +13450,7 @@ void CLuaBaseEntity::maxAbilityRecasts()
     {
         if (recast > 0s)
         {
-            PChar->PRecastContainer->Add(RECAST_ABILITY, recastId, recast);
+            PChar->PRecastContainer->Add(xi::RecastType::Ability, recastId, recast);
         }
     }
 
