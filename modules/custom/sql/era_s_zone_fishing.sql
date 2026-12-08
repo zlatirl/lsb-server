@@ -29,12 +29,12 @@ REPLACE INTO `fishing_area` VALUES (82,4,'Maidens Spring',1,20,22,'',-496.682,9.
 REPLACE INTO `fishing_area` VALUES (82,5,'River',0,0,0,NULL,0.000,0.000,0.000);
 UPDATE `fishing_fish` SET `disabled` = 0, `skill_level` = 110 WHERE `fishid` = 5476;
 DELETE FROM `fishing_group` WHERE `groupid` BETWEEN 143 AND 147;
-INSERT INTO `fishing_group` SELECT `groupid` + 108, `fishid`, `rarity`, `pool_size`, `restock_rate` FROM `fishing_group` WHERE `groupid` BETWEEN 35 AND 39;
-INSERT INTO `fishing_group` VALUES (143,5476,500,50,6); -- Abaia
-INSERT INTO `fishing_group` VALUES (144,5476,500,50,6); -- Abaia
-INSERT INTO `fishing_group` VALUES (145,5476,500,50,6); -- Abaia
-INSERT INTO `fishing_group` VALUES (146,5476,500,50,6); -- Abaia
-INSERT INTO `fishing_group` VALUES (147,5476,500,50,6); -- Abaia
+INSERT INTO `fishing_group` SELECT `groupid` + 108, `fishid`, `rarity` FROM `fishing_group` WHERE `groupid` BETWEEN 35 AND 39;
+INSERT INTO `fishing_group` VALUES (143,5476,500); -- Abaia
+INSERT INTO `fishing_group` VALUES (144,5476,500); -- Abaia
+INSERT INTO `fishing_group` VALUES (145,5476,500); -- Abaia
+INSERT INTO `fishing_group` VALUES (146,5476,500); -- Abaia
+INSERT INTO `fishing_group` VALUES (147,5476,500); -- Abaia
 DELETE FROM `fishing_catch` WHERE `zoneid` = 82;
 INSERT INTO `fishing_catch` VALUES (82,1,143);
 INSERT INTO `fishing_catch` VALUES (82,2,144);
@@ -74,34 +74,34 @@ REPLACE INTO `fishing_catch` VALUES (94,1,11);
 
 -- Grauberg [S]
 REPLACE INTO `fishing_area` VALUES (89,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.000);
-REPLACE INTO `fishing_group` VALUES (141,4429,800,290,7); -- Black Eel
-REPLACE INTO `fishing_group` VALUES (141,4477,550,145,4); -- Gavial Fish
-REPLACE INTO `fishing_group` VALUES (141,4515,1000,500,15); -- Copper Frog
-REPLACE INTO `fishing_group` VALUES (141,5469,750,500,15); -- Brass Loach
-REPLACE INTO `fishing_group` VALUES (141,5470,1000,500,15); -- Pirarucu
-REPLACE INTO `fishing_group` VALUES (141,5474,500,500,15); -- Ca Cuong
-REPLACE INTO `fishing_group` VALUES (141,14117,500,300,9); -- Rusty Leggings
-REPLACE INTO `fishing_group` VALUES (141,14242,500,300,9); -- Rusty Subligar
+REPLACE INTO `fishing_group` VALUES (141,4429,800); -- Black Eel
+REPLACE INTO `fishing_group` VALUES (141,4477,550); -- Gavial Fish
+REPLACE INTO `fishing_group` VALUES (141,4515,1000); -- Copper Frog
+REPLACE INTO `fishing_group` VALUES (141,5469,750); -- Brass Loach
+REPLACE INTO `fishing_group` VALUES (141,5470,1000); -- Pirarucu
+REPLACE INTO `fishing_group` VALUES (141,5474,500); -- Ca Cuong
+REPLACE INTO `fishing_group` VALUES (141,14117,500); -- Rusty Leggings
+REPLACE INTO `fishing_group` VALUES (141,14242,500); -- Rusty Subligar
 REPLACE INTO `fishing_catch` VALUES (89,1,141);
 
 -- Vunkerl Inlet [S]
 REPLACE INTO `fishing_area` VALUES (83,1,'Whole Zone',0,0,0,NULL,0.000,0.000,0.000);
-REPLACE INTO `fishing_group` VALUES (142,90,900,300,9); -- Rusty Bucket
-REPLACE INTO `fishing_group` VALUES (142,688,500,200,6); -- Arrowwood Log
-REPLACE INTO `fishing_group` VALUES (142,4360,1000,500,15); -- Bastore Sardine
-REPLACE INTO `fishing_group` VALUES (142,4401,1000,1000,36); -- Moat Carp
-REPLACE INTO `fishing_group` VALUES (142,4426,1000,500,15); -- Tricolored Carp
-REPLACE INTO `fishing_group` VALUES (142,4428,1000,500,15); -- Dark Bass
-REPLACE INTO `fishing_group` VALUES (142,4443,1000,500,15); -- Cobalt Jellyfish
-REPLACE INTO `fishing_group` VALUES (142,4461,250,230,6); -- Bastore Bream
-REPLACE INTO `fishing_group` VALUES (142,4469,900,190,6); -- Giant Catfish
-REPLACE INTO `fishing_group` VALUES (142,4481,1000,500,15); -- Ogre Eel
-REPLACE INTO `fishing_group` VALUES (142,4514,1000,500,15); -- Quus
-REPLACE INTO `fishing_group` VALUES (142,5466,550,500,15); -- Trumpet Shell
-REPLACE INTO `fishing_group` VALUES (142,5468,500,100,3); -- Matsya
-REPLACE INTO `fishing_group` VALUES (142,5472,1000,500,15); -- Garpike
-REPLACE INTO `fishing_group` VALUES (142,5473,950,500,15); -- Bastore Sweeper
-REPLACE INTO `fishing_group` VALUES (142,5475,1000,500,15); -- Gigant Octopus
-REPLACE INTO `fishing_group` VALUES (142,14117,500,300,9); -- Rusty Leggings
-REPLACE INTO `fishing_group` VALUES (142,14242,500,300,9); -- Rusty Subligar
+REPLACE INTO `fishing_group` VALUES (142,90,900); -- Rusty Bucket
+REPLACE INTO `fishing_group` VALUES (142,688,500); -- Arrowwood Log
+REPLACE INTO `fishing_group` VALUES (142,4360,1000); -- Bastore Sardine
+REPLACE INTO `fishing_group` VALUES (142,4401,1000); -- Moat Carp
+REPLACE INTO `fishing_group` VALUES (142,4426,1000); -- Tricolored Carp
+REPLACE INTO `fishing_group` VALUES (142,4428,1000); -- Dark Bass
+REPLACE INTO `fishing_group` VALUES (142,4443,1000); -- Cobalt Jellyfish
+REPLACE INTO `fishing_group` VALUES (142,4461,250); -- Bastore Bream
+REPLACE INTO `fishing_group` VALUES (142,4469,900); -- Giant Catfish
+REPLACE INTO `fishing_group` VALUES (142,4481,1000); -- Ogre Eel
+REPLACE INTO `fishing_group` VALUES (142,4514,1000); -- Quus
+REPLACE INTO `fishing_group` VALUES (142,5466,550); -- Trumpet Shell
+REPLACE INTO `fishing_group` VALUES (142,5468,500); -- Matsya
+REPLACE INTO `fishing_group` VALUES (142,5472,1000); -- Garpike
+REPLACE INTO `fishing_group` VALUES (142,5473,950); -- Bastore Sweeper
+REPLACE INTO `fishing_group` VALUES (142,5475,1000); -- Gigant Octopus
+REPLACE INTO `fishing_group` VALUES (142,14117,500); -- Rusty Leggings
+REPLACE INTO `fishing_group` VALUES (142,14242,500); -- Rusty Subligar
 REPLACE INTO `fishing_catch` VALUES (83,1,142);

@@ -1,0 +1,11 @@
+# ERA Custom: Dynamis - Valkurm skill modifications.
+
+mob_skills:
+  miasmic_breath_2:     {ready_time: 1500}
+  fragrant_breath_1607: {ready_time: 1500, aoe: {cone: {origin: front, distance: 15}}}
+  putrid_breath_2:      {ready_time: 1500, aoe: {cone: {origin: front, distance: 15}}}
+  blow_1617:            {ready_time: 1500, range: 7}
+  uppercut_1618:        {ready_time: 1500, range: 7}
+  attractant:           {ready_time: 1500, range: 15, aoe: {sphere: {origin: caster, radius: 15}}}
+  hecatomb_wave_1146:   {ready_time: 1500, range: 25, aoe: null}
+  ore_toss_ranged:      {name: ore_toss, ready_time: 1500, param: 0}
